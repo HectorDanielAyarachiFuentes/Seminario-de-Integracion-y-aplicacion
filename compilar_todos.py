@@ -59,6 +59,7 @@ ACTIVIDAD1_DIR = ENTREGAS_DIR / "actividad_1"
 ACTIVIDAD2_DIR = ENTREGAS_DIR / "actividad_2"
 ACTIVIDAD3_DIR = ENTREGAS_DIR / "actividad_3"
 ACTIVIDAD4_DIR = ENTREGAS_DIR / "actividad_4"
+ACTIVIDAD_FINAL_DIR = ENTREGAS_DIR / "actividad_final"
 
 DOCUMENTOS = [
     {
@@ -113,6 +114,15 @@ DOCUMENTOS = [
         "pdf_entrega": ACTIVIDAD4_DIR / "TP4_Ayarachi_Fuentes.pdf",
         "docx_entrega": ACTIVIDAD4_DIR / "TP4_Ayarachi_Fuentes.docx",
         "qmd_entrega": ACTIVIDAD4_DIR / "quarto" / "tp4_proyecto_tfg_integral.qmd",
+        "activo": False
+    },
+    {
+        "id": "FINAL",
+        "nombre": "Final Proyecto TFG (Proyecto Integral de TFG)",
+        "qmd": ACTIVIDAD_FINAL_DIR / "quarto" / "final_proyecto_tfg.qmd",
+        "pdf_entrega": ACTIVIDAD_FINAL_DIR / "Final_Proyecto_TFG_Ayarachi_Fuentes.pdf",
+        "docx_entrega": ACTIVIDAD_FINAL_DIR / "Final_Proyecto_TFG_Ayarachi_Fuentes.docx",
+        "qmd_entrega": ACTIVIDAD_FINAL_DIR / "quarto" / "final_proyecto_tfg.qmd",
         "activo": True
     }
 ]
@@ -1078,6 +1088,8 @@ if __name__ == "__main__":
         tp_target = "TP3"
     elif "--tp4" in args:
         tp_target = "TP4"
+    elif "--final" in args or "--actividad-final" in args or "--tfg" in args:
+        tp_target = "FINAL"
     else:
         for arg in args:
             if not arg.startswith("-"):
