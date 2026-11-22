@@ -153,7 +153,7 @@ El proyecto se planifica en un lapso de 7 meses continuos articulados con las se
 
 | Etapa / Actividad Metodológica | May 27 | Jun 27 | Jul 27 | Ago 27 | Sep 27 | Oct 27 | Nov 27 |
 | :-------------------------------------------- | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
-| 1. Presentación formal del Proyecto y solicitud de aval (Fase 1) | **X** | | | | | | |
+| 1. Consolidación operativa y solicitud de aval institucional (Fase 1) | **X** | | | | | | |
 | 2. Calibración y parametrización de instrumentos (Fase 1) | **X** | | | | | | |
 | 3. Prueba piloto de instrumentos con docentes y estudiantes (Fase 1) | **X** | | | | | | |
 | 4. Trabajo de campo: normativa y entrevistas (Fase 2) | | **X** | | | | | |
@@ -162,7 +162,7 @@ El proyecto se planifica en un lapso de 7 meses continuos articulados con las se
 | 7. Redacción de Tesina y lineamientos (Fase 5) | | | | | **X** | **X** | |
 | 8. Revisión final y presentación formal del TFG (Fase 6) | | | | | | | **X** |
 
-*Nota.* Elaboración propia. La aprobación académica del Proyecto de TFG se consolida en el marco del cursado regular del SIA (2026); la planificación de 7 meses proyectada para el ciclo lectivo 2027 contempla la presentación formal del Proyecto ante el Departamento para el trámite de designación de Director/a (Art. 4°, Res. CD-CURZA N° 266/23), tramitación de avales institucionales, recolección empírica, procesamiento y presentación formal de la Tesina ante mesa de entradas del CURZAS-UNCo; los plazos de dictamen y la posterior fijación de fecha de defensa oral quedan supeditados a los tiempos reglamentarios del tribunal evaluador.
+*Nota.* Elaboración propia. La aprobación académica del Proyecto de TFG y la solicitud de designación de Director/a se formalizan al concluir el cursado del SIA (ciclo lectivo 2026, Arts. 5° a 7°, Res. CD-CURZA N° 266/23); la planificación de 7 meses proyectada para el ciclo lectivo 2027 contempla la consolidación operativa de campo, tramitación de avales institucionales, recolección empírica, procesamiento y presentación formal de la Tesina ante mesa de entradas del CURZAS-UNCo; los plazos de dictamen y la posterior fijación de fecha de defensa oral quedan supeditados a los tiempos reglamentarios del tribunal evaluador.
 
 {{< pagebreak >}}
 
@@ -191,7 +191,7 @@ La investigación no requiere financiamiento institucional ni subsidios externos
 ### Recursos Humanos y Dedicación
 
 * *Investigador / Tesista:* Tec. Sup. Héctor Daniel Ayarachi Fuentes (Legajo N° 8252 — DNI N° 35.492.138). Dedicación estimada de 15 a 20 horas semanales.
-* *Director/a de TFG:* Docente especialista en Administración Pública o Gestión de RRHH, a designar formalmente antes de finalizar el cursado del SIA (Art. 4°, Res. 266/23).
+* *Director/a de TFG:* Docente especialista en Administración Pública o Gestión de RRHH, a designar conforme al procedimiento reglamentario (Art. 5°, Res. CD-CURZA N° 266/23).
 * *Equipo Docente del SIA:* Dra. Deborah Noguera, Esp. Federico Abeiro y Esp. María Cecilia Aguirre (acompañamiento formativo del diseño).
 * *Participantes institucionales:* Docentes, autoridades de departamento, consejeros y estudiantes que colaboren voluntariamente en entrevistas y sondeos.
 
