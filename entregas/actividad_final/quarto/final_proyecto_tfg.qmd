@@ -4,7 +4,29 @@ bibliography: referencias.bib
 csl: apa.csl
 citeproc: true
 filters:
-  - ../../../.agents/filtros/linebreak_filter.lua
+  - ../../../tools/sia/bin/sia-filter.exe
+
+# Fuente única de verdad para carátula, índice y encabezamiento del cuerpo
+tfg:
+  titulo: "Evaluación del Desempeño Docente y Factibilidad de Implementación de un Modelo de Retroalimentación 360° en el Departamento de Administración Pública del CURZAS-UNCo (2027)"
+  subtitulo: "Final Proyecto TFG — Res. CD-CURZA N° 266/23"
+  institucion: "Universidad Nacional del Comahue"
+  sede: "Complejo Universitario Regional Zona Atlántica y Sur"
+  departamento: "Departamento de Administración Pública"
+  carrera: "Ciclo de Complementación Curricular de la Licenciatura en Gestión de Recursos Humanos"
+  materia: "Seminario de Integración y Aplicación"
+  profesores:
+    - "Dra. Deborah Noguera"
+    - "Esp. Federico Abeiro"
+    - "Esp. María Cecilia Aguirre"
+  estudiante: "Tec. Sup. en RRHH Héctor Daniel Ayarachi Fuentes"
+  dni_legajo: "DNI N° 35.492.138 — Legajo N° 8252"
+  email: "hectordanielayarachifuentes@gmail.com"
+  director: "(A designar)"
+  codirector: "(A designar)"
+  anio: "2026"
+  logo: "assets/img/curzas.png"
+
 format:
   docx:
     toc: false

@@ -155,13 +155,16 @@
     <div class="drawer-content-box" id="drawer-content"></div>
   </aside>
 
-  <!-- Librerías Externas y Módulos de la Aplicación -->
-  <!-- 1. Motor Gráfico Three.js (r128 CDN estable) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Librerías Externas y Módulos de la Aplicación (100% compatible offline) -->
+  <!-- 1. Motor Gráfico Three.js r128 local -->
+  <script src="vendor/three.min.js"></script>
   <!-- 2. Base de Datos Externa de Metadatos (20 Filminas + Enlaces SVG) -->
   <script src="data/presentacion_data.js"></script>
-  <!-- 3. Motor de Escenas 3D Ambientales y Objetos Pertinentes -->
-  <script src="js/scene3d.js"></script>
+  <!-- 3. Motor 3D Modularizado y Carga Perezosa por Bloques -->
+  <script src="js/scene3d_core.js"></script>
+  <script src="js/scenes/scenes_intro_territorio.js"></script>
+  <script src="js/scenes/scenes_marco_teorico.js"></script>
+  <script src="js/scenes/scenes_modelo_cierre.js"></script>
   <!-- 4. Controlador de Navegación, Temporizador y Eventos -->
   <script src="js/app.js"></script>
 

@@ -1,0 +1,55 @@
+# Configuración central del CLI Rust `sia` (SIA CURZAS — UNCo)
+
+default_target = "final"
+presentacion_dir = "presentacion"
+presentacion_data = "presentacion/data/presentacion_data.js"
+diapositivas_qmd = "seminario_integracion/exposicion_final/diapositivas_defensa_tfg.qmd"
+
+[targets.final]
+nombre = "Final Proyecto TFG (Proyecto Integral de TFG)"
+qmd = "entregas/actividad_final/quarto/final_proyecto_tfg.qmd"
+pdf_out = "entregas/actividad_final/Final_Proyecto_TFG_Ayarachi_Fuentes.pdf"
+docx_out = "entregas/actividad_final/Final_Proyecto_TFG_Ayarachi_Fuentes.docx"
+bib = "entregas/actividad_final/quarto/referencias.bib"
+estilos = "entregas/actividad_final/quarto/estilos.typ"
+watch_dirs = [
+  "entregas/actividad_final/quarto",
+  "entregas/actividad_final/quarto/secciones",
+]
+
+[targets.tp4]
+nombre = "Trabajo Práctico N° 4 (Proyecto Integral de TFG)"
+qmd = "entregas/actividad_4/quarto/tp4_proyecto_tfg_integral.qmd"
+pdf_out = "entregas/actividad_4/TP4_Ayarachi_Fuentes.pdf"
+docx_out = "entregas/actividad_4/TP4_Ayarachi_Fuentes.docx"
+bib = "entregas/actividad_4/quarto/referencias.bib"
+estilos = "entregas/actividad_4/quarto/estilos.typ"
+watch_dirs = [
+  "entregas/actividad_4/quarto",
+  "entregas/actividad_4/quarto/secciones",
+]
+
+[targets.tp3]
+nombre = "Trabajo Práctico N° 3 (Marco Teórico y Antecedentes)"
+qmd = "entregas/actividad_3/quarto/tp3_marco_teorico_antecedentes.qmd"
+pdf_out = "entregas/actividad_3/TP3_Ayarachi_Fuentes.pdf"
+docx_out = "entregas/actividad_3/TP3_Ayarachi_Fuentes.docx"
+bib = "entregas/actividad_3/quarto/referencias.bib"
+estilos = "entregas/actividad_3/quarto/estilos.typ"
+watch_dirs = ["entregas/actividad_3/quarto"]
+
+[targets.tp2]
+nombre = "Trabajo Práctico N° 2 (Tema, Problema y Objetivos)"
+qmd = "entregas/actividad_2/quarto/tp2_diseno_problema.qmd"
+pdf_out = "entregas/actividad_2/TP2_Ayarachi_Fuentes.pdf"
+docx_out = "entregas/actividad_2/TP2_Ayarachi_Fuentes.docx"
+bib = "entregas/actividad_2/quarto/referencias.bib"
+estilos = "entregas/actividad_2/quarto/estilos.typ"
+watch_dirs = ["entregas/actividad_2/quarto"]
+
+[targets.tp1]
+nombre = "Trabajo Práctico N° 1 (Análisis Metodológico)"
+qmd = "entregas/actividad_1/tp1_analisis_articulos.qmd"
+pdf_out = "entregas/actividad_1/TP1_Ayarachi_Fuentes.pdf"
+docx_out = "entregas/actividad_1/TP1_Ayarachi_Fuentes.docx"
+watch_dirs = ["entregas/actividad_1"]

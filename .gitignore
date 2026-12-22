@@ -52,3 +52,7 @@ node_modules/
 
 # Skills de auditoría externos
 auditor/
+
+# Rust build artifacts
+target/
+tools/sia/bin/

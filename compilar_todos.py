@@ -991,6 +991,7 @@ def modo_vigilante(solo_pdf=False, solo_word=False):
     activos = [d for d in DOCUMENTOS if d["activo"]]
     archivos_mtime = {}
     archivos_hash = {}
+    archivo_a_doc = {}
     ultimo_disparo = 0.0
     DEBOUNCE_COOLDOWN = 0.8  # Segundos mínimos entre recompilaciones en ráfaga
 
@@ -1000,21 +1001,26 @@ def modo_vigilante(solo_pdf=False, solo_word=False):
             shutil.copy2(str(d["qmd_entrega"]), str(d["qmd"]))
             print(f"  [SYNC INICIAL] Entregas/{d['qmd_entrega'].name} → {d['qmd'].parent.name}/")
         
-        # Registrar archivo maestro y submódulos en secciones/
+        # Registrar archivo maestro, submódulos en secciones/ y archivos auxiliares
         qmd_list = [d["qmd"]]
         if d.get("qmd_entrega") and d["qmd_entrega"].exists() and d["qmd"].resolve() != d["qmd_entrega"].resolve():
             qmd_list.append(d["qmd_entrega"])
         
-        # Agregar submódulos .qmd de la carpeta o subcarpetas
         sec_dir = d["qmd"].parent / "secciones"
         if sec_dir.exists():
             for sq in sec_dir.glob("*.qmd"):
                 qmd_list.append(sq)
+
+        for aux_name in ["estilos.typ", "referencias.bib", "apa.csl", "_metadata.yml"]:
+            aux_path = d["qmd"].parent / aux_name
+            if aux_path.exists():
+                qmd_list.append(aux_path)
         
         for qf in qmd_list:
             if qf.exists():
                 archivos_mtime[qf] = qf.stat().st_mtime
                 archivos_hash[qf] = calcular_hash_archivo(qf)
+                archivo_a_doc[qf] = d
 
     compilar_todo(solo_pdf=solo_pdf, solo_word=solo_word)
     ultimo_disparo = time.time()
@@ -1041,37 +1047,39 @@ def modo_vigilante(solo_pdf=False, solo_word=False):
 
             if cambios:
                 ultimo_disparo = time.time()
+                docs_a_compilar = []
                 for c in cambios:
                     print(f"\n[CAMBIO DETECTADO] {c.parent.name}/{c.name}")
-                    for doc in activos:
-                        if doc["qmd"] == c or doc.get("qmd_entrega") == c:
-                            # Sincronización entre copia origen y entrega
-                            if doc.get("qmd_entrega") == c and c.exists():
-                                shutil.copy2(str(c), str(doc["qmd"]))
-                                print(f"  [SYNC ▶] Entregas/{c.name} → {doc['qmd'].parent.name}/")
-                            elif doc["qmd"] == c and c.exists() and doc.get("qmd_entrega"):
-                                doc["qmd_entrega"].parent.mkdir(parents=True, exist_ok=True)
-                                shutil.copy2(str(c), str(doc["qmd_entrega"]))
-                                print(f"  [SYNC ▶] {doc['qmd'].parent.name}/{c.name} → Entregas/")
+                    doc_rel = archivo_a_doc.get(c)
+                    if doc_rel is not None and doc_rel not in docs_a_compilar:
+                        docs_a_compilar.append(doc_rel)
+                    if doc_rel and (doc_rel["qmd"] == c or doc_rel.get("qmd_entrega") == c):
+                        if doc_rel.get("qmd_entrega") == c and c.exists():
+                            shutil.copy2(str(c), str(doc_rel["qmd"]))
+                            print(f"  [SYNC ▶] Entregas/{c.name} → {doc_rel['qmd'].parent.name}/")
+                        elif doc_rel["qmd"] == c and c.exists() and doc_rel.get("qmd_entrega"):
+                            doc_rel["qmd_entrega"].parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(str(c), str(doc_rel["qmd_entrega"]))
+                            print(f"  [SYNC ▶] {doc_rel['qmd'].parent.name}/{c.name} → Entregas/")
 
-                            if not solo_word and not solo_pdf:
-                                with ThreadPoolExecutor(max_workers=2) as executor:
-                                    f_p = executor.submit(compilar_quarto_pdf, doc)
-                                    f_w = executor.submit(compilar_quarto_word, doc)
-                                    f_p.result()
-                                    f_w.result()
-                            elif not solo_word:
-                                compilar_quarto_pdf(doc)
-                            elif not solo_pdf:
-                                compilar_quarto_word(doc)
+                for doc in docs_a_compilar:
+                    if not solo_word and not solo_pdf:
+                        with ThreadPoolExecutor(max_workers=2) as executor:
+                            f_p = executor.submit(compilar_quarto_pdf, doc)
+                            f_w = executor.submit(compilar_quarto_word, doc)
+                            f_p.result()
+                            f_w.result()
+                    elif not solo_word:
+                        compilar_quarto_pdf(doc)
+                    elif not solo_pdf:
+                        compilar_quarto_word(doc)
 
-                            # Refrescar estado para evitar rebotes
-                            if doc["qmd"].exists():
-                                archivos_mtime[doc["qmd"]] = doc["qmd"].stat().st_mtime
-                                archivos_hash[doc["qmd"]] = calcular_hash_archivo(doc["qmd"])
-                            if doc.get("qmd_entrega") and doc["qmd_entrega"].exists():
-                                archivos_mtime[doc["qmd_entrega"]] = doc["qmd_entrega"].stat().st_mtime
-                                archivos_hash[doc["qmd_entrega"]] = calcular_hash_archivo(doc["qmd_entrega"])
+                    if doc["qmd"].exists():
+                        archivos_mtime[doc["qmd"]] = doc["qmd"].stat().st_mtime
+                        archivos_hash[doc["qmd"]] = calcular_hash_archivo(doc["qmd"])
+                    if doc.get("qmd_entrega") and doc["qmd_entrega"].exists():
+                        archivos_mtime[doc["qmd_entrega"]] = doc["qmd_entrega"].stat().st_mtime
+                        archivos_hash[doc["qmd_entrega"]] = calcular_hash_archivo(doc["qmd_entrega"])
     except KeyboardInterrupt:
         print("\n[Vigilante finalizado por el usuario].")
 

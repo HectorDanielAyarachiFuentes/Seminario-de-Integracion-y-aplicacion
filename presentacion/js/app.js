@@ -59,9 +59,16 @@ class PresentationApp {
     // Elementos del DOM
     this.initDOMElements();
 
-    // Inicializar Motor 3D
+    // Inicializar Motor 3D con respaldo seguro para modo 2D/offline
     const canvas = document.getElementById("webgl-canvas");
-    this.engine3D = new window.Presentation3D(canvas);
+    this.engine3D = null;
+    if (canvas && window.Presentation3D && window.THREE) {
+      try {
+        this.engine3D = new window.Presentation3D(canvas);
+      } catch (err) {
+        console.warn("WebGL/Three.js no disponible; continuando en modo 2D:", err);
+      }
+    }
 
     // Configurar Eventos e Inicializar
     this.bindEvents();
@@ -262,6 +269,10 @@ class PresentationApp {
       }
 
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        if (e.key === " ") {
+          if (e.target && e.target.tagName === "BUTTON") return;
+          e.preventDefault();
+        }
         this.nextSlide();
       } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
         this.prevSlide();
@@ -369,7 +380,7 @@ class PresentationApp {
       this.btnNext.disabled = index === this.totalSlides - 1;
 
       // Notificar al motor 3D para posicionar el objeto de segundo plano correspondiente
-      this.engine3D.switchScene(slide.escena3D);
+      this.engine3D?.switchScene(slide.escena3D);
 
       this.cardElement.classList.remove("entering");
     }, 180);
@@ -394,23 +405,7 @@ class PresentationApp {
     }
   }
 
-  // ─── VISOR MODAL DE DIAGRAMAS SVG EN ALTA DEFINICIÓN ─────────────────────
-  openSvgModal(src, title) {
-    if (!this.svgModal) return;
-    this.svgModalImg.src = src;
-    this.svgModalTitle.textContent = `📐 ${title || "Diagrama Conceptual SVG"}`;
-    this.svgModal.classList.add("open");
-    this.svgModalBackdrop.classList.add("open");
-  }
-
-  closeSvgModal() {
-    if (!this.svgModal) return;
-    this.svgModal.classList.remove("open");
-    this.svgModalBackdrop.classList.remove("open");
-    setTimeout(() => {
-      this.svgModalImg.src = "";
-    }, 300);
-  }
+  // (Visor SVG unificado al final de la clase con soporte de zoom y pan)
 
   // ─── CRONÓMETRO REGRESIVO DE 30 MINUTOS ──────────────────────────────────
   toggleTimer() {
@@ -614,6 +609,11 @@ class PresentationApp {
       this.btnSvgMaximize.textContent = "⛶ Maximizar";
     }
     this.resetSvgTransform();
+    setTimeout(() => {
+      if (this.svgModalImg && !this.svgModal.classList.contains("open")) {
+        this.svgModalImg.src = "";
+      }
+    }, 300);
   }
 
   setSvgZoom(newZoom) {

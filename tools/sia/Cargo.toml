@@ -1,0 +1,24 @@
+[package]
+name = "sia"
+version = "0.1.0"
+edition = "2021"
+description = "CLI académico Docs-as-Code, auditor APA 7 y filtro Pandoc para el TFG SIA CURZAS-UNCo"
+
+[lib]
+name = "sia"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sia"
+path = "src/main.rs"
+
+[[bin]]
+name = "sia-filter"
+path = "src/bin/sia_filter.rs"
+
+[dependencies]
+regex = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+toml = "1.2"
