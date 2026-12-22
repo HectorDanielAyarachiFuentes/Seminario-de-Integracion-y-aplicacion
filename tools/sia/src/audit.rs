@@ -54,15 +54,14 @@ pub fn run_audit(root: &Path, cfg: &SiaConfig, target_name: Option<&str>) -> Res
 
     let mut report = AuditReport::default();
 
-    // 1. Recolectar archivos `.qmd` del target (documento principal + secciones/ si existe).
-    let qmd_abs = root.join(&target.qmd);
-    let qmd_files = collect_target_qmds(&qmd_abs);
+    // 1. Recolectar archivos fuente (`.md` / `.qmd`) del target.
+    let qmd_files = target.source_files(root);
     if qmd_files.is_empty() {
         report.findings.push(Finding {
             severity: Severity::Error,
             category: "Archivos",
-            file: target.qmd.display().to_string(),
-            message: format!("No se encontró el archivo QMD del target `{target_id}`."),
+            file: target_id.to_string(),
+            message: format!("No se encontraron archivos fuente para el target `{target_id}`."),
         });
         return Ok(report);
     }
@@ -90,27 +89,7 @@ pub fn run_audit(root: &Path, cfg: &SiaConfig, target_name: Option<&str>) -> Res
     Ok(report)
 }
 
-fn collect_target_qmds(main_qmd: &Path) -> Vec<PathBuf> {
-    let mut files = Vec::new();
-    if main_qmd.is_file() {
-        files.push(main_qmd.to_path_buf());
-    }
-    if let Some(parent) = main_qmd.parent() {
-        let sec_dir = parent.join("secciones");
-        if sec_dir.is_dir() {
-            if let Ok(entries) = fs::read_dir(&sec_dir) {
-                let mut sub = entries
-                    .filter_map(Result::ok)
-                    .map(|e| e.path())
-                    .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("qmd"))
-                    .collect::<Vec<_>>();
-                sub.sort();
-                files.extend(sub);
-            }
-        }
-    }
-    files
-}
+// (La recolección de archivos fuente ahora vive en `TargetConfig::source_files`)
 
 fn rel_display(root: &Path, path: &Path) -> String {
     path.strip_prefix(root)
@@ -265,9 +244,19 @@ fn audit_qmd_style(root: &Path, qmd: &Path, report: &mut AuditReport) {
         if line.contains("&nbsp;&nbsp;") {
             report.findings.push(Finding {
                 severity: Severity::Warning,
-                category: "Edición QMD",
+                category: "Edición",
                 file: format!("{rel}:{line_no}"),
-                message: "Espaciado manual con múltiples `&nbsp;`; preferir tabla sin bordes o plantilla.".to_string(),
+                message: "Espaciado manual con múltiples `&nbsp;`; usar texto limpio o tabla.".to_string(),
+            });
+        }
+        if qmd.extension().and_then(|s| s.to_str()) == Some("md")
+            && (line.contains("when-format=") || line.contains("=typst") || line.contains("=openxml"))
+        {
+            report.findings.push(Finding {
+                severity: Severity::Warning,
+                category: "Fuente única",
+                file: format!("{rel}:{line_no}"),
+                message: "Bloque específico de formato en Markdown puro; usar marcadores semánticos o `sia.toml`.".to_string(),
             });
         }
     }

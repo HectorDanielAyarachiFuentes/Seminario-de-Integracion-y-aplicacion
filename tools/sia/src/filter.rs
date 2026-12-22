@@ -1,10 +1,15 @@
-//! Filtro JSON nativo de Pandoc para Quarto (`.qmd` -> `typst` / `docx`).
+//! Filtro JSON nativo de Pandoc en Rust (Markdown -> `typst` / `docx`).
 //!
-//! 1. Convierte `<br>` / `<br/>` HTML inline a `LineBreak` nativo de Pandoc.
-//! 2. Expande bloques semánticos `.tfg-caratula`, `.tfg-indice` y `.tfg-inicio-cuerpo`
-//!    usando los metadatos centralizados bajo `tfg:` en el YAML del documento.
+//! - Convierte `<br>` HTML inline a `LineBreak`.
+//! - Expande bloques semánticos `.tfg-caratula`, `.tfg-indice`, `.tfg-inicio-cuerpo`,
+//!   `.tfg-pagebreak` y `.tfg-firma` usando los metadatos `tfg:` del documento.
+//! - En `typst`, traduce `Div[align="center"]` a `#align(center)[...]` y envuelve `#refs`
+//!   en un bloque `<refs>` con sangría francesa APA 7.
+//! - En `docx`, sustituye imágenes `.svg` por sus versiones `.png` pre-rasterizadas vía `SIA_SVG_MAP`.
 
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
+use std::env;
 
 /// Información académica extraída del bloque YAML `meta.tfg`.
 #[derive(Debug, Clone)]
@@ -111,30 +116,24 @@ fn inline_to_string(node: &Value) -> String {
             .and_then(Value::as_str)
             .unwrap_or("")
             .to_string(),
-        Some("Quoted") => node
+        Some("Quoted") | Some("Span") | Some("Link") => node
             .get("c")
             .and_then(Value::as_array)
             .and_then(|arr| arr.get(1))
             .and_then(Value::as_array)
             .map(|arr| arr.iter().map(inline_to_string).collect::<String>())
             .unwrap_or_default(),
-        Some("Emph") | Some("Strong") | Some("Strikeout") | Some("Underline") | Some("SmallCaps") => node
-            .get("c")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().map(inline_to_string).collect::<String>())
-            .unwrap_or_default(),
-        Some("Span") | Some("Link") => node
-            .get("c")
-            .and_then(Value::as_array)
-            .and_then(|arr| arr.get(1))
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().map(inline_to_string).collect::<String>())
-            .unwrap_or_default(),
+        Some("Emph") | Some("Strong") | Some("Strikeout") | Some("Underline") | Some("SmallCaps") => {
+            node.get("c")
+                .and_then(Value::as_array)
+                .map(|arr| arr.iter().map(inline_to_string).collect::<String>())
+                .unwrap_or_default()
+        }
         _ => String::new(),
     }
 }
 
-/// Escapa caracteres especiales de Typst en contenido de texto plano.
+/// Escapa caracteres especiales de Typst en texto plano.
 pub fn escape_typst(input: &str) -> String {
     let mut out = String::with_capacity(input.len() + 8);
     for ch in input.chars() {
@@ -149,6 +148,13 @@ pub fn escape_typst(input: &str) -> String {
     out
 }
 
+fn escape_xml(input: &str) -> String {
+    input
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+}
+
 fn is_html_br(raw_fmt: &str, raw_txt: &str) -> bool {
     if raw_fmt != "html" {
         return false;
@@ -157,56 +163,103 @@ fn is_html_br(raw_fmt: &str, raw_txt: &str) -> bool {
     trimmed == "<br>" || trimmed == "<br/>" || trimmed == "<br />"
 }
 
+fn load_svg_map_from_env() -> HashMap<String, String> {
+    let Ok(raw) = env::var("SIA_SVG_MAP") else {
+        return HashMap::new();
+    };
+    serde_json::from_str::<HashMap<String, String>>(&raw).unwrap_or_default()
+}
+
 /// Transforma el AST JSON completo de Pandoc para el formato destino (`typst` o `docx`).
 pub fn transform_pandoc_ast(mut ast: Value, format: &str) -> Value {
     let tfg_meta = ast.get("meta").and_then(TfgMeta::from_pandoc_meta);
+    let svg_map = if format.contains("docx") {
+        load_svg_map_from_env()
+    } else {
+        HashMap::new()
+    };
+
     if let Some(blocks) = ast.get_mut("blocks").and_then(Value::as_array_mut) {
-        let transformed = transform_block_list(blocks, tfg_meta.as_ref(), format);
+        let transformed = transform_block_list(blocks, tfg_meta.as_ref(), format, &svg_map);
         *blocks = transformed;
     }
     ast
 }
 
-fn transform_block_list(blocks: &[Value], tfg: Option<&TfgMeta>, format: &str) -> Vec<Value> {
+fn transform_block_list(
+    blocks: &[Value],
+    tfg: Option<&TfgMeta>,
+    format: &str,
+    svg_map: &HashMap<String, String>,
+) -> Vec<Value> {
     let mut out = Vec::with_capacity(blocks.len());
     for block in blocks {
-        if let Some(expanded) = expand_tfg_div(block, tfg, format) {
+        if let Some(expanded) = expand_special_div(block, tfg, format, svg_map) {
             out.extend(expanded);
             continue;
         }
-        out.push(transform_node(block.clone(), tfg, format));
+        out.push(transform_node(block.clone(), tfg, format, svg_map));
     }
     out
 }
 
-fn expand_tfg_div(block: &Value, tfg: Option<&TfgMeta>, format: &str) -> Option<Vec<Value>> {
+fn expand_special_div(
+    block: &Value,
+    tfg: Option<&TfgMeta>,
+    format: &str,
+    svg_map: &HashMap<String, String>,
+) -> Option<Vec<Value>> {
     if block.get("t").and_then(Value::as_str)? != "Div" {
         return None;
     }
-    let meta = tfg?;
     let c = block.get("c")?.as_array()?;
     let attr = c.first()?.as_array()?;
+    let id = attr.first()?.as_str().unwrap_or("");
     let classes = attr.get(1)?.as_array()?;
+    let kvs = attr.get(2)?.as_array()?;
+    let inner_blocks = c.get(1)?.as_array()?;
+
     let has_class = |name: &str| classes.iter().any(|cl| cl.as_str() == Some(name));
+    let is_centered = kvs.iter().any(|pair| {
+        pair.as_array()
+            .is_some_and(|p| p.len() == 2 && p[0].as_str() == Some("align") && p[1].as_str() == Some("center"))
+    });
 
     let is_typst = format.contains("typst");
     let is_docx = format.contains("docx");
 
+    if has_class("tfg-pagebreak") {
+        if is_typst {
+            return Some(vec![raw_typst_block("#pagebreak()".to_string())]);
+        }
+        if is_docx {
+            return Some(vec![raw_openxml_block(
+                r#"<w:p><w:r><w:br w:type="page"/></w:r></w:p>"#,
+            )]);
+        }
+    }
+
     if has_class("tfg-caratula") {
+        let meta = tfg?;
         if is_typst {
             return Some(vec![raw_typst_block(render_typst_caratula(meta))]);
         }
         if is_docx {
             return Some(render_docx_caratula(meta));
         }
-    } else if has_class("tfg-indice") {
+    }
+
+    if has_class("tfg-indice") {
         if is_typst {
             return Some(vec![raw_typst_block(render_typst_indice())]);
         }
         if is_docx {
             return Some(render_docx_indice());
         }
-    } else if has_class("tfg-inicio-cuerpo") {
+    }
+
+    if has_class("tfg-inicio-cuerpo") {
+        let meta = tfg?;
         if is_typst {
             return Some(vec![raw_typst_block(render_typst_inicio_cuerpo(meta))]);
         }
@@ -214,13 +267,46 @@ fn expand_tfg_div(block: &Value, tfg: Option<&TfgMeta>, format: &str) -> Option<
             return Some(render_docx_inicio_cuerpo(meta));
         }
     }
+
+    if has_class("tfg-firma") {
+        let meta = tfg?;
+        if is_typst {
+            return Some(vec![raw_typst_block(render_typst_firma(meta))]);
+        }
+        if is_docx {
+            return Some(render_docx_firma(meta));
+        }
+    }
+
+    if is_typst && id == "refs" {
+        let mut out = vec![raw_typst_block(
+            "#block[\n  #set par(first-line-indent: 0pt, hanging-indent: 1.27cm)".to_string(),
+        )];
+        out.extend(transform_block_list(inner_blocks, tfg, format, svg_map));
+        out.push(raw_typst_block("] <refs>".to_string()));
+        return Some(out);
+    }
+
+    if is_typst && is_centered {
+        let mut out = vec![raw_typst_block("#align(center)[".to_string())];
+        out.extend(transform_block_list(inner_blocks, tfg, format, svg_map));
+        out.push(raw_typst_block("]".to_string()));
+        return Some(out);
+    }
+
     None
 }
 
-fn transform_node(node: Value, tfg: Option<&TfgMeta>, format: &str) -> Value {
+fn transform_node(
+    node: Value,
+    tfg: Option<&TfgMeta>,
+    format: &str,
+    svg_map: &HashMap<String, String>,
+) -> Value {
     match node {
         Value::Object(mut obj) => {
-            if obj.get("t").and_then(Value::as_str) == Some("RawInline") {
+            let tag = obj.get("t").and_then(Value::as_str).unwrap_or("");
+            if tag == "RawInline" {
                 if let Some(arr) = obj.get("c").and_then(Value::as_array) {
                     if arr.len() == 2 {
                         let fmt = arr[0].as_str().unwrap_or("");
@@ -230,26 +316,41 @@ fn transform_node(node: Value, tfg: Option<&TfgMeta>, format: &str) -> Value {
                         }
                     }
                 }
-            }
-            if obj.get("t").and_then(Value::as_str) == Some("Div") {
+            } else if tag == "Image" && !svg_map.is_empty() {
+                if let Some(Value::Array(c_arr)) = obj.get_mut("c") {
+                    if c_arr.len() == 3 {
+                        if let Some(Value::Array(target)) = c_arr.get_mut(2) {
+                            if let Some(src) = target.first().and_then(Value::as_str) {
+                                let norm = src.replace('\\', "/");
+                                if let Some(png_path) = svg_map.get(&norm) {
+                                    target[0] = Value::String(png_path.clone());
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if tag == "Div" {
                 if let Some(Value::Array(c_arr)) = obj.get_mut("c") {
                     if c_arr.len() == 2 {
                         if let Some(inner) = c_arr[1].as_array() {
-                            c_arr[1] = Value::Array(transform_block_list(inner, tfg, format));
+                            c_arr[1] = Value::Array(transform_block_list(inner, tfg, format, svg_map));
                         }
                         return Value::Object(obj);
                     }
                 }
             }
+
             let mut next = Map::with_capacity(obj.len());
             for (k, v) in obj {
-                next.insert(k, transform_node(v, tfg, format));
+                next.insert(k, transform_node(v, tfg, format, svg_map));
             }
             Value::Object(next)
         }
-        Value::Array(arr) => {
-            Value::Array(arr.into_iter().map(|item| transform_node(item, tfg, format)).collect())
-        }
+        Value::Array(arr) => Value::Array(
+            arr.into_iter()
+                .map(|item| transform_node(item, tfg, format, svg_map))
+                .collect(),
+        ),
         other => other,
     }
 }
@@ -260,19 +361,6 @@ fn raw_typst_block(code: String) -> Value {
 
 fn raw_openxml_block(xml: &str) -> Value {
     json!({"t": "RawBlock", "c": ["openxml", xml]})
-}
-
-fn str_inlines(text: &str) -> Vec<Value> {
-    let mut inlines = Vec::new();
-    let mut first = true;
-    for part in text.split(' ') {
-        if !first {
-            inlines.push(json!({"t": "Space"}));
-        }
-        first = false;
-        inlines.push(json!({"t": "Str", "c": part}));
-    }
-    inlines
 }
 
 fn render_typst_caratula(meta: &TfgMeta) -> String {
@@ -377,107 +465,159 @@ fn render_typst_inicio_cuerpo(meta: &TfgMeta) -> String {
     )
 }
 
-fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
-    let mut prof_inlines = Vec::new();
-    prof_inlines.extend(str_inlines("Profesores: "));
-    for (idx, p) in meta.profesores.iter().enumerate() {
+fn render_typst_firma(meta: &TfgMeta) -> String {
+    format!(
+        r#"#v(0.4cm)
+#align(center)[
+  #set par(first-line-indent: 0pt)
+  #line(length: 65%, stroke: 0.5pt + black)
+  #v(0.2em)
+  #text(weight: "bold")[{}] \
+  {} \
+  Estudiante del CCC de la Licenciatura en Gestión de Recursos Humanos \
+  {} — CURZAS-UNCo
+]"#,
+        escape_typst(&meta.estudiante.replace("Tec. Sup. en RRHH ", "Tec. Sup. ")),
+        escape_typst(&meta.dni_legajo),
+        escape_typst(&meta.departamento),
+    )
+}
+
+fn oxml_centered_lines(lines: &[(&str, bool, bool, &str)], space_after: &str) -> String {
+    let mut runs = String::new();
+    for (idx, (txt, bold, italic, sz)) in lines.iter().enumerate() {
         if idx > 0 {
-            prof_inlines.push(json!({"t": "LineBreak"}));
-            prof_inlines.push(json!({"t": "Str", "c": "\u{00A0}".repeat(19)}));
+            runs.push_str("<w:r><w:br/></w:r>");
         }
-        prof_inlines.extend(str_inlines(p));
+        let b = if *bold { "<w:b/><w:bCs/>" } else { "" };
+        let i = if *italic { "<w:i/><w:iCs/>" } else { "" };
+        runs.push_str(&format!(
+            r#"<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>{b}{i}<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>"#,
+            escape_xml(txt)
+        ));
     }
+    format!(
+        r#"<w:p><w:pPr><w:jc w:val="center"/><w:ind w:firstLine="0" w:left="0"/><w:spacing w:before="0" w:after="{space_after}" w:line="288" w:lineRule="auto"/></w:pPr>{runs}</w:p>"#
+    )
+}
 
-    let mut materia_block = str_inlines(&format!("Materia: {}", meta.materia));
-    materia_block.push(json!({"t": "LineBreak"}));
-    materia_block.extend(prof_inlines);
+fn oxml_left_lines(lines: &[String], space_after: &str) -> String {
+    let mut runs = String::new();
+    for (idx, line) in lines.iter().enumerate() {
+        if idx > 0 {
+            runs.push_str("<w:r><w:br/></w:r>");
+        }
+        runs.push_str(&format!(
+            r#"<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>"#,
+            escape_xml(line)
+        ));
+    }
+    format!(
+        r#"<w:p><w:pPr><w:jc w:val="left"/><w:ind w:firstLine="0" w:left="0"/><w:spacing w:before="0" w:after="{space_after}" w:line="288" w:lineRule="auto"/></w:pPr>{runs}</w:p>"#
+    )
+}
 
-    let mut estudiante_block = str_inlines(&format!("Estudiante: {}", meta.estudiante));
-    estudiante_block.push(json!({"t": "LineBreak"}));
-    estudiante_block.extend(str_inlines(&format!("DNI y LEGAJO: {}", meta.dni_legajo)));
-    estudiante_block.push(json!({"t": "LineBreak"}));
-    estudiante_block.extend(str_inlines(&format!("Email: {}", meta.email)));
+fn oxml_section_break() -> Value {
+    raw_openxml_block(
+        r#"<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/><w:type w:val="nextPage"/></w:sectPr></w:pPr></w:p>"#,
+    )
+}
 
-    let mut dir_block = str_inlines(&format!("Director/a: {}", meta.director));
-    dir_block.push(json!({"t": "LineBreak"}));
-    dir_block.extend(str_inlines(&format!("Codirector/a: {}", meta.codirector)));
-
-    let mut inst_block = str_inlines(&meta.institucion);
-    inst_block.push(json!({"t": "LineBreak"}));
-    inst_block.extend(str_inlines(&meta.sede));
-    inst_block.push(json!({"t": "LineBreak"}));
-    inst_block.extend(str_inlines(&meta.departamento));
-
-    let mut title_block = vec![json!({"t": "Strong", "c": str_inlines(&meta.titulo)})];
-    title_block.push(json!({"t": "LineBreak"}));
-    title_block.push(json!({"t": "Emph", "c": str_inlines(&format!("({})", meta.subtitulo))}));
-
-    let centered_top = json!({
-        "t": "Div",
-        "c": [
-            ["", [], [["align", "center"]]],
-            [
-                {"t": "Para", "c": [{"t": "Image", "c": [["", [], [["width", "115px"]]], [], [&meta.logo, ""]]}]},
-                {"t": "Para", "c": [{"t": "LineBreak"}]},
-                {"t": "Para", "c": inst_block},
-                {"t": "Para", "c": [{"t": "LineBreak"}]},
-                {"t": "Para", "c": str_inlines(&meta.carrera)},
-                {"t": "Para", "c": [{"t": "LineBreak"}]},
-                {"t": "Para", "c": title_block},
-            ]
-        ]
+fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
+    let logo_para = json!({
+        "t": "Para",
+        "c": [{"t": "Image", "c": [["", [], [["width", "115px"]]], [], [&meta.logo, ""]]}]
     });
 
-    let centered_bottom = json!({
-        "t": "Div",
-        "c": [
-            ["", [], [["align", "center"]]],
-            [{"t": "Para", "c": str_inlines(&format!("Año {}", meta.anio))}]
-        ]
-    });
+    let inst_xml = oxml_centered_lines(
+        &[
+            (&meta.institucion, false, false, "24"),
+            (&meta.sede, false, false, "24"),
+            (&meta.departamento, false, false, "24"),
+        ],
+        "240",
+    );
+    let carrera_xml = oxml_centered_lines(&[(&meta.carrera, false, false, "24")], "280");
+    let sub_paren = format!("({})", meta.subtitulo);
+    let titulo_xml = oxml_centered_lines(
+        &[
+            (&meta.titulo, true, false, "24"),
+            (&sub_paren, false, true, "22"),
+        ],
+        "360",
+    );
+
+    let mut prof_lines = Vec::new();
+    prof_lines.push(format!("Materia: {}", meta.materia));
+    for (idx, p) in meta.profesores.iter().enumerate() {
+        if idx == 0 {
+            prof_lines.push(format!("Profesores: {p}"));
+        } else {
+            prof_lines.push(format!("                   {p}"));
+        }
+    }
+    let meta1_xml = oxml_left_lines(&prof_lines, "200");
+    let meta2_xml = oxml_left_lines(
+        &[
+            format!("Estudiante: {}", meta.estudiante),
+            format!("DNI y LEGAJO: {}", meta.dni_legajo),
+            format!("Email: {}", meta.email),
+        ],
+        "200",
+    );
+    let meta3_xml = oxml_left_lines(
+        &[
+            format!("Director/a: {}", meta.director),
+            format!("Codirector/a: {}", meta.codirector),
+        ],
+        "420",
+    );
+    let anio_txt = format!("Año {}", meta.anio);
+    let anio_xml = oxml_centered_lines(&[(&anio_txt, false, false, "24")], "0");
 
     vec![
-        centered_top,
-        json!({"t": "Para", "c": [{"t": "LineBreak"}]}),
-        json!({"t": "Para", "c": materia_block}),
-        json!({"t": "Para", "c": estudiante_block}),
-        json!({"t": "Para", "c": dir_block}),
-        json!({"t": "Para", "c": [{"t": "LineBreak"}]}),
-        centered_bottom,
+        logo_para,
+        raw_openxml_block(&format!(
+            "{inst_xml}{carrera_xml}{titulo_xml}{meta1_xml}{meta2_xml}{meta3_xml}{anio_xml}"
+        )),
+        oxml_section_break(),
     ]
 }
 
 fn render_docx_indice() -> Vec<Value> {
-    let header = json!({
-        "t": "Header",
-        "c": [1, ["indice-de-contenidos", ["unnumbered"], []], str_inlines("Índice de Contenidos")]
-    });
-    let toc_xml = r#"<w:p>
-  <w:r>
-    <w:fldChar w:fldCharType="begin"/>
-    <w:instrText xml:space="preserve"> TOC \o "1-3" \h \z \u </w:instrText>
-    <w:fldChar w:fldCharType="separate"/>
-    <w:fldChar w:fldCharType="end"/>
-  </w:r>
-</w:p>"#;
-    vec![header, raw_openxml_block(toc_xml)]
+    let toc_title = oxml_centered_lines(&[("Índice de Contenidos", true, false, "24")], "180");
+    let placeholder = raw_openxml_block(
+        r#"<w:p><w:r><w:t>__SIA_TOC_PLACEHOLDER__</w:t></w:r></w:p>"#,
+    );
+    vec![raw_openxml_block(&toc_title), placeholder, oxml_section_break()]
 }
 
 fn render_docx_inicio_cuerpo(meta: &TfgMeta) -> Vec<Value> {
-    let mut inlines = vec![json!({"t": "Strong", "c": str_inlines(&meta.titulo)})];
-    inlines.push(json!({"t": "LineBreak"}));
-    inlines.push(json!({"t": "Emph", "c": str_inlines(&format!("({})", meta.subtitulo))}));
+    let sub_paren = format!("({})", meta.subtitulo);
+    let body_title = oxml_centered_lines(
+        &[
+            (&meta.titulo, true, false, "24"),
+            (&sub_paren, false, true, "22"),
+        ],
+        "220",
+    );
+    vec![raw_openxml_block(&body_title)]
+}
 
-    vec![
-        json!({
-            "t": "Div",
-            "c": [
-                ["", [], [["align", "center"]]],
-                [{"t": "Para", "c": inlines}]
-            ]
-        }),
-        json!({"t": "Para", "c": [{"t": "LineBreak"}]}),
-    ]
+fn render_docx_firma(meta: &TfgMeta) -> Vec<Value> {
+    let est = meta.estudiante.replace("Tec. Sup. en RRHH ", "Tec. Sup. ");
+    let dept = format!("{} — CURZAS-UNCo", meta.departamento);
+    let xml = oxml_centered_lines(
+        &[
+            ("__________________________________________________", false, false, "24"),
+            (&est, true, false, "24"),
+            (&meta.dni_legajo, false, false, "24"),
+            ("Estudiante del CCC de la Licenciatura en Gestión de Recursos Humanos", false, false, "24"),
+            (&dept, false, false, "24"),
+        ],
+        "120",
+    );
+    vec![raw_openxml_block(&xml)]
 }
 
 #[cfg(test)]
@@ -516,5 +656,20 @@ mod tests {
         let code = out["blocks"][0]["c"][1].as_str().unwrap();
         assert!(code.contains("Mi TFG"));
         assert!(code.contains(r"user\@gmail.com"));
+    }
+
+    #[test]
+    fn expands_pagebreak_and_refs_for_typst() {
+        let ast = json!({
+            "pandoc-api-version": [1, 23, 1, 2],
+            "meta": {},
+            "blocks": [
+                {"t": "Div", "c": [["", ["tfg-pagebreak"], []], []]},
+                {"t": "Div", "c": [["refs", [], []], [{"t": "Para", "c": [{"t": "Str", "c": "Ref"}]}]]}
+            ]
+        });
+        let out = transform_pandoc_ast(ast, "typst");
+        assert_eq!(out["blocks"][0]["c"][1], "#pagebreak()");
+        assert_eq!(out["blocks"][3]["c"][1], "] <refs>");
     }
 }

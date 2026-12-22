@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
-const WATCHED_EXTENSIONS: &[&str] = &["qmd", "typ", "bib", "csl", "yml", "yaml"];
+const WATCHED_EXTENSIONS: &[&str] = &["md", "qmd", "typ", "bib", "csl", "yml", "yaml"];
 
 /// Inicia el bucle de vigilancia sobre los archivos fuente del target elegido.
 pub fn run_watch(
@@ -24,8 +24,12 @@ pub fn run_watch(
 
     let mut roots_to_watch: Vec<PathBuf> = target.watch_dirs.iter().map(|d| root.join(d)).collect();
     if roots_to_watch.is_empty() {
-        if let Some(p) = root.join(&target.qmd).parent() {
-            roots_to_watch.push(p.to_path_buf());
+        if let Some(base) = &target.base_dir {
+            roots_to_watch.push(root.join(base));
+        } else if let Some(qmd) = &target.qmd {
+            if let Some(p) = root.join(qmd).parent() {
+                roots_to_watch.push(p.to_path_buf());
+            }
         }
     }
 

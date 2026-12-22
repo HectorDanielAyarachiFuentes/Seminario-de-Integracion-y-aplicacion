@@ -1,7 +1,7 @@
 //! Punto de entrada del binario `sia`.
 
 use sia::audit::{run_audit, Severity};
-use sia::build::{build_target, BuildMode};
+use sia::build::{build_all_targets, build_target, BuildMode};
 use sia::config::SiaConfig;
 use sia::serve::serve_dir;
 use sia::watch::run_watch;
@@ -30,7 +30,15 @@ fn main() {
             println!("Targets configurados en sia.toml:");
             for (id, t) in &cfg.targets {
                 let mark = if id == &cfg.default_target { "*" } else { " " };
-                println!(" {mark} {id:<8} -> {} ({})", t.nombre, t.qmd.display());
+                let src_desc = if t.uses_rust_engine() {
+                    format!("rust ({} capítulos)", t.chapters.len())
+                } else {
+                    t.qmd
+                        .as_ref()
+                        .map(|p| p.display().to_string())
+                        .unwrap_or_default()
+                };
+                println!(" {mark} {id:<8} -> {} [{src_desc}]", t.nombre);
             }
         }
         other => {
@@ -80,6 +88,29 @@ fn cmd_build(root: &std::path::Path, cfg: &SiaConfig, args: &[String]) {
     let target = parse_target_flag(args);
     let mode = parse_build_mode(args);
     let raw_docx = args.iter().any(|a| a == "--raw-docx");
+
+    if args.iter().any(|a| a == "--all") {
+        let results = build_all_targets(root, cfg, mode, raw_docx).unwrap_or_else(|e| fatal(&e));
+        for (id, res) in results {
+            println!("\n>> [{id}]");
+            match res {
+                Ok(artifacts) => {
+                    for art in artifacts {
+                        let rel = art.path.strip_prefix(root).unwrap_or(&art.path);
+                        println!(
+                            " [OK] {:<4} -> {} ({:.1} KB) en {:.2}s",
+                            art.label,
+                            rel.display(),
+                            art.size_kb,
+                            art.elapsed_secs
+                        );
+                    }
+                }
+                Err(err) => eprintln!(" [ERROR] {err}"),
+            }
+        }
+        return;
+    }
 
     let artifacts = build_target(root, cfg, target.as_deref(), mode, raw_docx)
         .unwrap_or_else(|e| fatal(&e));
@@ -132,6 +163,14 @@ fn parse_target_flag(args: &[String]) -> Option<String> {
         if let Some(rest) = args[i].strip_prefix("--target=") {
             return Some(rest.to_string());
         }
+        match args[i].as_str() {
+            "--final" | "--tfg" => return Some("final".to_string()),
+            "--tp4" => return Some("tp4".to_string()),
+            "--tp3" => return Some("tp3".to_string()),
+            "--tp2" => return Some("tp2".to_string()),
+            "--tp1" => return Some("tp1".to_string()),
+            _ => {}
+        }
         i += 1;
     }
     None
@@ -153,8 +192,8 @@ fn print_help() {
 
 Uso:
   sia audit   [--target final|tp4|tp3|tp2|tp1]
-  sia build   [--target <id>] [--pdf | --word] [--raw-docx]
-  sia watch   [--target <id>] [--pdf | --word] [--raw-docx]
+  sia build   [--target <id> | --final | --tp4..--tp1 | --all] [--pdf | --word]
+  sia watch   [--target <id> | --final | --tp4..--tp1] [--pdf | --word]
   sia serve   [--port 4173]
   sia targets"#
     );

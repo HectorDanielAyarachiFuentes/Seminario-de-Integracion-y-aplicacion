@@ -2,7 +2,7 @@
 name = "sia"
 version = "0.1.0"
 edition = "2021"
-description = "CLI académico Docs-as-Code, auditor APA 7 y filtro Pandoc para el TFG SIA CURZAS-UNCo"
+description = "Motor único Docs-as-Code en Rust (Markdown -> PDF + DOCX APA 7) y auditor académico SIA CURZAS-UNCo"
 
 [lib]
 name = "sia"
@@ -17,8 +17,10 @@ name = "sia-filter"
 path = "src/bin/sia_filter.rs"
 
 [dependencies]
+quick-xml = "0.37"
 regex = "1.13"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"
 toml = "1.2"
+zip = { version = "2.6", default-features = false, features = ["deflate"] }

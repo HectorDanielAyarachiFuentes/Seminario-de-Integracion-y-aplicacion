@@ -1,4 +1,4 @@
-# Configuración central del CLI Rust `sia` (SIA CURZAS — UNCo)
+# Configuración única del motor Rust `sia` (SIA CURZAS — UNCo)
 
 default_target = "final"
 presentacion_dir = "presentacion"
@@ -7,15 +7,40 @@ diapositivas_qmd = "seminario_integracion/exposicion_final/diapositivas_defensa_
 
 [targets.final]
 nombre = "Final Proyecto TFG (Proyecto Integral de TFG)"
-qmd = "entregas/actividad_final/quarto/final_proyecto_tfg.qmd"
+engine = "rust"
+base_dir = "entregas/actividad_final/fuente"
+chapters = [
+  "01_problema_y_objetivos.md",
+  "02_marco_teorico_y_antecedentes.md",
+  "03_metodologia_y_cronograma.md",
+  "04_referencias_y_anexos.md",
+]
 pdf_out = "entregas/actividad_final/Final_Proyecto_TFG_Ayarachi_Fuentes.pdf"
 docx_out = "entregas/actividad_final/Final_Proyecto_TFG_Ayarachi_Fuentes.docx"
-bib = "entregas/actividad_final/quarto/referencias.bib"
-estilos = "entregas/actividad_final/quarto/estilos.typ"
-watch_dirs = [
-  "entregas/actividad_final/quarto",
-  "entregas/actividad_final/quarto/secciones",
+bib = "entregas/actividad_final/fuente/referencias.bib"
+csl = "entregas/actividad_final/fuente/apa.csl"
+watch_dirs = ["entregas/actividad_final/fuente"]
+
+[targets.final.meta]
+titulo = "Evaluación del Desempeño Docente y Factibilidad de Implementación de un Modelo de Retroalimentación 360° en el Departamento de Administración Pública del CURZAS-UNCo (2027)"
+subtitulo = "Final Proyecto TFG — Res. CD-CURZA N° 266/23"
+institucion = "Universidad Nacional del Comahue"
+sede = "Complejo Universitario Regional Zona Atlántica y Sur"
+departamento = "Departamento de Administración Pública"
+carrera = "Ciclo de Complementación Curricular de la Licenciatura en Gestión de Recursos Humanos"
+materia = "Seminario de Integración y Aplicación"
+profesores = [
+  "Dra. Deborah Noguera",
+  "Esp. Federico Abeiro",
+  "Esp. María Cecilia Aguirre",
 ]
+estudiante = "Tec. Sup. en RRHH Héctor Daniel Ayarachi Fuentes"
+dni_legajo = "DNI N° 35.492.138 — Legajo N° 8252"
+email = "hectordanielayarachifuentes@gmail.com"
+director = "(A designar)"
+codirector = "(A designar)"
+anio = "2026"
+logo = "assets/img/curzas.png"
 
 [targets.tp4]
 nombre = "Trabajo Práctico N° 4 (Proyecto Integral de TFG)"
@@ -31,7 +56,8 @@ watch_dirs = [
 
 [targets.tp3]
 nombre = "Trabajo Práctico N° 3 (Marco Teórico y Antecedentes)"
-qmd = "entregas/actividad_3/quarto/tp3_marco_teorico_antecedentes.qmd"
+qmd = "seminario_integracion/3_estado_cuestion_marco_teorico/trabajo_practico_3/tp3_marco_teorico_antecedentes.qmd"
+sync_with = "entregas/actividad_3/quarto/tp3_marco_teorico_antecedentes.qmd"
 pdf_out = "entregas/actividad_3/TP3_Ayarachi_Fuentes.pdf"
 docx_out = "entregas/actividad_3/TP3_Ayarachi_Fuentes.docx"
 bib = "entregas/actividad_3/quarto/referencias.bib"
@@ -40,7 +66,8 @@ watch_dirs = ["entregas/actividad_3/quarto"]
 
 [targets.tp2]
 nombre = "Trabajo Práctico N° 2 (Tema, Problema y Objetivos)"
-qmd = "entregas/actividad_2/quarto/tp2_diseno_problema.qmd"
+qmd = "seminario_integracion/2_el_problema/trabajo_practico_2/tp2_diseno_problema.qmd"
+sync_with = "entregas/actividad_2/quarto/tp2_diseno_problema.qmd"
 pdf_out = "entregas/actividad_2/TP2_Ayarachi_Fuentes.pdf"
 docx_out = "entregas/actividad_2/TP2_Ayarachi_Fuentes.docx"
 bib = "entregas/actividad_2/quarto/referencias.bib"
@@ -49,7 +76,8 @@ watch_dirs = ["entregas/actividad_2/quarto"]
 
 [targets.tp1]
 nombre = "Trabajo Práctico N° 1 (Análisis Metodológico)"
-qmd = "entregas/actividad_1/tp1_analisis_articulos.qmd"
+qmd = "seminario_integracion/1_introduccion/trabajo_practico_1/tp1_analisis_articulos.qmd"
+sync_with = "entregas/actividad_1/tp1_analisis_articulos.qmd"
 pdf_out = "entregas/actividad_1/TP1_Ayarachi_Fuentes.pdf"
 docx_out = "entregas/actividad_1/TP1_Ayarachi_Fuentes.docx"
 watch_dirs = ["entregas/actividad_1"]
