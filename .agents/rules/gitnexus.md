@@ -8,8 +8,8 @@ Este archivo define las directivas y pautas operativas obligatorias para el uso 
 
 GitNexus actúa como el **Cerebro Técnico y Arquitectural** del proyecto, complementando a NotebookLM (Cerebro Académico y Metodológico). Su función principal es:
 
-1. **Gobernar la Arquitectura *Docs-as-Code*:** Indexar y mapear las dependencias entre scripts de automatización (`compilar_todos.py`, `compilar_todos.ps1`), plantillas (`assets/`, `plantillas_pdf/`), filtros y documentos Quarto (`.qmd`) y Typst (`.typ`).
-2. **Protección del Pipeline de Compilación:** Salvaguardar la integridad de `compilar_todos.py` (post-procesador de Word/PDF, tablas APA 7, sangría francesa, numeración dinámica y carátulas) ante cualquier refactorización o adición.
+1. **Gobernar la Arquitectura *Docs-as-Code*:** Indexar y mapear las dependencias del motor en Rust (`tools/sia/src/*.rs`), filtros Pandoc (`filter.rs`), postprocesador OpenXML (`docx.rs`), auditoría (`audit.rs`), presentación web (`presentacion/js/*.js`) y configuración (`sia.toml`).
+2. **Protección del Pipeline de Compilación:** Salvaguardar la integridad de `tools/sia/` (compilación paralela PDF/DOCX, tablas APA 7, sangría francesa, numeración dinámica y carátulas) ante cualquier refactorización o adición.
 3. **Análisis de Impacto Previo (*Blast Radius*):** Garantizar que ninguna modificación técnica rompa entregas previas o flujos de trabajo existentes.
 
 ---
@@ -18,7 +18,7 @@ GitNexus actúa como el **Cerebro Técnico y Arquitectural** del proyecto, compl
 
 ### ✅ Obligatorio (Always Do):
 1. **Análisis de Impacto Antes de Editar:**
-   - Antes de modificar cualquier función, clase o método en `compilar_todos.py` u otros scripts, ejecutar el análisis de impacto:
+   - Antes de modificar cualquier función, struct o método en `tools/sia/src/`, `presentacion/js/` u otros scripts, ejecutar el análisis de impacto:
      ```powershell
      node .gitnexus/run.cjs impact "<nombreSimbolo>" --direction upstream --repo .
      ```

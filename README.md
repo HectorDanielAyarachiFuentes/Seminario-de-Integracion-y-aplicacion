@@ -20,7 +20,7 @@ Repositorio académico e institucional para el desarrollo progresivo del **Traba
 * **Línea de Investigación:** *Inteligencia Artificial y Gestión Humana en las Organizaciones*
 * **Normativa Aplicable:** Resolución CD-CURZAS N° 266/23 (Estructura de Proyecto de TFG de hasta 25 páginas)
 * **Estándar de Citación:** **Normas APA 7ma Edición** (American Psychological Association)
-* **Metodología Técnica:** *Docs-as-Code* académico con soporte dual **Quarto (`.qmd`)** y **Typst (`.typ`)**
+* **Metodología Técnica:** *Docs-as-Code* académico con motor único en Rust (`sia` + `sia.toml`) hacia **PDF (Typst)** y **Word (`.docx`)** en paralelo, y soporte **Quarto (`.qmd`)** para TPs históricos.
 
 ---
 
@@ -29,35 +29,25 @@ Repositorio académico e institucional para el desarrollo progresivo del **Traba
 El proyecto se encuentra modularizado en consonancia directa con las etapas pedagógicas de la cátedra:
 
 ```text
-IA - Humano - TESINA/
-├── .agents/                                 # Configuración, reglas y directrices de IA
-│   └── rules/
-│       ├── AGENTS.md                        # Reglas operativas y estándares del proyecto
-│       ├── supreme_guidelines.md            # Directrices de estilo APA 7 y diseño CURZAS
-│       └── notebooklm.md                    # Parámetros para uso de NotebookLM MCP
+Seminario de Integración y Aplicación/
+├── .agents/                                 # Reglas, filtros y skills del agente
+│   └── rules/                               # AGENTS.md, AGENTS_MADRE.md, control_bibliografico.md, gitnexus.md, etc.
 ├── assets/                                  # Recursos gráficos e identidad visual
 │   └── img/                                 # Logotipo oficial (curzas.png)
+├── auditor/                                 # Suites de skills de investigación científica y revisión
 ├── bibliografia/                            # Repositorio documental y artículos base
-├── compilar_todos.py                        # Pipeline automatizado de compilación dual
-├── entregas/                                # Carpeta unificada para PDFs y Word finales consolidados
+├── entregas/                                # Entregables compilados (.pdf, .docx y fuentes)
 │   ├── actividad_1/
 │   ├── actividad_2/
 │   ├── actividad_3/
-│   └── actividad_4/
-├── herramientas_quarto/                     # Ecosistema técnico y utilidades de automatización
-│   ├── plantillas_pdf/                      # Motores y plantillas (1_typst, 2_playwright, etc.)
-│   ├── herramientas/notebooklm/             # Scripts y documentación de NotebookLM
-│   └── pruebas/                             # Entorno de pruebas y validaciones técnicas
-├── presentacion/                            # Recursos para defensas y presentaciones
-├── pruebas/                                 # Entorno aislado para pruebas técnicas y scripts temporales
-└── seminario_integracion/                   # Módulos académicos y recursos oficiales
-    ├── 1_introduccion/                      # Fase 1: Introducción a la Investigación
-    ├── 2_el_problema/                       # Fase 2: Delimitación del Problema
-    ├── 3_estado_cuestion_marco_teorico/     # Fase 3: Antecedentes y Marco Conceptual
-    ├── 4_metodologia/                       # Fase 4: Diseño Metodológico y Proyecto Integral
-    ├── bases/                               # Normativa, resoluciones y digestos
-    ├── recursos_tfg/                        # Normativa institucional, resoluciones y estilo
-    └── redaccion_documento_final/           # Conectores, guías de estilo y defensa
+│   ├── actividad_4/
+│   ├── actividad_final/                     # Proyecto Integral TFG (`fuente/` en Markdown + `.bib` + `apa.csl`)
+│   └── comentarios/                         # Devoluciones de cátedra y análisis
+├── herramientas_quarto/                     # Utilidades auxiliares (NotebookLM MCP, etc.)
+├── presentacion/                            # App web interactiva 3D offline (Three.js + SVGs + datos)
+├── seminario_integracion/                   # Módulos académicos 1–4, exposición final y recursos oficiales
+├── sia.toml                                 # Configuración única de targets, metadatos y rutas del motor `sia`
+└── tools/sia/                               # CLI y filtro Pandoc escritos en Rust (`bin/sia.exe`, `src/`)
 ```
 
 ---
@@ -73,32 +63,33 @@ IA - Humano - TESINA/
 
 ---
 
-## 🚀 Flujo de Compilación Unificado: Quarto (`.qmd`) a Word y PDF
+## 🚀 Flujo de Compilación y Auditoría con Rust (`sia`)
 
-El proyecto utiliza **Quarto (`.qmd`)** como único código fuente, generando de forma automática y simultánea las versiones en **Word (`.docx`)** y **PDF (`.pdf`)** en la carpeta `Entregas/`:
+El proyecto utiliza **fuentes Markdown unificadas** en `entregas/actividad_final/fuente/` (target `final`, configurado en `sia.toml`) como fuente única de verdad, generando simultáneamente **PDF (Typst)** y **Word (`.docx` OpenXML APA 7)** sin depender de Python ni Quarto para el TFG final; los targets heredados (`tp1`–`tp4`) siguen soportados vía `sia build --target tpX`:
 
 ```powershell
-# 1. Compilar el TP activo a PDF y Word (.docx) simultáneamente
-python compilar_todos.py
+# 1. Compilar el target por defecto (`final`) a PDF y Word (.docx) en paralelo
+.\tools\sia\bin\sia.exe build
 
-# 2. Compilar SOLO versión PDF
-python compilar_todos.py --pdf
+# 2. Compilar SOLO versión PDF o SOLO versión Word (.docx)
+.\tools\sia\bin\sia.exe build --pdf
+.\tools\sia\bin\sia.exe build --word
 
-# 3. Compilar SOLO versión Word (.docx)
-python compilar_todos.py --word
+# 3. Auditar citas `.bib`, reglas APA 7, higiene y consistencia con presentación/diapositivas
+.\tools\sia\bin\sia.exe audit
 
-# 4. Modo Vigilante (recompila automáticamente en segundo plano al guardar)
-python compilar_todos.py --watch
+# 4. Modo Vigilante (recompila automáticamente al guardar)
+.\tools\sia\bin\sia.exe watch
+
+# 5. Servir presentación interactiva 3D offline en http://127.0.0.1:4173/
+.\tools\sia\bin\sia.exe serve
 ```
 
-### Compilación Manual con Quarto CLI:
+### Compilación Manual de Diapositivas/Dossier con Quarto CLI:
 
 ```powershell
-# Generar Word (.docx)
-quarto render "Seminario de Integración y Aplicación/1 - Introducción/Trabajo Práctico 1/tp1_analisis_articulos.qmd" --to docx
-
-# Generar PDF (.pdf)
-quarto render "Seminario de Integración y Aplicación/1 - Introducción/Trabajo Práctico 1/tp1_analisis_articulos.qmd" --to typst
+quarto render "seminario_integracion/exposicion_final/diapositivas_defensa_tfg.qmd" --to typst
+quarto render "seminario_integracion/exposicion_final/dossier_defensa_oral_tfg.qmd" --to typst
 ```
 
 ---

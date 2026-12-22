@@ -1,124 +1,101 @@
 # 🛡️ Banco de Preguntas Críticas y Respuestas para la Defensa Oral (SIA)
 
-**Tribunal Evaluador:** Dra. Deborah Noguera, Esp. Federico Abeiro, Esp. María Cecilia Aguirre  
-**Objetivo:** Proporcionar al tesista (Héctor Daniel Ayarachi Fuentes) respuestas estratégicas, fundamentadas teórica y normativamente, ante las interpelaciones más complejas del jurado.
+**Equipo Docente:** Dra. Deborah Noguera, Esp. Federico Abeiro, Esp. María Cecilia Aguirre  
+**Proyecto:** *Evaluación del Desempeño Docente y Factibilidad de Implementación de un Modelo de Retroalimentación 360° en el Departamento de Administración Pública del CURZAS-UNCo (2027)*  
+**Tesista:** Tec. Sup. Héctor Daniel Ayarachi Fuentes (Legajo N° 8252 — DNI N° 35.492.138)
 
 ---
 
-### ❓ Pregunta 1: "¿Por qué traer un modelo como la retroalimentación de 360°, nacido en corporaciones privadas anglosajonas, a una universidad pública argentina?"
-**Estrategia de Respuesta:** Desmarcarse del gerencialismo acrítico (Ibarra Colado) y fundamentar en Longo y De la Garza Toledo.
+### ❓ Pregunta 1: "¿Por qué analizar la factibilidad de un modelo 360°, nacido en corporaciones privadas, dentro de una universidad pública argentina?"
+**Estrategia de Respuesta:** Desmarcarse de la traslación gerencial acrítica y fundamentar en Longo (2004) y De la Garza Toledo (2001).
 > **Respuesta del Tesista:**  
-> *"Dra. Noguera, esa es precisamente la preocupación epistemológica central que abordamos en el Esquema 2. No estamos importando acríticamente una técnica gerencialista de mercado ni un instrumento punitivo.  
-> Como señala Francisco Longo (2004), la gestión pública requiere adaptar los dispositivos al contexto de los valores democráticos y de servicio estatal. En el ámbito corporativo, el 360° muchas veces se utiliza para fijar bonos o despedir personal; en nuestro diseño para el CURZAS, el modelo se reconfigura desde la sociología del trabajo no clásico de Enrique de la Garza Toledo.  
-> La docencia es una labor interactiva y colegiada. Por ende, la mirada multifuente (estudiante, par, autoevaluación y dirección) no busca tasar una mercancía, sino democratizar la retroalimentación, superar la soledad del aula y construir diagnósticos formativos para orientar el plan de capacitación pedagógica."*
+> *"Dra. Noguera, esa es una de las tensiones epistemológicas centrales del proyecto. Si bien la literatura sobre el 360° proviene del ámbito organizacional privado (Lepsinger & Lucia, 2009), no planteamos trasladar un instrumento salarial o punitivo.  
+> Apoyados en Enrique de la Garza Toledo (2001) y en el enfoque de gestión pública de Francisco Longo (2004), indagamos si resulta viable reconfigurar esa triangulación multiactoral con sentido estrictamente formativo, conectando la gestión del rendimiento con el desarrollo docente previsto en el Artículo 76 del Estatuto de la UNCo."*
 
 ---
 
-### ❓ Pregunta 2: "¿Cómo evitar que la evaluación de los estudiantes se convierta en un concurso de popularidad o en una represalia por exigencias académicas o desaprobaciones?"
-**Estrategia de Respuesta:** Apelar a la ponderación técnica, la temporalidad de la encuesta y la validez de constructo psicométrico (Rueda Beltrán).
+### ❓ Pregunta 2: "¿Cómo evitar que las opiniones estudiantiles se conviertan en sesgos de popularidad o represalias por exigencia académica?"
+**Estrategia de Respuesta:** Apelar a la triangulación multiactoral (Hernández-Villafaña & Luna Serrano, 2023), a las salvaguardas técnicas y al umbral $n \ge 5$.
 > **Respuesta del Tesista:**  
-> *"Es un riesgo real y ampliamente documentado en la literatura universitaria. Para neutralizarlo, nuestro diseño incorpora tres salvaguardas técnicas:  
-> 1. **Temporalidad del instrumento:** La encuesta estudiantil no se aplica durante los exámenes finales ni inmediatamente después de la entrega de notas, sino promediando el ciclo lectivo (semanas 10 a 12), evaluando el proceso pedagógico y no la calificación obtenida.  
-> 2. **Ponderación balanceada:** La voz estudiantil representa un 30% del sistema y se complementa con la autoevaluación reflexiva (20%), la mirada de pares de cátedra (30%) y la dirección departamental (20%). Ninguna fuente tiene poder de veto unilateral.  
-> 3. **Rúbricas comportamentales objetivadas:** Las preguntas no evalúan impresiones subjetivas como '¿le cae bien el profesor?', sino conductas observables: '¿cumple con el programa?', '¿ofrece devoluciones constructivas en los prácticos?', '¿utiliza la plataforma Moodle de forma accesible?'."*
+> *"Justamente la literatura empírica, como Hernández-Villafaña y Luna Serrano (2023) y Obando Freire et al. (2014), advierte el rechazo docente cuando la evaluación descansa solo en encuestas estudiantiles aisladas.  
+> El enfoque 360° contrapesa esa mirada integrando cuatro perspectivas: autoevaluación docente, coevaluación de pares, estudiantado y dirección departamental. Además, en el diseño institucional futuro postulamos como condición de viabilidad la custodia técnica neutral externa y una regla de umbral mínimo ($n \ge 5$ respuestas estudiantiles) para evitar reportes desagregados en comisiones muy reducidas."*
 
 ---
 
-### ❓ Pregunta 3: "¿Cómo convencer al gremio docente (ADUNC) de respaldar este proyecto sin que teman una persecución ideológica o precarización laboral?"
-**Estrategia de Respuesta:** Apelar al CCT 1246/15, al Art. 76 y al concepto de planificación situacional de Carlos Matus (juego de actores).
+### ❓ Pregunta 3: "¿Cómo compatibilizar una propuesta así con el Convenio Colectivo de Trabajo (Decreto N° 1246/2015) y el rol gremial de ADUNC?"
+**Estrategia de Respuesta:** Deslinde del Art. 75 del Estatuto, anclaje en el Art. 76 y arenas de poder compartido (Matus, 1993).
 > **Respuesta del Tesista:**  
-> *"Siguiendo la teoría de Carlos Matus, la viabilidad política se construye integrando al actor en la formulación del problema y no presentándole un hecho consumado.  
-> La clave que desarticula cualquier sospecha de persecución laboral es el **desacople normativo entre este sistema formativo y la estabilidad en el cargo**.  
-> La estabilidad docente está garantizada por el Convenio Colectivo de Trabajo (Decreto 1246/15) y la Ordenanza 021/04, los cuales este proyecto respeta de manera irrestricta. Nuestro sistema 360° se articula orgánicamente con el **Artículo 76 del CCT**, que obliga a la universidad a financiar y garantizar programas de capacitación y actualización pedagógica gratuita.  
-> Por ende, la propuesta se le presenta a ADUNC no como un tribunal inquisidor, sino como la herramienta que fundamenta los reclamos gremiales por más y mejor capacitación docente situada."*
+> *"Desde la Planificación Estratégica Situacional de Carlos Matus (1993), ninguna innovación en una universidad cogobernada es viable por imposición unilateral: debe construirse sobre variables de control compartido.  
+> Por eso el diseño parte de una condición normativa innegociable: deslindar por completo cualquier retroalimentación formativa de los expedientes de permanencia y vacancia del Artículo 75 del Estatuto (Ord. CS N° 0988/2025) y del Reglamento de Carrera Docente (Ord. CS N° 0910/1997), garantizando el pleno respeto al Convenio Colectivo (Decreto N° 1246/2015) e integrando a representantes paritarios de ADUNC como informantes clave desde la etapa exploratoria."*
 
 ---
 
-### ❓ Pregunta 4: "¿Qué ocurre con las cátedras unipersonales, muy habituales en sedes regionales como CURZAS? ¿Quién actúa como 'par de cátedra'?"
-**Estrategia de Respuesta:** Flexibilidad departamental y pares afines por área disciplinar.
+### ❓ Pregunta 4: "¿Qué ocurre con las cátedras unipersonales, tan habituales en el Departamento? ¿Quién actúa como par evaluador?"
+**Estrategia de Respuesta:** Coevaluación horizontal por área o tramo curricular (Objetivo Específico 3).
 > **Respuesta del Tesista:**  
-> *"Es una excelente observación sobre la realidad cotidiana de nuestra sede. Cuando una cátedra cuenta con equipo completo (Profesor Adjunto, JTP y Ayudante), la evaluación de pares es intra-cátedra.  
-> Sin embargo, para las asignaturas unipersonales, la arquitectura del sistema prevé la figura del **'Par Disciplinar por Área de Conocimiento'**, designado en el seno del Departamento Académico correspondiente (por ejemplo, entre docentes del área de Metodología de la Investigación o del área de Administración).  
-> Este par no evalúa el contenido doctrinario específico, sino dimensiones transversales: articulación interdisciplinaria, pertinencia de la bibliografía, integración en el plan de estudios del departamento y uso de entornos virtuales."*
+> *"Es una particularidad concreta del Departamento de Administración Pública y del CCC en Gestión de Recursos Humanos, donde muchas materias cuentan con un único docente sin auxiliares ni adjuntos.  
+> Para que el anillo de pares no quede vacante, el Objetivo Específico 3 incorpora explícitamente la indagación sobre la viabilidad de una **coevaluación horizontal por área o tramo curricular**, articulando docentes de asignaturas afines del mismo ciclo formativo en torno a criterios pedagógicos y curriculares compartidos."*
 
 ---
 
-### ❓ Pregunta 5: "¿Por qué adoptás un diseño metodológico mixto secuencial ($CUAL \rightarrow cuan$) y no fuiste directamente a una encuesta cuantitativa general?"
-**Estrategia de Respuesta:** Rigor epistemológico y adecuación al objeto de estudio sensible.
+### ❓ Pregunta 5: "¿Por qué elegiste un enfoque mixto con predominio cualitativo (`CUAL → cuan`) en lugar de aplicar directamente una encuesta masiva?"
+**Estrategia de Respuesta:** Profundidad en percepciones institucionales y complementación descriptiva (Hernández-Sampieri et al., 2014; Sautu, 2005).
 > **Respuesta del Tesista:**  
-> *"Profesor Abeiro, la elección del diseño secuencial explicativo ($CUAL \rightarrow cuan$) responde a la complejidad subjetiva del objeto evaluativo.  
-> Si hubiésemos iniciado con un cuestionario estandarizado cerrado, habríamos obtenido respuestas defensivas, con sesgo de deseabilidad o baja tasa de respuesta por desconfianza corporativa.  
-> La fase cualitativa inicial ($CUAL$), a través de las 8 entrevistas en profundidad, nos permite escuchar los temores, las expectativas y el vocabulario nativo de los actores. Solo a partir de esos significados construimos las categorías analíticas que luego parametrizamos y testeamos empíricamente en la muestra cuantitativa de 45 docentes ($cuan$). Lo cuali descubre; lo cuanti parametriza y valida."*
+> *"Profesor Abeiro, al tratarse de un estudio de caso situado sobre un objeto sensible ligado a la estabilidad laboral y la cultura departamental, la prioridad cualitativa (`CUAL`) es fundamental para explorar en profundidad las disposiciones, recelos y condiciones de acuerdo de los actores en sus propias categorías.  
+> El componente cuantitativo exploratorio (`cuan`) complementa ese análisis relevando tendencias descriptivas en una muestra más amplia mediante reactivos breves directos e invertidos (hasta 15 ítems), sin pretensiones inferenciales probabilísticas desproporcionadas."*
 
 ---
 
-### ❓ Pregunta 6: "¿No resulta escasa una muestra de solo 8 informantes en la fase cualitativa para un universo docente de 130 profesores?"
-**Estrategia de Respuesta:** Criterio de muestreo teórico, saturación y tipología muestral (Hernández Sampieri; Valles).
+### ❓ Pregunta 6: "¿Cómo se conforma la muestra cualitativa de $n = 9$ y cómo se articulan los $n = 45$ del sondeo frente a la población del Departamento?"
+**Estrategia de Respuesta:** Diferenciación poblacional ($N_{\text{doc}} \approx 38$, $N_{\text{est}} \approx 130$, $N_{\text{inst}} = 5$) y criterios teóricos/saturación (Glaser & Strauss, 1967).
 > **Respuesta del Tesista:**  
-> *"En investigación cualitativa, la validez no se mide por la representatividad estadística o probabilística, sino por la riqueza del dato y el criterio de **saturación teórica**.  
-> Los 8 informantes clave no fueron elegidos al azar: se utilizó un muestreo por máxima variación que garantiza tener representados los distintos claustros y realidades:  
-> - Docentes con dedicación exclusiva con investigación y docentes con dedicación simple que trabajan en la administración pública provincial;  
-> - Docentes antiguos con reválida consolidada y docentes jóvenes interinos;  
-> - La voz de la gestión (2 directores de departamento);  
-> - La voz gremial (1 referente sindical);  
-> - Y la voz estudiantil (1 consejero directivo).  
-> En este tipo de estudios situados, la literatura metodológica confirma que entre 6 y 10 entrevistas en profundidad permiten alcanzar la saturación conceptual sobre las percepciones organizacionales."*
+> *"El recorte poblacional abarca la totalidad del Departamento de Administración Pública: una estimación preliminar de alrededor de 38 docentes, 130 estudiantes avanzados y 5 actores de conducción y representación gremial, cuyo censo nominal exacto se verificará en mayo de 2027 vía Secretaría Académica y SIU-Guaraní.  
+> Sobre esa base, la submuestra cualitativa de $n = 9$ combina 4 docentes de cátedra —donde se aplica saturación teórica según Glaser y Strauss (1967)— con casos de contraste institucional calificados: 2 autoridades académicas, 1 paritario de ADUNC y 2 estudiantes avanzados (uno presencial en Viedma y uno híbrido en Nodos). La submuestra cuantitativa ($n = 45$) reúne 15 docentes (~40% de la planta) y 30 estudiantes (~23% de tramos avanzados), dejando excluidos a los 2 docentes y 5 estudiantes de la prueba piloto."*
 
 ---
 
-### ❓ Pregunta 7: "¿En qué se diferencia sustancialmente este modelo de la Carrera Docente de la Ordenanza 021/04 que ya aplica el CURZAS?"
-**Estrategia de Respuesta:** Cuadro comparativo implícito: Peridiocidad, Lógica y Devolución.
+### ❓ Pregunta 7: "¿En qué se diferencia esta propuesta del régimen actual de informes anuales y evaluaciones cuatrienales del Estatuto UNCo?"
+**Estrategia de Respuesta:** Contraste entre Arts. 74–75 (control administrativo-sumativo) y Art. 76 (desarrollo pedagógico formativo).
 > **Respuesta del Tesista:**  
-> *"La diferencia es radical y complementaria, no competitiva:  
-> - La **Ord. 021/04** es un régimen de evaluación **sumativa externa**, de periodicidad espaciada (cada 4 a 7 años), cuyo fin excluyente es la revalidación o revocación de la estabilidad en el cargo. Su dictamen es binario: apto o no apto.  
-> - Nuestro **Modelo 360°** es de evaluación **formativa interna y continua**, de periodicidad anual o bienal. No juzga la permanencia laboral ni genera sanciones; su producto es un **Informe de Retroalimentación Confidencial y Pedagógico** para el propio docente y una matriz agregada de necesidades de capacitación para la universidad. Uno decide quién se queda; el otro ayuda a que todos enseñen mejor."*
+> *"La diferencia radica en la finalidad y las consecuencias. Los informes anuales (Art. 74) y las evaluaciones cuatrienales ante tribunales externos (Art. 75 del Estatuto y Ord. CS N° 0910/1997) operan con lógica administrativa-sumativa: acreditan el cargo y dos evaluaciones negativas consecutivas determinan su vacancia.  
+> La retroalimentación 360° cuya factibilidad estudiamos no compite ni reemplaza ese régimen: se plantea como un dispositivo formativo, voluntario o consensuado y confidencial orientado exclusivamente a nutrir el perfeccionamiento pedagógico y el Programa Anual de Capacitación Docente (Art. 76)."*
 
 ---
 
-### ❓ Pregunta 8: "¿Afirmás que el proyecto tiene 'presupuesto cero incremental'. ¿Acaso las horas de trabajo, los servidores y los talleres no cuestan dinero?"
-**Estrategia de Respuesta:** Distinción económica entre costo financiero nuevo y costo de oportunidad de recursos instalados.
+### ❓ Pregunta 8: "¿Cómo es viable económicamente el trabajo de campo y cómo cubrís los 10 Nodos Territoriales sin costos de viaje?"
+**Estrategia de Respuesta:** Autofinanciamiento detallado (\$ 160.000 ARS) y diseño territorial digital.
 > **Respuesta del Tesista:**  
-> *"Efectivamente, profesora Aguirre. Desde la teoría presupuestaria del sector público distinguimos con precisión entre **gasto financiero incremental** y **costo de oportunidad institucional**.  
-> Cuando decimos 'presupuesto cero incremental' nos referimos a que el CURZAS no necesita solicitar partidas extraordinarias al Consejo Superior ni contratar licencias privadas de software como SAP SuccessFactors o Qualtrics.  
-> El sistema se monta sobre la capacidad instalada del CURZAS:  
-> 1. La plataforma Moodle y los entornos institucionales de Google ya forman parte de los costos fijos de la universidad;  
-> 2. Los talleres de co-diseño y las jornadas departamentales se integran en las semanas de planificación institucional ya existentes en el calendario académico;  
-> 3. La administración técnica del piloto es asumida como parte de las actividades del proyecto de investigación y transferencia del graduado. Es pura optimización de capacidades estatales preexistentes."*
+> *"Profesora Aguirre, la investigación es 100% autofinanciada con un presupuesto directo estimado en \$ 160.000 ARS (a noviembre de 2026, actualizado por IPC en 2027), cubriendo insumos de oficina, conectividad, traslados urbanos en Viedma y encuadernación, apoyado en herramientas libres (Quarto, Typst, R/PSPP, Zotero).  
+> El relevamiento en los 10 Nodos Territoriales (Valcheta, Ramos Mexía, Sierra Colorada, Los Menucos, Maquinchao, Ingeniero Jacobacci, SAO/Las Grutas, Sierra Grande, General Conesa y Río Colorado) se realiza mediante formularios digitales autoadministrados y salas de videoconferencia institucionales, sin generar costos extraordinarios de traslado."*
 
 ---
 
-### ❓ Pregunta 9: "¿Cómo impacta este modelo en los 10 Nodos Territoriales del CURZAS (Jacobacci, Maquinchao, Valcheta, etc.), donde las distancias son enormes y la conectividad es frágil?"
-**Estrategia de Respuesta:** Inclusión territorial y diseño bimodal asincrónico.
+### ❓ Pregunta 9: "¿Qué recaudos éticos y técnicos garantizan la protección de los datos bajo la Ley N° 25.326?"
+**Estrategia de Respuesta:** Triple distinción ética: sondeo anónimo en origen vs. entrevistas confidenciales/seudonimizadas vs. criterios del modelo futuro.
 > **Respuesta del Tesista:**  
-> *"Esa es precisamente una de las mayores justificaciones de este TFG. Los docentes que viajan a los nodos o dictan bajo modalidad bimodal suelen experimentar un aislamiento pedagógico muy superior al de la sede Viedma.  
-> La arquitectura del sistema está diseñada para operar con **baja demanda de ancho de banda y de forma asincrónica**:  
-> - Los cuestionarios digitales son accesibles mediante teléfonos móviles sin consumo intensivo de datos;  
-> - Se integran a los coordinadores de los nodos territoriales como informantes clave sobre el clima y la recepción comunitaria;  
-> - El modelo permite visibilizar el esfuerzo extraordinario de la docencia en territorio, que los tribunales externos de la Ord. 021/04 rara vez ponderan en sus actas."*
+> *"Conforme a la Ley Nacional N° 25.326, diferenciamos con transparencia los tres planos:  
+> 1. En el sondeo cuantitativo rige el **anonimato técnico en origen** mediante tokens aleatorios de un solo uso sin registro de IP ni correos.  
+> 2. En las entrevistas no predicamos anonimato ante el investigador, sino **estricta confidencialidad profesional**, seudonimización con claves disociadas (`DOC-01`, `EST-01`) y **atribución funcional agregada** para actores singulares cuya identificación sería trivial.  
+> 3. Para un eventual modelo 360° futuro, se postulan custodia técnica neutral externa a la Dirección y el umbral mínimo de $n \ge 5$ respuestas estudiantiles por cátedra."*
 
 ---
 
-### ❓ Pregunta 10: "¿Qué garantías existen de que la evaluación entre pares no desate conflictos personales o 'ajustes de cuentas' en departamentos académicos con pocos docentes?"
-**Estrategia de Respuesta:** Doble ciego, agregación estadística y foco estricto en rúbricas de competencias.
+### ❓ Pregunta 10: "¿Cómo evitás sesgos al investigar el propio Departamento donde cursás como estudiante?"
+**Estrategia de Respuesta:** Vigilancia epistemológica y reflexividad metodológica (Bourdieu, 2003; Guber, 2004; Wainerman & Sautu, 2011).
 > **Respuesta del Tesista:**  
-> *"La micro-política en las organizaciones universitarias es un factor crítico. Para blindar el proceso ante rencillas personales:  
-> 1. **Anonimato y agregación:** El informe final de pares nunca individualiza quién dijo qué; se presentan promedios de área siempre que haya un mínimo de tres evaluadores. Si no se alcanza ese número crítico, no se desagrega el dato para evitar la identificación del informante.  
-> 2. **Rúbricas comportamentales no adjetivadas:** No se evalúan opiniones de personalidad ('es buen o mal compañero'), sino estándares verificables de cooperación pedagógica: 'comparte materiales de cátedra', 'coordina fechas de parciales para no saturar al estudiante', 'participa en reuniones de departamento'."*
+> *"Reconozco explícitamente esa doble posición situada como estudiante avanzado del CCC y egresado técnico de la institución. Para controlar el sesgo de deseabilidad social y las asimetrías de rol aplico salvaguardas de vigilancia epistemológica (Bourdieu, 2003; Guber, 2004): guías temáticas despersonalizadas centradas en dimensiones normativas y conceptuales, consentimientos informados escritos (Anexo IV), triangulación documental y cuantitativa independiente, y una actitud sostenida de extrañamiento reflexivo."*
 
 ---
 
-### ❓ Pregunta 11: "¿Por qué el cronograma está planificado para 7 meses en 2027 y no en 2026?"
-**Estrategia de Respuesta:** Realismo de los tiempos burocráticos universitarios y calendario paritario.
+### ❓ Pregunta 11: "¿Por qué el cronograma proyecta 7 meses entre mayo y noviembre de 2027?"
+**Estrategia de Respuesta:** Plazos reglamentarios de la Res. CD-CURZA N° 266/23 y calendario académico real.
 > **Respuesta del Tesista:**  
-> *"La elección del ciclo 2027 es una decisión de prudencia y viabilidad temporal:  
-> Durante el período 2025/2026 se completa la instancia de diseño y aprobación curricular del TFG en el marco de este Seminario de Integración y Aplicación, y se gestiona la toma de conocimiento formal ante el Consejo Directivo del CURZAS y la paritaria local.  
-> Pretender realizar el trabajo de campo de manera intempestiva en 2026, con el calendario ya cerrado y en medio de revalidadas docentes ordinarias, habría comprometido la receptividad del cuerpo docente. Iniciar en mayo de 2027 permite alinear la prueba piloto con el inicio del primer cuatrimestre regular y concluir en noviembre con el ciclo cerrado."*
+> *"Durante 2026 se concluye el cursado del Seminario y se tramitan la aprobación del Proyecto y la designación de Dirección conforme a los artículos 5° a 7° de la Resolución CD-CURZA N° 266/23.  
+> Desplegar el campo entre mayo y noviembre de 2027 permite gestionar el aval institucional en mayo, ejecutar entrevistas en junio, sostener la ventana de sondeo en junio–julio contemplando mesas de examen y receso invernal, triangular datos en agosto, redactar en septiembre–octubre y presentar la Tesina por mesa de entradas en noviembre."*
 
 ---
 
-### ❓ Pregunta 12: "¿Si las autoridades del CURZAS o el gremio docente deciden no aprobar la aplicación piloto del sistema, tu Trabajo Final pierde validez académica?"
-**Estrategia de Respuesta:** Diferenciar entre la validez científica de un proyecto de intervención y la decisión de política pública universitaria.
+### ❓ Pregunta 12: "¿Qué pasa si el trabajo de campo concluye que la implementación no es viable en algunas dimensiones?"
+**Estrategia de Respuesta:** Las condiciones de viabilidad operan como hipótesis abiertas de indagación (De la Garza Toledo, 2001).
 > **Respuesta del Tesista:**  
-> *"Absolutamente no, y el marco de la Resolución CD-CURZAS N° 266/23 lo ampara con total claridad.  
-> El Trabajo Final de Graduación de la Licenciatura en Gestión de Recursos Humanos consiste en el **diseño riguroso, fundado y viable de un proyecto de desarrollo institucional**, y no en la obligatoriedad de que la institución de turno lo promulgue como ley.  
-> El valor académico y metodológico de esta tesina reside en haber diagnosticado rigurosamente una vacancia, haber construido la arquitectura técnica de un modelo complejo de 360° adaptado a la universidad pública y haber demostrado su viabilidad en cinco dimensiones. El proyecto queda entregado como un bien público y un aporte concreto para cuando la comunidad universitaria decida dar el salto hacia una evaluación formativa y humanizante."*
+> *"El proyecto evita asumir de antemano el éxito de la implementación: formula las condiciones de viabilidad como hipótesis abiertas a contrastación empírica. Si el trabajo de campo detectara obstáculos normativos, culturales o técnicos determinantes —por ejemplo, respecto a las cátedras unipersonales o la capacidad administrativa—, identificar esos límites constituye en sí mismo un diagnóstico valioso para formular lineamientos orientativos realistas y situados."*

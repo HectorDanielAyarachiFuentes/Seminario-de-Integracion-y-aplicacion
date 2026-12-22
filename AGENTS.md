@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **Seminario-de-Integracion-y-aplicacion** (90 symbols, 135 relationships, 6 execution flows).
+This project is indexed by GitNexus as **Seminario-de-Integracion-y-aplicacion** (2080 symbols, 4828 relationships, 164 execution flows).
 
 > Index stale? Run `node .gitnexus/run.cjs analyze --index-only` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? Bootstrap with `npx`, `bunx`, or `pnpm dlx` — e.g. `bunx gitnexus@latest analyze` (npm 11 npx crash; #1939).
 
@@ -30,17 +30,6 @@ This project is indexed by GitNexus as **Seminario-de-Integracion-y-aplicacion**
 | `gitnexus://repo/Seminario-de-Integracion-y-aplicacion/processes` | All execution flows |
 | `gitnexus://repo/Seminario-de-Integracion-y-aplicacion/process/{name}` | Step-by-step execution trace |
 
-## CLI
-
-| Task | Read this skill file |
-| --- | --- |
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus-cli/SKILL.md` |
-
 <!-- gitnexus:end -->
 
 ---
@@ -54,7 +43,7 @@ Este repositorio corresponde al **Trabajo Final de Graduación (TFG) / Tesina** 
 * **Autor / Alumno:** Tec. Sup. Héctor Daniel Ayarachi Fuentes (Legajo N° 8252 — DNI N° 35.492.138).
 * **Equipo Docente:** Dra. Deborah Noguera (Responsable), Esp. Federico Abeiro y Esp. María Cecilia Aguirre (Ayudantes).
 * **Marco Normativo:** Resolución CD-CURZAS N° 266/23 (Estructura formal del TFG), Res. 26/23 y 28/24.
-* **Enfoque Técnico:** *Docs-as-Code* académico con soporte dual Quarto (`.qmd`) y Typst (`.typ`).
+* **Enfoque Técnico:** *Docs-as-Code* académico con motor propio en Rust (`tools/sia/bin/sia.exe` + `sia.toml`) que compila Markdown/Quarto hacia PDF (Typst) y Word (OpenXML) en paralelo.
 
 ---
 
@@ -69,7 +58,7 @@ El proyecto opera bajo un modelo de colaboración simbiótica entre dos motores 
 │    🧠 NOTEBOOKLM (Cerebro Académico)  │     🕸️ GITNEXUS (Cerebro Técnico)       │
 ├───────────────────────────────────────┼─────────────────────────────────────────┤
 │ • Rigor conceptual y epistemológico   │ • Integridad de código y arquitectura   │
-│ • Bibliografía de cátedra (SIA 1-4)   │ • Pipeline Docs-as-Code (compilar_todos)│
+│ • Bibliografía de cátedra (SIA 1-4)   │ • Motor Docs-as-Code en Rust (`sia`)   │
 │ • Resoluciones UNCo (Res. 266/23)     │ • Grafo de dependencias y llamadas      │
 │ • Consignas de TPs y devoluciones     │ • Análisis de impacto (blast radius)    │
 │ • Generación de resúmenes y audios    │ • Detección de cambios y regresiones    │
@@ -86,11 +75,13 @@ El proyecto opera bajo un modelo de colaboración simbiótica entre dos motores 
 * **Pautas de Estilo Visual y Normas APA 7ma Edición:** Ver [.agents/rules/supreme_guidelines.md](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/.agents/rules/supreme_guidelines.md).
 * **Convención de Commits Git (Español):** Ver [.agents/rules/git_commits.md](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/.agents/rules/git_commits.md).
 
-### 2. Pipeline de Compilación y Comandos Rápidos
-* **Compilar TP activo a Word (.docx) y PDF:** `python compilar_todos.py`
-* **Compilar únicamente versión PDF:** `python compilar_todos.py --pdf`
-* **Compilar únicamente versión Word:** `python compilar_todos.py --word`
-* **Modo Vigilante (compilación en vivo):** `python compilar_todos.py --watch`
+### 2. Pipeline de Compilación, Auditoría y Comandos Rápidos
+* **Compilar TFG final (`default_target`) a Word (.docx) y PDF:** `.\tools\sia\bin\sia.exe build`
+* **Compilar únicamente versión PDF:** `.\tools\sia\bin\sia.exe build --pdf`
+* **Compilar únicamente versión Word:** `.\tools\sia\bin\sia.exe build --word`
+* **Compilar otro target o todos (`tp1`–`tp4`, `final`):** `.\tools\sia\bin\sia.exe build --target tp4` / `--all`
+* **Modo Vigilante (compilación en vivo):** `.\tools\sia\bin\sia.exe watch`
+* **Auditoría APA 7, citas e inconsistencias:** `.\tools\sia\bin\sia.exe audit`
+* **Servir presentación interactiva 3D offline:** `.\tools\sia\bin\sia.exe serve`
 * **Análisis de impacto antes de editar código:** `node .gitnexus/run.cjs impact "<simbolo>" --direction upstream --repo .`
 * **Detección de cambios de grafo antes de commit:** `node .gitnexus/run.cjs detect-changes --scope all --repo .`
-

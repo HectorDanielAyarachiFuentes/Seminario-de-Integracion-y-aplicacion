@@ -18,35 +18,39 @@ Este archivo define la estructura, estándares y pautas operativas obligatorias 
 * **Autor / Estudiante:** **Tec. Sup. Héctor Daniel Ayarachi Fuentes** (Legajo N° 8252 — DNI N° 35.492.138).
 * **Línea de Investigación:** Inteligencia Artificial y Gestión Humana en las Organizaciones (*IA - Humano - TESINA*).
 * **Marco Normativo:** Resolución CD-CURZAS N° 266/23 (Estructura formal del TFG) y Res. 26/23, 28/24.
-* **Enfoque Técnico:** *Docs-as-Code* académico con **Quarto (`.qmd`)** como autoría central y renderizado dual (Word y PDF).
+* **Enfoque Técnico:** *Docs-as-Code* académico con motor único en Rust (`sia` + `sia.toml`) que compila Markdown unificado en `entregas/actividad_final/fuente/` hacia PDF (Typst) y Word (OpenXML) en paralelo, manteniendo soporte Quarto (`.qmd`) para TPs históricos.
 
 ---
 
 ## 📂 2. Arquitectura del Repositorio y Mapeo de Fases
 
 ```text
-IA - Humano - TESINA/
-├── .agents/                                 # Reglas, skills y configuración del agente
-│   └── rules/                               # AGENTS.md, gitnexus.md, notebooklm.md, supreme_guidelines.md, git_commits.md
+Seminario de Integración y Aplicación/
+├── .agents/                                 # Reglas, filtros y skills del agente
+│   └── rules/                               # AGENTS.md, AGENTS_MADRE.md, control_bibliografico.md, gitnexus.md, etc.
 ├── assets/img/curzas.png                    # Logotipo oficial CURZAS para carátulas
+├── auditor/                                 # Suites de skills de revisión científica
 ├── bibliografia/                            # Repositorio documental y artículos base
-├── compilar_todos.py                        # Pipeline automatizado de compilación dual
-├── entregas/                                # Entregas finales (.qmd, .docx, .pdf por actividad)
+├── entregas/                                # Entregables y fuentes por actividad
 │   ├── actividad_1/
 │   ├── actividad_2/
 │   ├── actividad_3/
-│   └── actividad_4/
-├── herramientas_quarto/                     # Ecosistema técnico y utilidades de automatización
-├── presentacion/                            # Recursos para defensas y presentaciones
-├── pruebas/                                 # Entorno aislado para pruebas técnicas y scripts temporales
-└── seminario_integracion/                   # Módulos académicos 1 a 4 y recursos oficiales
-    ├── 1_introduccion/
-    ├── 2_el_problema/
-    ├── 3_estado_cuestion_marco_teorico/
-    ├── 4_metodologia/
-    ├── bases/
-    ├── recursos_tfg/
-    └── redaccion_documento_final/
+│   ├── actividad_4/
+│   ├── actividad_final/                     # Proyecto Integral TFG (`fuente/` Markdown + `referencias.bib` + `apa.csl`)
+│   └── comentarios/                         # Devoluciones de cátedra
+├── herramientas_quarto/                     # Utilidades auxiliares (NotebookLM MCP)
+├── presentacion/                            # App web interactiva 3D offline para defensa
+├── seminario_integracion/                   # Módulos académicos 1–4, exposición final y recursos oficiales
+│   ├── 1_introduccion/
+│   ├── 2_el_problema/
+│   ├── 3_estado_cuestion_marco_teorico/
+│   ├── 4_metodologia/
+│   ├── bases/
+│   ├── exposicion_final/
+│   ├── recursos_tfg/
+│   └── redaccion_documento_final/
+├── sia.toml                                 # Configuración única de targets y metadatos (`sia`)
+└── tools/sia/                               # CLI, filtro Pandoc y postprocesador OpenXML en Rust
 ```
 
 ---
@@ -62,17 +66,20 @@ IA - Humano - TESINA/
 
 ---
 
-## 🛠️ 4. Ecosistema Tecnológico: Quarto y Pipeline de Compilación
+## 🛠️ 4. Ecosistema Tecnológico: Motor Rust `sia` y Pipeline de Compilación
 
-El proyecto utiliza **Quarto (`.qmd`)** como fuente única de verdad. Desde cada `.qmd`, `compilar_todos.py` post-procesa y genera automáticamente ambas salidas en `Entregas/`:
-1. **Versión Word (`.docx`):** Para revisiones de cátedra, sugerencias y control de cambios.
-2. **Versión PDF (`.pdf`):** Para presentación formal e impresión institucional APA 7.
+El proyecto utiliza fuentes **Markdown unificadas** en `entregas/actividad_final/fuente/` (configuradas en `sia.toml`) como fuente única de verdad, y mantiene soporte heredado Quarto (`.qmd`) para `tp1`–`tp4`. Desde un único comando, `.\tools\sia\bin\sia.exe` genera en paralelo ambas salidas:
+1. **Versión PDF (`.pdf` vía Pandoc + Typst):** Para presentación formal e impresión institucional APA 7.
+2. **Versión Word (`.docx` vía Pandoc + post-procesador OpenXML en Rust):** Para revisiones de cátedra, sugerencias y control de cambios.
 
-### Comandos de Compilación:
-* **Compilar entrega activa a Word y PDF:** `python compilar_todos.py`
-* **Compilar únicamente PDF:** `python compilar_todos.py --pdf`
-* **Compilar únicamente Word:** `python compilar_todos.py --word`
-* **Modo Vigilante (compilación en vivo al guardar):** `python compilar_todos.py --watch`
+### Comandos Principales (`sia`):
+* **Compilar entrega activa (`final`) a Word y PDF:** `.\tools\sia\bin\sia.exe build`
+* **Compilar únicamente PDF:** `.\tools\sia\bin\sia.exe build --pdf`
+* **Compilar únicamente Word:** `.\tools\sia\bin\sia.exe build --word`
+* **Compilar un target específico (`tp1`–`tp4`) o todos:** `.\tools\sia\bin\sia.exe build --target tp4` / `--all`
+* **Modo Vigilante (compilación en vivo al guardar):** `.\tools\sia\bin\sia.exe watch`
+* **Auditoría APA 7, citas `.bib` y consistencia cruzada:** `.\tools\sia\bin\sia.exe audit`
+* **Servir presentación 3D offline:** `.\tools\sia\bin\sia.exe serve`
 
 ---
 
@@ -95,9 +102,9 @@ Todos los documentos deben cumplir estrictamente el estándar (ampliado en [.age
 ## 🧠 6. Lecciones Técnicas Aprendidas (Memoria Operativa)
 
 1. **Logo Centrado en Quarto:** Usar bloque limpio `::: {align="center"}` con `![](assets/img/curzas.png){width=135px}` para evitar rótulos de figura automáticos de Pandoc.
-2. **Paginación Word vs PDF:** En Word, `compilar_todos.py` activa `different_first_page_header_footer = True`, campo `{PAGE}` y `w:start="0"`. En PDF, la primera página queda desprovista de pie de página y las siguientes se enumeran desde 1.
-3. **Tablas OpenXML en Word:** `compilar_todos.py` limpia bordes internos (`w:insideH="none"`, `w:insideV="none"`) e inyecta la línea inferior al encabezado automáticamente.
-4. **Desacoplamiento Estricto (No tocar Python para formato):** Los estilos, tipografía, silabación, márgenes, encabezados y paginación se configuran **exclusivamente en los archivos de autoría y plantillas** (`estilos.typ`, `.qmd`, `referencias.bib`). `compilar_todos.py` es un pipeline de automatización que NO debe modificarse para cambios visuales ni de contenido.
+2. **Paginación Word vs PDF:** En Word, `tools/sia/src/docx.rs` configura `w:titlePg` junto con `word/header1.xml` (arriba a la derecha) y `word/header2.xml` (vacío en carátula/índice) y `w:pgNumType w:start="1"` en el cuerpo. En PDF, Typst oculta el encabezado en carátula/índice y arranca en `1` desde `.tfg-inicio-cuerpo`.
+3. **Tablas OpenXML en Word:** `tools/sia/src/docx.rs` aplica automáticamente la triple línea horizontal APA 7 (`w:top`, divisor de cabecera y `w:bottom`) eliminando bordes verticales e internos.
+4. **Desacoplamiento Estricto (Contenido vs. Motor):** El contenido y la configuración institucional se editan en los capítulos Markdown, `sia.toml`, `referencias.bib` o `.qmd`/`estilos.typ`; no modificar la lógica de compilación de `tools/sia/src/` para resolver redacción o estilo local de un documento sin análisis previo.
 5. **Silabación APA 7 (Sin guiones al final de línea):** En Typst, se desactiva explícitamente con `#set text(hyphenate: false)` en `estilos.typ` para cumplir con la prohibición de división silábica de APA 7.
 6. **Paginación APA 7 (Superior Derecha):** El número de página debe posicionarse en la esquina superior derecha (`number-align: top + right`), sin número en carátula ni índice, arrancando visiblemente en 1 desde la primera página del cuerpo.
 7. **Formato Metodológico de Anexos (Sin puntos ASCII):** En instrumentos de recolección de datos y cuestionarios, jamás usar líneas de puntos artesanales (`....`). Utilizar etiquetas metodológicas formales: `[Espacio para respuesta abierta]`.
@@ -114,7 +121,7 @@ El proyecto opera bajo un modelo de colaboración simbiótica:
 │    🧠 NOTEBOOKLM (Cerebro Académico)  │     🕸️ GITNEXUS (Cerebro Técnico)       │
 ├───────────────────────────────────────┼─────────────────────────────────────────┤
 │ • Rigor conceptual y epistemológico   │ • Integridad de código y arquitectura   │
-│ • Bibliografía de cátedra (SIA 1-4)   │ • Pipeline Docs-as-Code (compilar_todos)│
+│ • Bibliografía de cátedra (SIA 1-4)   │ • Motor Docs-as-Code en Rust (`sia`)   │
 │ • Resoluciones UNCo (Res. 266/23)     │ • Grafo de dependencias y llamadas      │
 │ • Consignas de TPs y devoluciones     │ • Análisis de impacto (blast radius)    │
 │ ➔ GOBIERNA EL CONTENIDO Y EL FONDO    │ ➔ GOBIERNA LA FORMA Y LA INFRAESTRUCTURA│
@@ -122,7 +129,7 @@ El proyecto opera bajo un modelo de colaboración simbiótica:
 ```
 
 ### Protocolo Operativo y Guardarraíles:
-* **Antes de editar código (`compilar_todos.py` o scripts):** Ejecutar análisis de impacto con `node .gitnexus/run.cjs impact "<simbolo>" --direction upstream --repo .`. Nunca editar a ciegas ni omitir riesgos HIGH/CRITICAL.
+* **Antes de editar código (`tools/sia/src/`, JS o scripts):** Ejecutar análisis de impacto con `node .gitnexus/run.cjs impact "<simbolo>" --direction upstream --repo .`. Nunca editar a ciegas ni omitir riesgos HIGH/CRITICAL.
 * **Antes de hacer commit:** Validar con `node .gitnexus/run.cjs detect-changes --scope all --repo .`.
 * **Consultas Académicas y Control Bibliográfico:** Validar siempre marcos conceptuales y citas con fuentes reales. **ESTRICTAMENTE PROHIBIDO inventar autores, títulos, metodologías o fuentes.** Antes de incorporar cualquier autor, verificar en `bibliografia/` y `seminario_integracion/` o preguntar primero al usuario. Ver [.agents/rules/control_bibliografico.md](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/.agents/rules/control_bibliografico.md).
 

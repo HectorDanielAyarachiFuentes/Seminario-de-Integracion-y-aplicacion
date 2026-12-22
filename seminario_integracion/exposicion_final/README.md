@@ -1,8 +1,8 @@
 # 🎓 Kit Integral de Exposición Oral y Defensa de TFG (SIA — CURZAS / UNCo)
 
-Bienvenido a la suite oficial de preparación para la defensa oral del Trabajo Final de Graduación de la **Licenciatura en Gestión de Recursos Humanos** (Seminario de Integración y Aplicación, 2025/2026).
+Bienvenido a la suite oficial de preparación para la exposición oral del Proyecto de Trabajo Final de Graduación de la **Licenciatura en Gestión de Recursos Humanos** (Seminario de Integración y Aplicación, 2025/2026).
 
-Este paquete ha sido diseñado bajo un enfoque de **storytelling académico situado**, estructurado como una historia con **Inicio, Desarrollo y Final**, vertebrada a través de los **Tres Esquemas Oficiales** exigidos por la cátedra (**Dra. Deborah Noguera, Esp. Federico Abeiro y Esp. María Cecilia Aguirre**) bajo la **Resolución CD-CURZAS N° 266/23**.
+Este paquete está alineado con el Proyecto Integral de TFG ([01_problema_y_objetivos.md](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/entregas/actividad_final/fuente/01_problema_y_objetivos.md)) y vertebrado a través de los **Tres Esquemas Oficiales** exigidos por la cátedra (**Dra. Deborah Noguera, Esp. Federico Abeiro y Esp. María Cecilia Aguirre**) bajo la **Resolución CD-CURZA N° 266/23**.
 
 ---
 
@@ -10,8 +10,8 @@ Este paquete ha sido diseñado bajo un enfoque de **storytelling académico situ
 
 | Documento | Formato y Dimensiones | Descripción y Acceso Directo |
 | :--- | :--- | :--- |
-| **`diapositivas_defensa_tfg.pdf`** | **16:9 Panorámica (5 Páginas Exactas)** | **Las 5 diapositivas oficiales listas para proyectar**, con paleta institucional UNCo, sin sobrecarga de texto (regla del 6x6) y diseño limpio en Typst. <br>👉 [Ver PDF de Diapositivas](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/diapositivas_defensa_tfg.pdf) \| [Fuente .qmd](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/diapositivas_defensa_tfg.qmd) |
-| **`dossier_defensa_oral_tfg.pdf`** | **A4 Editorial (13 Páginas)** | **El Dossier Maestro Completo:** Portada formal con logo CURZAS, índice automatizado, encuadre de los 3 esquemas, speech de 25 min con acotaciones teatrales, banco de 12 preguntas de jurado y manual de oratoria. <br>👉 [Ver PDF de Dossier](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/dossier_defensa_oral_tfg.pdf) \| [Fuente .qmd](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/dossier_defensa_oral_tfg.qmd) |
+| **`diapositivas_defensa_tfg.pdf`** | **16:9 Panorámica (5 Páginas Exactas)** | **Las 5 diapositivas oficiales listas para proyectar**, con paleta institucional UNCo y diseño limpio en Typst. <br>👉 [Ver PDF de Diapositivas](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/diapositivas_defensa_tfg.pdf) \| [Fuente .qmd](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/diapositivas_defensa_tfg.qmd) |
+| **`dossier_defensa_oral_tfg.pdf`** | **A4 Editorial** | **El Dossier Maestro Completo:** Portada formal con logo CURZAS, índice automatizado, encuadre de los 3 esquemas, speech de 25 min, banco de 12 preguntas de jurado y manual de oratoria. <br>👉 [Ver PDF de Dossier](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/dossier_defensa_oral_tfg.pdf) \| [Fuente .qmd](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/seminario_integracion/exposicion_final/dossier_defensa_oral_tfg.qmd) |
 
 ---
 
@@ -22,18 +22,17 @@ Este paquete ha sido diseñado bajo un enfoque de **storytelling académico situ
 │                        EL HILO CONDUCTOR ACADÉMICO DEL TFG                             │
 ├─────────────────┬──────────────────────────────────────────────────────────────────────┤
 │ 1. INICIO       │ • El "Por qué" situado: De Técnico Superior a Licenciado en CURZAS.  │
-│    (00:00-03:00)│ • El supuesto orientador prudente (potencial vacancia formativa).    │
-│                 │ • La delimitación: factibilidad de un 360° en universidad pública.   │
+│    (00:00-03:00)│ • El supuesto orientador prudente (Arts. 74–76 Estatuto UNCo).       │
+│                 │ • Delimitación: factibilidad en el Depto. de Administración Pública. │
 │                 │ • El mapa de ruta a través de los Tres Esquemas de cátedra.          │
 ├─────────────────┼──────────────────────────────────────────────────────────────────────┤
 │ 2. DESARROLLO   │ • Capítulo 1: Esquema N° 1 — Delimitación del Problema y Objetivos.  │
-│    (03:00-19:00)│ • Capítulo 2: Esquema N° 2 — Marco Teórico (De la Garza, Longo, 360°,│
-│                 │   Matus, Oszlak) y vacancia empírica en centros regionales.          │
-│                 │ • Capítulo 3: Esquema N° 3 — Estrategia Metodológica Mixta           │
-│                 │   (CUAL➔cuan), muestras, viabilidad en 5 dimensiones y cronograma.   │
+│    (03:00-22:30)│ • Capítulo 2: Esquema N° 2 — Marco Teórico (De la Garza, Longo 2004, │
+│                 │   360°, poligobernanza, Matus, Oszlak) y Estado del Arte (3 niveles).│
+│                 │ • Capítulo 3: Esquema N° 3 — Estrategia Mixta (CUAL → cuan),         │
+│                 │   N_doc ≈ 38 / N_est ≈ 130, n=9 y n=45, cronograma 2027 y $ 160.000. │
 ├─────────────────┼──────────────────────────────────────────────────────────────────────┤
-│ 3. FINAL        │ • El Desenlace (19:00-25:00): El para qué institucional.             │
-│                 │ • Impacto territorial en los 10 Nodos y jerarquización docente.      │
+│ 3. FINAL        │ • El Desenlace (22:30-25:00): Aporte situado en Viedma y 10 Nodos.   │
 │                 │ • Agradecimiento a la cátedra y apertura a preguntas del jurado.     │
 └─────────────────┴──────────────────────────────────────────────────────────────────────┘
 ```

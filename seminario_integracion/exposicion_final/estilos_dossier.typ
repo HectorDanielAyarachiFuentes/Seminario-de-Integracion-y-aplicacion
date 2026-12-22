@@ -31,7 +31,7 @@
   }
 )
 
-#set text(font: "Arial", size: 10.5pt, fill: rgb("#2D3748"))
+#set text(font: "Arial", size: 10.5pt, fill: rgb("#2D3748"), lang: "es", hyphenate: false)
 #set par(justify: true, leading: 0.65em)
 
 // Encabezados

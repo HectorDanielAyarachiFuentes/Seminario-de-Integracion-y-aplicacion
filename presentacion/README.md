@@ -16,22 +16,25 @@
 La presentación fue desarrollada con arquitectura **100% desacoplada**: todo el contenido textual, los cronometrajes, los guiones del orador, los diagramas vectoriales SVG y las respuestas al jurado residen en un archivo de datos externo:
 
 ```text
-Presentacion/
-├── index.html                   # Interfaz semántica con visor modal SVG y puntos WebGL
+presentacion/
+├── index.html                   # Interfaz 100% offline con visor modal SVG y canvas WebGL
 ├── README.md                    # Manual de uso, atajos y catálogo de diagramas
 ├── assets/
 │   ├── curzas.png               # Emblema oficial en alta resolución
-│   ├── Sistemas-longo.svg       # Diagrama oficial de subsistemas (Francisco Longo, 2006)
+│   ├── Sistemas-longo.svg       # Diagrama oficial de subsistemas (Francisco Longo, 2004)
 │   ├── subsistemas_longo.svg    # Desglose operativo de estrategia y subsistemas de RRHH
 │   ├── modelo_360.svg           # Arquitectura circular del modelo 360° en CURZAS
-│   └── red_territorial.svg      # Mapeo territorial de Viedma y Nodos (Res. 196/2022)
+│   └── red_territorial.svg      # Mapeo territorial de Viedma y 10 Nodos (Res. CD-CURZA N° 196/2022)
 ├── css/
-│   └── styles.css               # Estilos Glassmorphism de alto contraste, visor modal y HUD
+│   └── styles.css               # Estilos de alto contraste, visor modal y HUD
 ├── data/
 │   └── presentacion_data.js     # 📌 20 FILMINAS EDITABLES, GUIONES Y METADATOS
-└── js/
-    ├── scene3d.js               # Motor Three.js con 6 objetos conceptuales de segundo plano
-    └── app.js                   # Controlador de 20 filminas, visor SVG y cronómetro 30 min
+├── js/
+│   ├── scene3d_core.js          # Motor Three.js modularizado
+│   ├── scenes/                  # Esculturas 3D organizadas por bloque
+│   └── app.js                   # Controlador de 20 filminas, visor SVG y cronómetro 30 min
+└── vendor/
+    └── three.min.js             # Motor Three.js r128 local (sin CDN externo)
 ```
 
 ---
@@ -40,10 +43,10 @@ Presentacion/
 
 Los diagramas pueden observarse de forma interactiva en pantalla completa mediante el botón que aparece en la tarjeta o con la tecla **`V`**:
 
-1. **`assets/Sistemas-longo.svg` (Filmina 11):** *Subsistemas de la Gestión de Recursos Humanos (Francisco Longo, 2006)*. Modela la alineación estratégica, la planificación y la retroalimentación continua entre el Rendimiento y el Desarrollo Docente.
+1. **`assets/Sistemas-longo.svg` (Filmina 11):** *Subsistemas de la Gestión de Recursos Humanos (Francisco Longo, 2004)*. Modela la alineación estratégica, la planificación y la retroalimentación continua entre el Rendimiento y el Desarrollo Docente.
 2. **`assets/subsistemas_longo.svg`:** *Estrategia y Subsistemas de RRHH (Detalle Operativo)*. Diagrama analítico ampliado con flujos de compensación, empleo y relaciones laborales.
-3. **`assets/modelo_360.svg` (Filmina 14):** *Arquitectura Circular del Modelo 360° en CURZAS*. Triangulación formativa de 4 cuadrantes (Autoevaluación, Pares, Estudiantes, Dirección) con blindaje de anonimato criptográfico y desacoplamiento estatutario del Art. 75.
-4. **`assets/red_territorial.svg` (Filmina 5):** *Mapeo Territorial y Red de Nodos de Docencia Híbrida*. Distribución de la Sede Cabecera Viedma y los Nodos Territoriales de Sierra Grande, Valcheta, Los Menucos y Ramos Mexía bajo Res. CD-CURZA N° 196/2022.
+3. **`assets/modelo_360.svg` (Filmina 14):** *Arquitectura Circular del Modelo 360° en CURZAS*. Triangulación formativa de 4 perspectivas (Autoevaluación, Pares, Estudiantes, Dirección) con resguardo de anonimato en origen (tokens sin IP, umbral $n \ge 5$) y desacoplamiento estatutario del Art. 75.
+4. **`assets/red_territorial.svg` (Filminas 4 y 5):** *Mapeo Territorial y Red de Nodos de Docencia Híbrida*. Distribución de la Sede Central Viedma y los 10 Nodos Universitarios (Valcheta, Ramos Mexía, Sierra Colorada, Los Menucos, Maquinchao, Ing. Jacobacci, SAO/Las Grutas, Sierra Grande, Gral. Conesa y Río Colorado) bajo Res. CD-CURZA N° 196/2022.
 
 ---
 
@@ -62,19 +65,19 @@ Los diagramas pueden observarse de forma interactiva en pantalla completa median
   8. Pregunta Central de Investigación y Preguntas Secundarias.
   9. Matriz de Objetivos: Objetivo General y los 4 Objetivos Específicos.
 * **Bloque IV: Esquema N° 2 — Marco Teórico Sustantivo y Modelos (Filminas 10 a 14):**
-  10. Marco Teórico Central: El Enfoque Sistémico de Francisco Longo (2006).
-  11. **[SVG]** Arquitectura de Subsistemas de Recursos Humanos (Diagrama Oficial de Longo).
-  12. Articulación Operativa: Rendimiento, Trabajo, Desarrollo y Relaciones Humanas.
+  10. Marco Teórico Central: El Enfoque Sistémico de Francisco Longo (2004).
+  11. **[SVG]** Arquitectura de Subsistemas de Recursos Humanos (Diagrama de Longo, 2004).
+  12. Articulación Operativa: Rendimiento, Organización, Desarrollo, Empleo y Relaciones Humanas.
   13. Marco Teórico II: El Dispositivo 360° y Mitigación de Sesgos Unilaterales.
-  14. **[SVG]** Arquitectura Circular del Modelo 360° en CURZAS y Blindajes Éticos.
+  14. **[SVG]** Arquitectura Circular del Modelo 360° en CURZAS y Resguardos Ético-Técnicos.
 * **Bloque V: Gobernanza, Poder Compartido y Tecnología (Filminas 15 y 16):**
-  15. Carlos Matus (1993) y la PES: La Universidad como Arena de Poder Compartido.
-  16. Oscar Oszlak (2020) y Cao & Blutman (2023): Estado Plataforma y Poligobernanza.
+  15. Carlos Matus (1993) y De la Garza Toledo (2001): Poder Compartido y Configuración Abierta.
+  16. Oscar Oszlak (2020) y Cao & Blutman (2021, 2023): Estado Plataforma y Poligobernanza.
 * **Bloque VI: Esquema N° 3 — Metodología, Factibilidad y Cierre (Filminas 17 a 20):**
-  17. Estrategia Metodológica Integral: Diseño Cualitativo, Muestra y Triangulación.
-  18. Las Cinco Dimensiones Analíticas de Factibilidad (Normativa, Técnica, Org., Cult., Gob.).
-  19. Vacancia Disciplinar Comprobada y Aportes a la Universidad Pública.
-  20. Conclusiones, Síntesis de Viabilidad y Apertura al Tribunal Evaluador.
+  17. Estrategia Metodológica Mixta (`CUAL → cuan`), Población, Muestras y Triangulación (2027).
+  18. Las Cinco Dimensiones de Factibilidad, Cronograma 2027 y Viabilidad ($ 160.000 ARS).
+  19. Vacancia Preliminar Identificada y Aportes a la Gestión Pública Universitaria.
+  20. Síntesis del Proyecto y Apertura al Tribunal Evaluador.
 
 ---
 
@@ -122,5 +125,5 @@ Cada filmina posee una pieza escultórica tridimensional inspirada en la tradici
 
 ## 🚀 ¿Cómo Ejecutar la Presentación?
 
-* **Opción Directa:** Haz doble clic sobre [index.html](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/Presentacion/index.html) para abrirlo en Edge, Chrome, Brave o Firefox.
-* **Opción Servidor Local:** Ejecuta `python -m http.server 8000` en PowerShell y accede a `http://localhost:8000`.
+* **Opción Recomendada (Servidor Rust `sia`):** Ejecuta `.\tools\sia\bin\sia.exe serve` desde la raíz del repositorio y accede a `http://127.0.0.1:4173/`.
+* **Opción Directa:** Abre [index.html](file:///c:/Users/Ramoncito/.antigravity-ide/Seminario%20de%20Integraci%C3%B3n%20y%20Aplicaci%C3%B3n/presentacion/index.html) en Edge, Chrome, Brave o Firefox.

@@ -6,7 +6,7 @@
  * Autor: Tec. Sup. en RRHH Héctor Daniel Ayarachi Fuentes
  * =============================================================================
  * Centraliza las 20 estaciones de la defensa, los enlaces a los diagramas SVG,
- * los guiones para el orador y las 6 pestañas de respaldo metodológico para el jurado.
+ * los guiones para el orador y las 7 pestañas de respaldo metodológico para el jurado.
  */
 
 const PRESENTACION_DATA = {
@@ -17,7 +17,7 @@ const PRESENTACION_DATA = {
     carrera: "Ciclo de Complementación Curricular de la Licenciatura en Gestión de Recursos Humanos",
     materia: "Seminario de Integración y Aplicación (SIA)",
     titulo: "Evaluación del Desempeño Docente y Factibilidad de Implementación de un Modelo de Retroalimentación 360°",
-    subtitulo: "Enfoque formativo situado en el Departamento de Administración Pública del CURZAS-UNCo (2025–2026)",
+    subtitulo: "Departamento de Administración Pública del CURZAS-UNCo (2027)",
     autor: "Tec. Sup. en RRHH Héctor Daniel Ayarachi Fuentes",
     legajo: "Legajo N° 8252 — DNI N° 35.492.138",
     docentes: [
@@ -25,7 +25,7 @@ const PRESENTACION_DATA = {
       { nombre: "Esp. Federico Abeiro", rol: "Ayudante de Cátedra" },
       { nombre: "Esp. María Cecilia Aguirre", rol: "Ayudante de Cátedra" }
     ],
-    normativaMarco: "Resolución CD-CURZAS N° 266/23 (Reglamento de TFG)",
+    normativaMarco: "Resolución CD-CURZA N° 266/23 (Reglamento de TFG)",
     ano: "2026",
     lugar: "Viedma, Río Negro — República Argentina"
   },
@@ -37,151 +37,151 @@ const PRESENTACION_DATA = {
     promedioPorSlideMin: 1.5   // ~1.5 minutos por filmina para completar 30 minutos
   },
 
-  // 6 Pestañas de Respaldo Metodológico para el Tribunal Evaluador (Atajo: Tecla 'M')
+  // 7 Pestañas de Respaldo Metodológico para el Tribunal Evaluador (Atajo: Tecla 'M')
   fichasRespaldo: {
     autores: [
       {
-        autor: "Francisco Longo (2006)",
-        concepto: "Modelo analítico de 7 subsistemas para el empleo público: rendimiento, desarrollo, organización del trabajo, relaciones humanas y sociales. Fundamento para superar la auditoría punitiva y orientar la gestión pública a la generación de valor social."
+        autor: "Francisco Longo (2004)",
+        concepto: "Gestión estratégica de recursos humanos en el sector público: focaliza en el subsistema de gestión del rendimiento articulado con desarrollo, organización del trabajo, gestión del empleo y relaciones humanas y sociales."
       },
       {
         autor: "Carlos Matus (1993)",
-        concepto: "Planificación Estratégica Situacional (PES): las organizaciones públicas operan en 'arenas de poder compartido'. La viabilidad de una innovación no se decreta; se construye concertando sobre variables de control compartido en cogobierno."
+        concepto: "Planificación Estratégica Situacional (PES): las organizaciones públicas operan en 'arenas de poder compartido'. La viabilidad de una innovación se construye concertando sobre variables de control compartido en cogobierno."
       },
       {
         autor: "Oscar Oszlak (2020)",
-        concepto: "El Estado en la era exponencial: incorporación inteligente de tecnologías y algoritmos para expandir capacidades estatales sin vulnerar la privacidad ni caer en automatismos autoritarios despersonalizados."
+        concepto: "El Estado en la era exponencial: incorporación inteligente de plataformas digitales (SIU/Moodle) para expandir capacidades estatales sin vulnerar la privacidad ni caer en el tecno-autoritarismo."
       },
       {
-        autor: "Horacio Cao & Gustavo Blutman (2023)",
-        concepto: "Poligobernanza y Estado plataforma: redes horizontales y gestión de la complejidad que superan el modelo burocrático weberiano y el gerencialismo ciego en la administración pública argentina."
+        autor: "Horacio Cao & Gustavo Blutman (2021, 2023)",
+        concepto: "Poligobernanza y Estado plataforma: redes horizontales y gestión de la complejidad situada que superan el modelo burocrático weberiano y el gerencialismo ciego en la administración pública argentina."
       },
       {
         autor: "Catalina Wainerman & Ruth Sautu (2011)",
-        concepto: "Desnaturalización de las rutinas cotidianas para formular un problema científico genuino, evitando confundir el problema de gestión empírico con el objeto de investigación teórica."
+        concepto: "Desnaturalización de las rutinas administrativas para formular un problema científico genuino, evitando confundir el problema de gestión empírico con el objeto de investigación teórica."
       },
       {
-        autor: "Obando Freire et al. (2014) & Sifuentes (2016)",
-        concepto: "Estudios empíricos sobre evaluación 360° en universidades: demuestran que la triangulación multiactoral reduce sesgos subjetivos de las encuestas unilaterales si se garantiza 100% de confidencialidad."
+        autor: "Obando Freire et al. (2014) & Sifuentes Ocegueda et al. (2016)",
+        concepto: "Estudios empíricos y propuestas 360° en educación superior: la triangulación multiactoral reduce sesgos de encuestas unilaterales cuando se garantizan confidencialidad y sentido estrictamente formativo."
       },
       {
-        autor: "Idalberto Chiavenato (2019)",
-        concepto: "Gestión del talento humano: la evaluación circular como ciclo continuo de retroalimentación reflexiva que alinea los objetivos individuales con la misión estratégica institucional."
+        autor: "Idalberto Chiavenato (2020) & Lepsinger & Lucia (2009)",
+        concepto: "Distinción entre lógica sumativa y formativa en la gestión del rendimiento; el modelo 360° triangula autoevaluación, pares (por área en cátedras unipersonales), estudiantes y dirección."
       }
     ],
 
     normativa: [
       {
-        norma: "Resolución CD-CURZAS N° 266/23",
-        descripcion: "Reglamento formal de Trabajos Finales de Graduación del CURZAS-UNCo. Define la estructura canónica de 10 apartados y los criterios de viabilidad del proyecto de TFG."
+        norma: "Resolución CD-CURZA N° 266/23",
+        descripcion: "Reglamento de Trabajos Finales de Graduación del CURZAS-UNCo. Define la estructura canónica del Proyecto de TFG, plazos y designación de dirección (Arts. 5° a 7°)."
       },
       {
         norma: "Ordenanza CS N° 0988/2025 (Estatuto UNCo)",
-        descripcion: "Título X: Carrera Docente. El Art. 75 establece que dos evaluaciones negativas consecutivas causan la vacancia del cargo. El Art. 76 instituye el Programa Anual de Formación Docente Continua, anclaje central de nuestra propuesta."
+        descripcion: "Texto Ordenado. Título X (Arts. 64 a 78): Art. 74 informes anuales, Art. 75 evaluaciones periódicas cuatrienales (dos negativas consecutivas determinan la vacancia) y Art. 76 Programa Anual de Capacitación Docente."
       },
       {
         norma: "Decreto PEN N° 1246/2015 (CCT Docente Universitario)",
-        descripcion: "Convenio Colectivo de Trabajo Docente. Protege la estabilidad, libertad de cátedra y establece garantías de debido proceso y tutela gremial contra instrumentos de evaluación punitiva unilateral."
+        descripcion: "Convenio Colectivo de Trabajo para Docentes de Universidades Nacionales. Protege la estabilidad laboral, el régimen de concursos y las garantías frente a prácticas evaluativas punitivas."
       },
       {
         norma: "Resolución CD-CURZA N° 196/2022 (Docencia Híbrida)",
-        descripcion: "Reglamenta las mediaciones tecnológicas, la presencialidad remota sincrónica y las tutorías virtuales en la Red de Nodos Territoriales del CURZAS, exigiendo evaluar nuevas competencias docentes."
+        descripcion: "Pautas institucionales sobre mediaciones tecnológicas, presencialidad sincrónica remota y tutorías virtuales en la Red Territorial de 10 Nodos del CURZAS."
       },
       {
         norma: "Ordenanza CS N° 0910/1997 y modif.",
-        descripcion: "Reglamento de Carrera Docente de la UNCo: fija los procedimientos históricos de informes de cátedra y encuestas estudiantiles sumativas."
+        descripcion: "Reglamento General de Carrera Docente de la UNCo: fija las pautas operativas para informes anuales de cátedra y encuestas estudiantiles."
       },
       {
-        norma: "Ordenanza CS N° 0180/2014",
-        descripcion: "Plan de Estudios del Ciclo de Licenciatura en Gestión de Recursos Humanos del CURZAS, marco de pertenencia académica de esta graduación."
+        norma: "Ley Nacional N° 25.326",
+        descripcion: "Protección de los Datos Personales: sustenta el anonimato técnico en origen (tokens sin IP) para el sondeo digital y la seudonimización con atribución agregada en entrevistas."
       }
     ],
 
     objetivos: [
       {
         nivel: "Objetivo General",
-        texto: "Determinar las condiciones de factibilidad organizacional, técnica, normativa y de gobernanza multinivel para la implementación de un modelo de retroalimentación multiactoral (360°) en la evaluación del desempeño docente en el Departamento de Administración Pública del CURZAS-UNCo (2025–2026)."
+        texto: "Analizar las condiciones de factibilidad organizacional, técnica, normativa, cultural y de gobernanza multinivel para la implementación de un modelo de retroalimentación multiactoral (360°) en la evaluación del desempeño docente en el Departamento de Administración Pública del CURZAS-UNCo (2027)."
       },
       {
         nivel: "Objetivo Específico 1 (Relevamiento Normativo-Operativo)",
-        texto: "Relevar y caracterizar los instrumentos normativos, procedimientos y prácticas vigentes aplicadas a la evaluación del desempeño docente en el Departamento, distinguiendo prescripciones estatutarias de su aplicación empírica real."
+        texto: "Relevar y caracterizar los instrumentos normativos, procedimientos y prácticas vigentes aplicadas a la evaluación del desempeño docente en el Departamento de Administración Pública del CURZAS-UNCo, distinguiendo las prescripciones estatutarias de su implementación efectiva."
       },
       {
-        nivel: "Objetivo Específico 2 (Percepciones de Actores)",
-        texto: "Explorar las percepciones, disposiciones y representaciones de docentes, estudiantes y autoridades departamentales respecto a la retroalimentación 360° y las condiciones de confianza institucional requeridas."
+        nivel: "Objetivo Específico 2 (Percepciones y Disposiciones)",
+        texto: "Explorar las percepciones, disposiciones y representaciones de los actores institucionales involucrados (docentes y estudiantes) y de las autoridades departamentales respecto a la retroalimentación multiactoral (360°) y las condiciones de confianza institucional requeridas."
       },
       {
-        nivel: "Objetivo Específico 3 (Condicionantes de Gobernanza)",
-        texto: "Identificar los condicionantes técnico-organizacionales, normativos y de gobernanza multinivel (acuerdos paritarios, confidencialidad algorítmica, carrera docente y cogobierno) que inciden en la factibilidad del modelo."
+        nivel: "Objetivo Específico 3 (Condicionantes Técnico-Organizacionales y Poligobernanza)",
+        texto: "Identificar los condicionantes técnico-organizacionales (incluyendo la resolución de la coevaluación en cátedras unipersonales mediante pares horizontales por área o tramo curricular), normativos y de gobernanza multinivel (acuerdos paritarios, carrera docente, confidencialidad y cogobierno) que inciden en la factibilidad del modelo en el marco de la poligobernanza institucional."
       },
       {
-        nivel: "Objetivo Específico 4 (Lineamientos Formativos)",
-        texto: "Proponer lineamientos orientativos para una eventual implementación formativa del modelo 360°, en función de las condiciones y límites de factibilidad identificados empíricamente."
+        nivel: "Objetivo Específico 4 (Lineamientos Orientativos)",
+        texto: "Proponer lineamientos orientativos para una eventual implementación de un modelo de retroalimentación multiactoral (360°), en función de las condiciones y límites de factibilidad identificados en la investigación empírica."
       }
     ],
 
     dimensiones: [
       {
-        dim: "1. Dimensión Normativa y Gremial",
-        detalle: "Resguardo del CCT (Dec. 1246/15) y del Estatuto UNCo. El modelo debe operar en estricta desconexión del legajo sumativo del Art. 75 para no violar garantías laborales, anclándose exclusivamente en el Art. 76 (capacitación)."
+        dim: "1. Normativa y Estatutaria",
+        detalle: "Compatibilidad jurídica con el Estatuto UNCo (Ord. CS N° 0988/2025), Ord. CS N° 0910/1997 y CCT Docente (Dec. N° 1246/2015), asegurando la no sumatividad y la preservación de la estabilidad laboral."
       },
       {
-        dim: "2. Dimensión Técnica e Informática",
-        detalle: "Garantía criptográfica y algorítmica de anonimato en plataformas institucionales (Moodle / SIU-Guaraní). Ponderación mínima de respuestas para evitar la trazabilidad de opiniones en cátedras con pocos alumnos."
+        dim: "2. Técnica e Instrumental",
+        detalle: "Accesibilidad de plataformas institucionales (Moodle/SIU), límite estricto de hasta 15 ítems, anonimización en origen (tokens sin IP), custodia técnica neutral externa y umbral mínimo de reportes (n ≥ 5)."
       },
       {
-        dim: "3. Dimensión Organizacional y Administrativa",
-        detalle: "Capacidad de la Secretaría Académica y del Departamento para procesar diagnósticos 360° y transformarlos en planes anuales de capacitación pedagógica situada y oportuna."
+        dim: "3. Organizacional y Procedimental",
+        detalle: "Capacidad de gestión del Departamento para procesar diagnósticos y transferir insumos hacia el Programa Anual de Capacitación Docente (Art. 76 del Estatuto) sin sobrecargar circuitos administrativos."
       },
       {
-        dim: "4. Dimensión Cultural y Clima Laboral",
-        detalle: "Superación del ritualismo defensivo y la desconfianza histórica mediante procesos de sensibilización previa que desmitifiquen la evaluación como mecanismo de persecución ideológica o laboral."
+        dim: "4. Cultural y Actitudinal",
+        detalle: "Clima de confianza institucional, apertura a la autorreflexión docente, pertinencia del juicio estudiantil y resolución de la coevaluación en cátedras unipersonales mediante pares horizontales."
       },
       {
-        dim: "5. Dimensión de Gobernanza Cogobernada",
-        detalle: "Acuerdo situacional en Consejo Directivo paritario con representación docente, estudiantil, nodocente y de graduados (Matus, 1993; Cao & Blutman, 2023)."
+        dim: "5. Gobernanza Multinivel",
+        detalle: "Deliberación y legitimación en órganos colegiados (Consejo Departamental y Directivo) y concertación paritaria con ADUNC sobre variables de control compartido (Matus, 1993; Cao & Blutman, 2023)."
       }
     ],
 
     territorio: [
       {
-        sede: "Sede Cabecera: Viedma (Valle Inferior)",
-        detalle: "Sede central académica y administrativa del CURZAS, conurbada con Carmen de Patagones. Concentra los claustros docentes, la dirección departamental y los órganos de cogobierno."
+        sede: "Sede Central: Viedma (Adolfo Alsina)",
+        detalle: "Sede académica y administrativa del CURZAS-UNCo (80.632 hab.), conurbada con Carmen de Patagones. Concentra el dictado presencial, la dirección del Departamento y los órganos de cogobierno."
       },
       {
-        sede: "Nodo Territorial: Sierra Grande (Costa Atlántica)",
-        detalle: "Vinculación con comunidades costeras y mineras. Demanda docencia híbrida sincrónica con fuerte necesidad de acompañamiento virtual continuo."
+        sede: "Nodos de la Línea Sur (RN 23)",
+        detalle: "Valcheta, Ramos Mexía, Sierra Colorada, Los Menucos, Maquinchao e Ingeniero Jacobacci: 6 nodos en la estepa rionegrina vinculados por aulas híbridas y tutoría virtual bajo Res. CD-CURZA N° 196/2022."
       },
       {
-        sede: "Nodo Territorial: Valcheta (Portal de la Línea Sur)",
-        detalle: "Población estudiantil que accede a la universidad pública a través de aulas híbridas equipadas bajo Res. CD-CURZA N° 196/2022."
+        sede: "Nodos de la Costa Atlántica (RN 3)",
+        detalle: "San Antonio Oeste / Las Grutas y Sierra Grande: localidades costeras atendidas mediante mediaciones tecnológicas, presencialidad distribuida y seguimiento docente en plataforma Moodle."
       },
       {
-        sede: "Nodos Territoriales: Los Menucos y Ramos Mexía",
-        detalle: "Territorio de la estepa patagónica profunda. Los docentes requieren competencias didácticas específicas para la mediación tecnológica y la tutoría a distancia sincrónica/asincrónica."
+        sede: "Nodos del Valle Inferior y Este (RN 250 / RN 251)",
+        detalle: "General Conesa y Río Colorado: completan la Red Territorial de 10 Nodos Universitarios del CURZAS-UNCo articulados desde Viedma, sin costos extraordinarios de traslado gracias a instrumentos digitales y videoconferencias."
       }
     ],
 
     faq: [
       {
         pregunta: "¿Por qué un modelo 360° y no la tradicional encuesta estudiantil?",
-        respuesta: "La encuesta estudiantil unilateral genera sesgos de popularidad o complacencia y evalúa solo un fragmento del hecho educativo. El modelo 360° triangula 4 perspectivas (autoevaluación reflexiva, pares de cátedra, estudiantes y gestión departamental), logrando una visión holística y formativa."
+        respuesta: "La encuesta estudiantil unilateral es insuficiente y suele generar desconfianza docente (Hernández-Villafaña & Luna Serrano, 2023). El modelo 360° triangula 4 perspectivas (autoevaluación, pares de cátedra o pares horizontales por área, estudiantes y dirección departamental) con foco estrictamente formativo."
       },
       {
         pregunta: "¿Cómo se previene el riesgo de que el modelo sea percibido como persecutorio?",
-        respuesta: "Mediante dos blindajes: 1) Blindaje Normativo: desacoplamiento absoluto del Art. 75 del Estatuto (permanencia) y vinculación exclusiva con el Art. 76 (formación continua); 2) Blindaje Técnico: anonimato estadístico absoluto auditado por comisiones paritarias."
+        respuesta: "Mediante dos resguardos: 1) Deslinde normativo estricto respecto al Art. 75 del Estatuto (permanencia cuatrienal) y articulación con el Art. 76 (capacitación continua); 2) Anonimato técnico en origen (tokens sin IP), custodia técnica externa a la Dirección y umbral mínimo n ≥ 5 en reportes estudiantiles."
       },
       {
-        pregunta: "¿Qué rol juega el Convenio Colectivo de Trabajo (Dec. 1246/15)?",
-        respuesta: "Es el marco protector rector. El CCT prohíbe modificaciones unilaterales en las condiciones de trabajo docente. Por tanto, el modelo 360° no puede imponerse de arriba hacia abajo; debe construirse como acuerdo paritario negociado (Matus: poder compartido)."
+        pregunta: "¿Qué pasa con las cátedras unipersonales donde no hay equipo de cátedra?",
+        respuesta: "Es frecuente en el Departamento de Administración Pública y el CCC-LGRH. El Objetivo Específico 3 indaga la viabilidad de instrumentar una coevaluación horizontal por área o tramo curricular entre docentes de asignaturas afines."
       },
       {
-        pregunta: "¿Cómo incide la Red de Nodos Territoriales en la evaluación?",
-        respuesta: "Bajo la Res. 196/2022, la labor del docente del CURZAS no se limita al pizarrón tradicional; incluye diseñar aulas virtuales en Moodle, sostener videoconferencias y tutorizar estudiantes en parajes alejados. Los instrumentos antiguos en papel son obsoletos para evaluar esta docencia híbrida."
+        pregunta: "¿Cómo incide la Red de 10 Nodos Territoriales en la evaluación?",
+        respuesta: "Bajo la Res. CD-CURZA N° 196/2022, la docencia híbrida exige mediación en Moodle, tutoría virtual y acompañamiento en 10 localidades rionegrinas. Los formularios tradicionales de fin de curso no relevan estas competencias didáctico-digitales ni los obstáculos de conectividad."
       },
       {
-        pregunta: "¿Cuál es el valor público concreto que este TFG aporta al CURZAS?",
-        respuesta: "Brinda por primera vez evidencia empírica rigurosa y un diagnóstico de factibilidad situado en la Patagonia, permitiendo a las autoridades universitarias tomar decisiones informadas sobre políticas de desarrollo docente sin importar recetas enlatadas."
+        pregunta: "¿Por qué el trabajo de campo está planificado en 2027 (7 meses)?",
+        respuesta: "El cursado y aprobación del Proyecto de TFG en el SIA se completa en 2026 junto con la designación de Dirección (Arts. 5° a 7°, Res. CD-CURZA N° 266/23). La ventana de mayo a noviembre de 2027 permite ejecutar las 6 fases con aval departamental, pruebas piloto y censado nominal real en SIU-Guaraní."
       }
     ]
   },
@@ -232,18 +232,18 @@ const PRESENTACION_DATA = {
       numero: 3,
       bloque: "BLOQUE I: NORMATIVA",
       esquema: "Estructura Formal del TFG",
-      badge: "Res. CD-CURZAS N° 266/23",
+      badge: "Res. CD-CURZA N° 266/23",
       titulo: "Marco Normativo Oficial y Arquitectura Docs-as-Code",
       subtitulo: "Alineación Rigurosa con los Estándares de la Cátedra SIA y Normas APA 7",
       puntosClave: [
-        "Resolución CD-CURZAS N° 266/23: Cumplimiento de la estructura obligatoria de 10 apartados del Proyecto de Tesina.",
-        "Metodología Docs-as-Code: Autoría académica unificada en Quarto (.qmd) y renderizado dual de alta fidelidad (Word y PDF).",
-        "Normas APA 7ma Edición: Estricto apego a pautas de citación, carátula institucional sin paginado y sangría francesa.",
-        "Progresión Académica: Integración acumulativa y validada de las entregas TP1, TP2 y TP3 aprobadas."
+        "Resolución CD-CURZA N° 266/23: Cumplimiento de la estructura oficial del Proyecto de Trabajo Final de Graduación.",
+        "Metodología Docs-as-Code: Fuente única en Markdown unificado con motor propio en Rust (`sia`) -> PDF (Typst) y Word (.docx) en paralelo.",
+        "Normas APA 7ma Edición: Carátula institucional sin paginado, tabla triple línea horizontal y sangría francesa automatizadas.",
+        "Progresión Académica: Integración acumulativa y validada de los TP1, TP2, TP3 y TP4 del Seminario."
       ],
-      metadatosFooter: "Res. 266/23 • APA 7ma Edición • Pipeline Automatizado",
+      metadatosFooter: "Res. 266/23 • APA 7ma Edición • Motor Rust `sia`",
       escena3D: "anim_03",
-      guionOrador: "El proyecto se ajusta estrictamente al reglamento de Trabajos Finales de Graduación aprobado por la Resolución CD-CURZAS N° 266/23, articulando los 10 apartados canónicos. Desde el punto de vista metodológico, adoptamos el paradigma Docs-as-Code con Quarto y Typst, lo que garantiza trazabilidad de versiones, rigor tipográfico bajo APA 7ma Edición e integridad absoluta entre el planteo del problema, el marco teórico y la estrategia empírica."
+      guionOrador: "El proyecto se ajusta estrictamente al reglamento de Trabajos Finales de Graduación aprobado por la Resolución CD-CURZA N° 266/23. Desde el plano técnico adoptamos el paradigma Docs-as-Code mediante fuentes Markdown compiladas por nuestro motor propio en Rust (`sia`) hacia Typst (PDF) y OpenXML (Word), garantizando rigor tipográfico APA 7 y trazabilidad completa."
     },
 
     // ─── BLOQUE II: ESQUEMA 1 — EL PROBLEMA Y EL TERRITORIO (Filminas 4 a 7) ─
@@ -253,18 +253,18 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE II: TERRITORIO",
       esquema: "Esquema 1: Contexto Situado",
       badge: "Esquema 1: Territorialidad",
-      titulo: "El CURZAS en el Territorio: Sede Viedma y Nodos",
-      subtitulo: "Inserción Regional en la Costa Atlántica y la Línea Sur Rionegrina",
+      titulo: "El CURZAS en el Territorio: Sede Viedma y 10 Nodos",
+      subtitulo: "Inserción Regional en la Línea Sur, el Valle Inferior y la Costa Atlántica",
       puntosClave: [
-        "Sede Cabecera Viedma: Polo administrativo y académico conurbado con Carmen de Patagones.",
-        "Ecosistema Territorial Descentralizado: Presencia en la estepa y costa mediante aulas equipadas.",
-        "Diversidad Socioeconómica del Claustro Estudiantil: Estudiantes que son trabajadores y primeras generaciones universitarias.",
-        "Desafío de Gestión de RRHH: Acompañar a un cuerpo docente disperso geográficamente con diversas realidades de conectividad."
+        "Sede Central Viedma: Coordinación de la LAP, el CCC-LGRH y trayectos formativos para el sector público rionegrino.",
+        "Red Territorial de 10 Nodos Universitarios: Valcheta, Ramos Mexía, Sierra Colorada, Los Menucos, Maquinchao, Ing. Jacobacci, SAO/Las Grutas, Sierra Grande, Gral. Conesa y Río Colorado.",
+        "Población Estudiantil Heterogénea: Jóvenes de la comarca y trabajadores estatales insertos en administraciones públicas.",
+        "Desafío de Gestión de RRHH: Acompañar a una planta docente (N_doc ≈ 38) que articula presencialidad y aulas híbridas."
       ],
-      metadatosFooter: "Territorialidad • Patagonia Norte • Democratización del Acceso",
+      metadatosFooter: "Territorialidad • 10 Nodos • Departamento de Administración Pública",
       escena3D: "anim_04",
       diagramaSVG: "assets/red_territorial.svg",
-      guionOrador: "Pasando al Esquema 1, nuestro objeto de estudio no se sitúa en un campus universitario tradicional ni en una metrópoli central. El CURZAS tiene un despliegue territorial extenso y singular en la Patagonia Norte. Desde su sede cabecera en Viedma, articula una comunidad académica diversa que abarca desde la capital provincial hasta localidades del interior provincial. Comprender este contexto es vital: no se puede diseñar un sistema de evaluación de personal docente ignorando el territorio donde enseñan."
+      guionOrador: "Pasando al Esquema 1, nuestro objeto de estudio no se sitúa en un campus tradicional aislado. El Departamento de Administración Pública del CURZAS-UNCo articula la sede central en Viedma con una Red Territorial de 10 Nodos Universitarios distribuidos en la Línea Sur, el Valle Inferior y la Costa Atlántica rionegrina. Comprender esta territorialidad es indispensable antes de analizar cualquier modelo de evaluación docente."
     },
 
     {
@@ -274,17 +274,17 @@ const PRESENTACION_DATA = {
       esquema: "Esquema 1: Mediaciones Tecnológicas",
       badge: "Res. CD-CURZA N° 196/2022",
       titulo: "Mapeo Territorial y Mediaciones Tecnológicas",
-      subtitulo: "La Docencia Híbrida como Nueva Realidad Laboral Docente",
+      subtitulo: "La Docencia Híbrida en los 10 Nodos Universitarios de Río Negro",
       puntosClave: [
-        "Red de Nodos Territoriales: Sierra Grande, Valcheta, Los Menucos y Ramos Mexía.",
-        "Institucionalización: La Res. CD-CURZA N° 196/2022 formalizó la presencialidad remota sincrónica y asincrónica.",
-        "Transformación del Trabajo Docente: El profesor ya no solo dicta clases frente a un aula física; gestiona entornos Moodle y tutorías a distancia.",
-        "Obsolescencia Instrumental: Los cuestionarios tradicionales en papel son ciegos ante las competencias didáctico-digitales que demanda el territorio."
+        "Corredores Territoriales: RN 23 (Línea Sur), RN 3, RN 250 y RN 251 articulados desde Viedma.",
+        "Marco Regulatorio: La Res. CD-CURZA N° 196/2022 valida mediaciones tecnológicas y presencialidad distribuida.",
+        "Transformación del Trabajo Docente: Gestión de entornos Moodle, videoconferencias y tutorías asincrónicas en territorio.",
+        "Brecha Instrumental: Las encuestas tradicionales no relevan las competencias específicas que exige la cursada híbrida."
       ],
-      metadatosFooter: "Red de Nodos • Aulas Híbridas • Competencias Digitales",
+      metadatosFooter: "Red de 10 Nodos • Aulas Híbridas • SIED UNCo",
       escena3D: "anim_05",
       diagramaSVG: "assets/red_territorial.svg",
-      guionOrador: "Como podemos observar en el diagrama de la Red Territorial que tienen en pantalla, la Resolución CD-CURZA 196/2022 institucionalizó las mediaciones tecnológicas en los nodos de Sierra Grande, Valcheta, Los Menucos y Ramos Mexía. Esto reconfiguró por completo la jornada laboral del docente: preparar contenidos interactivos, coordinar videoconferencias y tutorizar estudiantes remotos. Los instrumentos evaluativos tradicionales en papel quedan obsoletos porque no ponderan estas competencias complejas."
+      guionOrador: "Como podemos observar en el mapa de la Red Territorial que tienen en pantalla, la Resolución CD-CURZA 196/2022 respalda la docencia híbrida y las tutorías virtuales en los 10 Nodos rionegrinos. Esto reconfigura la labor cotidiana de cátedra: preparar entornos en Moodle, sostener clases sincrónicas y tutorizar estudiantes a distancia, exigiendo dispositivos formativos sensibles a esta realidad."
     },
 
     {
@@ -332,17 +332,17 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE III: PREGUNTAS",
       esquema: "Problematización",
       badge: "Interrogantes de Investigación",
-      titulo: "Pregunta Central y Preguntas Secundarias",
-      subtitulo: "Ejes Analíticos que Guiaron la Delimitación del Objeto de Estudio",
+      titulo: "Pregunta Central y Dimensiones de Factibilidad",
+      subtitulo: "Ejes Analíticos que Guían la Delimitación del Objeto de Estudio (2027)",
       puntosClave: [
-        "Pregunta Central: ¿Cuáles son las condiciones de factibilidad organizacional, técnica, normativa y de gobernanza multinivel para implementar un modelo 360° formativo en el Departamento (2025–2026)?",
-        "Eje 1 (Normativo-Empírico): ¿Cómo conviven los reglamentos formales con las prácticas reales de evaluación?",
-        "Eje 2 (Percepciones de Actores): ¿Qué grado de confianza y disposición manifiestan docentes y estudiantes?",
-        "Eje 3 (Gobernanza y Anonimato): ¿Qué garantías criptográficas y paritarias son indispensables para evitar usos punitivos?"
+        "Pregunta General: ¿Cuáles son las condiciones de factibilidad organizacional, técnica, normativa, cultural y de gobernanza multinivel para la implementación de un modelo de retroalimentación multiactoral (360°) en el Departamento de Administración Pública del CURZAS-UNCo durante el año 2027?",
+        "Eje Normativo-Empírico: ¿Cómo conviven las prescripciones estatutarias (Ord. CS N° 0988/2025 y 0910/1997) con las prácticas reales?",
+        "Eje Cultural-Actitudinal: ¿Qué disposiciones y condiciones de confianza manifiestan docentes, estudiantes y autoridades?",
+        "Eje Técnico-Político: ¿Cómo resolver cátedras unipersonales (pares horizontales), confidencialidad y concertación paritaria con ADUNC?"
       ],
-      metadatosFooter: "Pregunta Central • Ejes Analíticos • Res. 266/23",
+      metadatosFooter: "Pregunta General • 5 Dimensiones • Trabajo de Campo 2027",
       escena3D: "anim_08",
-      guionOrador: "En función de esta tensión, formulamos nuestra pregunta rectora: ¿Cuáles son las condiciones de factibilidad organizacional, técnica, normativa y de gobernanza multinivel para la implementación de un modelo de retroalimentación multiactoral 360 grados en el Departamento de Administración Pública del CURZAS-UNCo durante el período 2025-2026? De ella se desprenden los interrogantes sobre las normas vigentes, la disposición subjetiva de los actores y los mecanismos informáticos de resguardo."
+      guionOrador: "En función de esta tensión, formulamos nuestra pregunta general de investigación: ¿Cuáles son las condiciones de factibilidad organizacional, técnica, normativa, cultural y de gobernanza multinivel para la implementación de un modelo de retroalimentación multiactoral (360 grados) en la evaluación del desempeño docente en el Departamento de Administración Pública del CURZAS-UNCo durante el año 2027? De allí se desprenden los ejes sobre prácticas reales, clima de confianza, cátedras unipersonales y acuerdos paritarios."
     },
 
     {
@@ -354,15 +354,15 @@ const PRESENTACION_DATA = {
       titulo: "Matriz de Objetivos del Proyecto de Tesina",
       subtitulo: "Articulación entre el Objetivo General y los Cuatro Objetivos Específicos",
       puntosClave: [
-        "Objetivo General: Determinar las condiciones de factibilidad organizacional, técnica, normativa y de gobernanza para el modelo 360° formativo.",
-        "Obj. Específico 1: Relevar y caracterizar instrumentos, procedimientos y prácticas vigentes distinguiendo prescripciones estatutarias de su aplicación real.",
-        "Obj. Específico 2: Explorar percepciones, disposiciones y representaciones de docentes, estudiantes y autoridades.",
-        "Obj. Específico 3: Identificar condicionantes técnicos (anonimato), normativos (CCT) y de cogobierno paritario.",
-        "Obj. Específico 4: Proponer lineamientos orientativos para una eventual implementación formativa y situada."
+        "Objetivo General: Analizar las condiciones de factibilidad organizacional, técnica, normativa, cultural y de gobernanza multinivel para la implementación de un modelo 360° en el Departamento de Administración Pública del CURZAS-UNCo (2027).",
+        "Obj. Específico 1: Relevar y caracterizar instrumentos normativos, procedimientos y prácticas vigentes distinguiendo prescripción estatutaria de implementación efectiva.",
+        "Obj. Específico 2: Explorar percepciones, disposiciones y representaciones de docentes, estudiantes y autoridades sobre la retroalimentación 360° y la confianza institucional.",
+        "Obj. Específico 3: Identificar condicionantes técnico-organizacionales (pares horizontales en cátedras unipersonales), normativos y de poligobernanza multinivel.",
+        "Obj. Específico 4: Proponer lineamientos orientativos en función de las condiciones y límites de factibilidad identificados empíricamente."
       ],
-      metadatosFooter: "Objetivo General • 4 Objetivos Específicos • Res. CD-CURZAS N° 266/23",
+      metadatosFooter: "Objetivo General • 4 Objetivos Específicos • Res. CD-CURZA N° 266/23",
       escena3D: "anim_09",
-      guionOrador: "Esta matriz de objetivos plasma la directriz de la Resolución 266/23. Nuestro Objetivo General determina la factibilidad integral del modelo. Los cuatro objetivos específicos desagregan la tarea con precisión quirúrgica: primero, el diagnóstico normativo-operativo; segundo, el relevamiento de percepciones y clima de confianza; tercero, la identificación de los cuellos de botella técnicos y gremiales; y cuarto, la formulación de lineamientos orientativos adaptados a la realidad del CURZAS."
+      guionOrador: "Esta matriz de objetivos mantiene el hilo conductor exacto de la pregunta rectora. Nuestro Objetivo General busca analizar las cinco condiciones de factibilidad para el ciclo 2027. Los cuatro objetivos específicos desagregan el recorrido: primero, relevar normas y prácticas vigentes; segundo, explorar percepciones y condiciones de confianza; tercero, identificar condicionantes técnicos (como la coevaluación horizontal en cátedras unipersonales), normativos y paritarios; y cuarto, formular lineamientos orientativos situados."
     },
 
     // ─── BLOQUE IV: ESQUEMA 2 — MARCO TEÓRICO Y MODELOS (Filminas 10 a 14) ───
@@ -370,19 +370,19 @@ const PRESENTACION_DATA = {
       id: "slide_10",
       numero: 10,
       bloque: "BLOQUE IV: MARCO TEÓRICO",
-      esquema: "Esquema 2: Francisco Longo (2006)",
+      esquema: "Esquema 2: Francisco Longo (2004)",
       badge: "Marco Teórico Sustantivo",
-      titulo: "El Enfoque Sistémico de Francisco Longo (2006)",
+      titulo: "El Enfoque Sistémico de Francisco Longo (2004)",
       subtitulo: "Marco Analítico de Gestión del Empleo Público en Organizaciones Complejas",
       puntosClave: [
-        "Superación del Enfoque Mecanicista: La gestión de personas no es una suma de trámites burocráticos aislados, sino un sistema integrado.",
-        "Los Siete Subsistemas de Longo: Planificación, Organización del Trabajo, Gestión del Empleo, Rendimiento, Compensación, Desarrollo y Relaciones Humanas.",
-        "Postulado Central de Longo: 'Evaluar el rendimiento sin conectarlo con el desarrollo y la formación constituye un ejercicio burocrático estéril'.",
-        "Alineación Estratégica: El modelo 360° opera como bisagra entre la evaluación reflexiva y el plan anual de capacitación docente."
+        "Superación del Enfoque Mecanicista: La gestión de personas no es una suma de trámites aislados, sino un sistema integrado orientado al mérito, el valor público y la flexibilidad directiva.",
+        "Eje Central del Modelo: Articulación entre Gestión del Rendimiento y Gestión del Desarrollo, junto a Organización del Trabajo, Empleo y Relaciones Humanas y Sociales.",
+        "Postulado de Longo (2004): Evaluar sin ofrecer vías de perfeccionamiento pedagógico despoja al proceso de sentido formativo y lo reduce a un trámite estéril.",
+        "Alineación Estratégica: El modelo 360° opera como puente entre la reflexión evaluativa y el Art. 76 del Estatuto UNCo."
       ],
-      metadatosFooter: "Francisco Longo (2006) • Empleo Público • Gestión Sistémica",
+      metadatosFooter: "Francisco Longo (2004) • Empleo Público • Gestión Sistémica",
       escena3D: "anim_10",
-      guionOrador: "Ingresando al Esquema 2 de Marco Teórico, la piedra angular de esta tesis es el modelo de gestión del empleo público de Francisco Longo (2006). Longo advierte con crudeza que evaluar el rendimiento de los trabajadores públicos sin vincularlo orgánicamente con el desarrollo y la capacitación es un trámite estéril que solo genera cinismo y desinterés. Por eso, adoptamos su enfoque sistémico para diseñar una herramienta que conecte el diagnóstico con la formación continua."
+      guionOrador: "Ingresando al Esquema 2 de Marco Teórico, la columna analítica de esta investigación adopta el modelo de gestión del empleo público de Francisco Longo (2004). Longo advierte que evaluar el rendimiento sin conectarlo con vías reales de perfeccionamiento y desarrollo despoja al proceso de sentido formativo. Por eso articulamos el subsistema de rendimiento con el de desarrollo docente."
     },
 
     {
@@ -392,36 +392,37 @@ const PRESENTACION_DATA = {
       esquema: "Esquema 2: Diagrama Arquitectónico SVG",
       badge: "Visualización Conceptual SVG",
       titulo: "Arquitectura de Subsistemas de Recursos Humanos",
-      subtitulo: "Diagrama Oficial del Modelo de Francisco Longo (2006)",
+      subtitulo: "Diagrama Adaptado del Modelo de Francisco Longo (2004)",
       puntosClave: [
         "Eje Vertical Superior: La Estrategia Institucional orienta la Planificación global de recursos humanos.",
-        "Núcleo Operativo: Organización del Trabajo y Gestión del Empleo fijan perfiles y condiciones de ingreso y permanencia.",
-        "Eje de Retroalimentación: Gestión del Rendimiento alimenta a la Gestión del Desarrollo.",
-        "Marco Protector Transversal: La Gestión de las Relaciones Humanas y Sociales asegura la tutela paritaria y el diálogo colectivo."
+        "Núcleo Operativo: Organización del Trabajo y Gestión del Empleo fijan perfiles, estabilidad y condiciones laborales.",
+        "Eje de Retroalimentación: Gestión del Rendimiento alimenta directamente a la Gestión del Desarrollo.",
+        "Marco Protector Transversal: La Gestión de las Relaciones Humanas y Sociales asegura clima laboral, diálogo paritario y confianza."
       ],
-      metadatosFooter: "Diagrama SVG Oficial • Longo (2006) • Modelo Sistémico",
+      metadatosFooter: "Diagrama SVG • Longo (2004) • Modelo Sistémico",
       escena3D: "anim_11",
       diagramaSVG: "assets/Sistemas-longo.svg",
-      guionOrador: "En la pantalla podemos observar el diagrama SVG oficial que modela la arquitectura de Longo. Observen cómo la Estrategia Institucional de la Universidad orienta la Planificación de cátedras, descendiendo hacia la Organización del Trabajo y la Gestión del Empleo. Pero el corazón de nuestro TFG reside en la interconexión horizontal: la Gestión del Rendimiento dialoga directamente con la Gestión del Desarrollo, resguardada por las Relaciones Humanas y Sociales paritarias."
+      guionOrador: "En el diagrama SVG proyectado se observa la arquitectura sistémica de Longo (2004): la Estrategia orienta la Planificación hacia los distintos subsistemas. El núcleo del proyecto reside en conectar la Gestión del Rendimiento con la Gestión del Desarrollo, resguardando la estabilidad del empleo y las relaciones humanas y sociales en clave paritaria."
     },
 
     {
       id: "slide_12",
       numero: 12,
-      bloque: "BLOQUE IV: CUATRO SUBSISTEMAS",
+      bloque: "BLOQUE IV: SUBSISTEMAS ARTICULADOS",
       esquema: "Esquema 2: Articulación Situada",
       badge: "Operacionalización en CURZAS",
-      titulo: "Articulación de los Cuatro Subsistemas Clave",
-      subtitulo: "Traducción Situada de la Teoría de Longo a la Universidad Pública",
+      titulo: "Articulación de los Cinco Subsistemas Analizados",
+      subtitulo: "Traducción Situada de Longo (2004) a la Universidad Pública",
       puntosClave: [
-        "1. Gestión del Rendimiento: La retroalimentación 360° aporta datos cualitativos integrales sobre la labor didáctica e investigativa.",
-        "2. Organización del Trabajo: Pondera los roles específicos de cátedras presenciales, semipresenciales y tutorías en Nodos Territoriales.",
-        "3. Gestión del Desarrollo: Los resultados 360° alimentan las convocatorias a talleres pedagógicos del Art. 76 del Estatuto.",
-        "4. Relaciones Humanas y Sociales: El Convenio Colectivo (Dec. 1246/15) y los gremios garantizan que la información sea estrictamente formativa."
+        "1. Gestión del Rendimiento (foco): Retroalimentación 360° orientada al aprendizaje reflexivo y no a la sanción.",
+        "2. Organización del Trabajo: Perfiles y funciones académicas presenciales e híbridas en sede y 10 Nodos.",
+        "3. Gestión del Desarrollo: Transferencia de insumos hacia el Programa Anual de Capacitación (Art. 76 del Estatuto).",
+        "4. Gestión del Empleo: Resguardo pleno de estabilidad y concursos (Estatuto UNCo y Decreto N° 1246/2015).",
+        "5. Relaciones Humanas y Sociales: Clima de confianza, diálogo paritario con ADUNC y confidencialidad."
       ],
-      metadatosFooter: "Rendimiento • Organización • Desarrollo • Relaciones Humanas",
+      metadatosFooter: "Rendimiento • Desarrollo • Organización • Empleo • Relaciones Humanas",
       escena3D: "anim_12",
-      guionOrador: "Operacionalizamos la teoría de Longo seleccionando cuatro subsistemas interconectados: Rendimiento, que aporta la información evaluativa circular; Organización del Trabajo, que reconoce las exigencias de la docencia híbrida en el territorio; Desarrollo, que transforma los resultados en cursos y trayectorias formativas; y Relaciones Humanas, que convoca al sindicato docente y a la comisión paritaria para garantizar que no haya desviaciones punitivas."
+      guionOrador: "Operacionalizamos el modelo de Longo focalizando en la gestión del rendimiento en articulación con cuatro subsistemas complementarios: organización del trabajo (para reflejar la docencia híbrida), gestión del desarrollo (articulada al Art. 76), gestión del empleo (preservando la estabilidad laboral) y relaciones humanas y sociales (habilitando confianza y consenso paritario)."
     },
 
     {
@@ -450,18 +451,18 @@ const PRESENTACION_DATA = {
       esquema: "Esquema 2: Arquitectura Visual 360°",
       badge: "Diagrama Vectorial SVG",
       titulo: "Arquitectura Circular del Modelo 360° en CURZAS",
-      subtitulo: "Triangulación Multiactoral Formativa y Protección Criptográfica del Anonimato",
+      subtitulo: "Triangulación Multiactoral Formativa y Resguardo Ético-Técnico",
       puntosClave: [
-        "Cuadrante 1 (Norte): Autoevaluación reflexiva sobre prácticas didácticas y tutorías virtuales.",
-        "Cuadrante 2 (Este): Coevaluación entre pares de cátedra y articulación de programas analíticos.",
-        "Cuadrante 3 (Sur): Apreciación estudiantil situada sobre acompañamiento y claridad pedagógica.",
-        "Cuadrante 4 (Oeste): Dirección Departamental: planificación estratégica y cumplimiento de metas de carrera.",
-        "Núcleo y Blindajes: Flujo directo hacia el Desarrollo Docente (Art. 76) con anonimato auditado por comisiones paritarias."
+        "1. Autoevaluación: Reflexión del propio docente sobre prácticas didácticas y docencia híbrida.",
+        "2. Pares de Cátedra: Coevaluación colegiada (o pares horizontales por área en cátedras unipersonales).",
+        "3. Cuerpo Estudiantil: Apreciación situada sobre acompañamiento pedagógico y claridad didáctica.",
+        "4. Gestión Departamental: Articulación estratégica con planes de estudio y prioridades del Departamento.",
+        "Núcleo y Resguardos: Canalización hacia el Art. 76 con anonimato en origen (tokens sin IP), umbral n ≥ 5 y desacoplamiento del Art. 75."
       ],
-      metadatosFooter: "Diagrama SVG Modelo 360° • 4 Cuadrantes • Núcleo Formativo",
+      metadatosFooter: "Diagrama SVG Modelo 360° • 4 Perspectivas • Núcleo Formativo",
       escena3D: "anim_14",
       diagramaSVG: "assets/modelo_360.svg",
-      guionOrador: "En el diagrama vectorial que estamos proyectando se observa con nitidez la arquitectura circular: los cuatro nodos confluyen hacia el núcleo central, que es el Desarrollo Docente bajo el Artículo 76 del Estatuto. En las esquinas inferiores se aprecian los dos blindajes esenciales: la protección criptográfica del anonimato en Moodle y el desacoplamiento formal respecto a los expedientes de cesantía."
+      guionOrador: "En el diagrama vectorial proyectado se observa la triangulación circular de las cuatro fuentes confluyendo hacia el Desarrollo Docente bajo el Artículo 76 del Estatuto. En la base figuran las dos salvaguardas centrales: el anonimato en origen mediante tokens sin registro de IP con umbral mínimo de cinco respuestas, y la desconexión total respecto a los expedientes de permanencia del Artículo 75."
     },
 
     // ─── BLOQUE V: GOBERNANZA, PODER Y TECNOLOGÍA (Filminas 15 y 16) ─────────
@@ -474,14 +475,14 @@ const PRESENTACION_DATA = {
       titulo: "Carlos Matus: La Universidad como Arena de Poder Compartido",
       subtitulo: "La Viabilidad Política como Construcción en el Cogobierno Universitario",
       puntosClave: [
-        "Planificación Estratégica Situacional (PES): En las organizaciones públicas coexisten múltiples actores con intereses legítimos diferenciados.",
-        "Arenas de Poder Compartido: En el CURZAS, ninguna autoridad puede imponer un sistema de evaluación por decreto; debe concertarse en cogobierno.",
-        "Variables de Control Compartido: La factibilidad política requiere acordar con el gremio docente (ADUNC/FADUNC), los centros de estudiantes y autoridades.",
-        "Gestión del Conflicto: Transformar la prevención y el rechazo inicial en un acuerdo constructivo de mejora laboral docente."
+        "Planificación Estratégica Situacional (PES): En las organizaciones públicas coexisten actores con poder y lógicas diferenciadas.",
+        "Arenas de Poder Compartido: En el CURZAS, ninguna autoridad impone una evaluación formativa por decreto; debe legitimarse en cogobierno.",
+        "Variables de Control Compartido: Concertación en Consejo Departamental, Consejo Directivo y con el gremio docente (ADUNC).",
+        "Configuración Abierta (De la Garza Toledo, 2001): Determinar el espacio de posibilidades viables en lugar de asumir pronósticos cerrados."
       ],
-      metadatosFooter: "Carlos Matus (1993) • Poder Compartido • Cogobierno Universitario",
+      metadatosFooter: "Carlos Matus (1993) • De la Garza Toledo (2001) • Cogobierno",
       escena3D: "anim_15",
-      guionOrador: "Para evitar la ingenuidad tecnocrática de creer que basta con proponer un formulario para que se aplique, recurrimos a Carlos Matus y su Planificación Estratégica Situacional. La universidad nacional es una arena de poder compartido y conflicto legítimo. El Consejo Directivo del CURZAS es cogobernado por docentes, estudiantes, nodocentes y graduados. La viabilidad de este modelo no se decreta administrativamente; se construye mediante la concertación política paritaria."
+      guionOrador: "Para evitar la ingenuidad tecnocrática de creer que basta diseñar un formulario para que funcione, recurrimos a Carlos Matus (1993) y a la epistemología de configuración abierta de De la Garza Toledo (2001). El CURZAS es una arena de poder compartido con cogobierno colegiado y negociación paritaria. La viabilidad se construye acordando reglas claras de voluntariedad, confidencialidad y finalidad exclusivamente formativa."
     },
 
     {
@@ -490,17 +491,17 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE V: ESTADO PLATAFORMA",
       esquema: "Esquema 2: Tecnología y Gobernanza",
       badge: "Oszlak (2020) & Cao/Blutman (2023)",
-      titulo: "Estado Plataforma, Poligobernanza y Anonimato Algorítmico",
-      subtitulo: "Capacidades Estatales Inteligentes sin Caer en el Tecno-Autoritarismo",
+      titulo: "Estado Plataforma, Poligobernanza y Confidencialidad",
+      subtitulo: "Capacidades Estatales Inteligentes en Cuatro Planos Decisionales",
       puntosClave: [
-        "Oscar Oszlak (2020) - El Estado Exponencial: Incorporar plataformas digitales (SIU-Guaraní y Moodle) para expandir capacidades institucionales.",
-        "Anonimato Algorítmico: Criterio técnico estricto de n-mínimo de respuestas para impedir la inferencia individual en comisiones pequeñas.",
-        "Horacio Cao & Gustavo Blutman (2023) - Poligobernanza: Superación del centralismo burocrático mediante redes colaborativas de gestión pública.",
-        "Articulación Multinivel: Diálogo institucional entre Rectorado (Neuquén), Sede Central CURZAS (Viedma), Nodos y Claustros."
+        "Oscar Oszlak (2020) - El Estado en la Era Exponencial: Poner Moodle y SIU-Guaraní al servicio de capacidades de gestión de personas sin tecno-burocracia.",
+        "Resguardos de Confidencialidad: Custodia técnica neutral externa a la Dirección y umbral mínimo n ≥ 5 para reportes estudiantiles.",
+        "Horacio Cao & Gustavo Blutman (2021, 2023) - Poligobernanza: Redes horizontales que articulan sede central Viedma y 10 Nodos.",
+        "Cuatro Planos Decisionales: Macro (CS/Rectorado), Meso (CD CURZAS/Depto.), Micro (10 Nodos) y Transversal (ADUNC)."
       ],
       metadatosFooter: "Oszlak (2020) • Cao & Blutman (2023) • Poligobernanza",
       escena3D: "anim_16",
-      guionOrador: "Oscar Oszlak nos brinda la clave técnica: el Estado en la era exponencial debe valerse de plataformas digitales para construir capacidades estatales, pero cuidando con celo no caer en el tecno-autoritarismo. El sistema Moodle debe contar con algoritmos que impidan deducir quién respondió qué en cátedras con matrícula reducida. Y con Cao y Blutman comprendemos que la gobernanza en la Patagonia es multinivel y poligobernada, articulando a Rectorado con el CURZAS."
+      guionOrador: "Con Oscar Oszlak (2020) fundamentamos el uso de las plataformas Moodle y SIU-Guaraní para fortalecer capacidades estatales sin fiscalización tecno-burocrática, proponiendo custodia técnica neutral y un umbral mínimo de cinco respuestas por cátedra. Y desde la poligobernanza de Cao y Blutman (2021, 2023) analizamos la articulación entre cuatro planos: nivel macro en Neuquén, nivel meso en Viedma, nivel micro en los 10 Nodos y la dimensión paritaria transversal."
     },
 
     // ─── BLOQUE VI: METODOLOGÍA, FACTIBILIDAD Y CIERRE (Filminas 17 a 20) ────
@@ -510,37 +511,37 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE VI: METODOLOGÍA",
       esquema: "Esquema 3: Estrategia Metodológica",
       badge: "Diseño de Investigación",
-      titulo: "Estrategia Metodológica y Triangulación Empírica",
-      subtitulo: "Enfoque Cualitativo Exploratorio-Descriptivo Situado en el Departamento",
+      titulo: "Estrategia Metodológica Mixta (CUAL → cuan) y Muestras",
+      subtitulo: "Estudio de Caso Situado y Transversal en el Ciclo Lectivo 2027",
       puntosClave: [
-        "Enfoque Metodológico: Predominantemente cualitativo, de corte exploratorio-descriptivo y transversal (2025–2026).",
-        "Muestra y Actores Clave: Docentes regulares e interinos del Dpto. de Administración Pública, estudiantes de la Licenciatura, autoridades y tutores de Nodos.",
-        "Técnicas de Recolección: Entrevistas en profundidad semiestructuradas, grupos focales temáticos y análisis documental normativo.",
-        "Triangulación de Fuentes: Cruce de discursos de autoridades, percepciones docentes y reclamos estudiantiles para garantizar validez científica."
+        "Enfoque y Diseño: Mixto con predominio cualitativo (CUAL → cuan), alcance descriptivo-exploratorio-propositivo y caso único situado (2027).",
+        "Población Preliminar (censo nominal en Mayo 2027): N_doc ≈ 38 docentes, N_est ≈ 130 estudiantes avanzados y N_inst = 5 actores institucionales.",
+        "Muestras No Probabilísticas: Cualitativa n = 9 informantes clave (4 docentes, 2 autoridades, 1 paritario ADUNC, 2 estudiantes) y Cuantitativa n = 45 (15 docentes y 30 estudiantes), más piloto excluido (2 docentes y 5 estudiantes).",
+        "Técnicas e Instrumentos: Análisis documental, entrevistas semiestructuradas (Anexo I), cuestionarios Likert (Anexo II: Form. A 15 ítems y Form. B 12 ítems) y triangulación (Denzin, 1978; Bardin, 2002)."
       ],
-      metadatosFooter: "Diseño Cualitativo • Muestra Situada • Entrevistas y Grupos Focales",
+      metadatosFooter: "CUAL → cuan • N_doc ≈ 38 / N_est ≈ 130 • n = 9 y n = 45 • Mayo–Nov 2027",
       escena3D: "anim_17",
-      guionOrador: "En el Esquema 3 metodológico, la investigación adopta un diseño predominantemente cualitativo, exploratorio y descriptivo. No buscamos una generalización estadística abstracta, sino comprender en profundidad los sentidos, temores y expectativas de los actores del Departamento de Administración Pública. La muestra incluye profesores regulares e interinos, representantes estudiantiles, autoridades y tutores de los nodos de la Línea Sur."
+      guionOrador: "En el Esquema 3 metodológico, adoptamos un enfoque mixto con predominio cualitativo (CUAL → cuan) como estudio de caso situado en 2027. Partimos de una población preliminar de alrededor de 38 docentes, 130 estudiantes avanzados y 5 actores de gestión y representación, que se censará nominalmente en mayo de 2027. Trabajamos con una submuestra cualitativa de 9 informantes clave y un sondeo cuantitativo de 45 participantes (15 docentes y 30 estudiantes), articulando análisis documental, entrevistas, cuestionarios breves de hasta 15 ítems y triangulación metodológica."
     },
 
     {
       id: "slide_18",
       numero: 18,
       bloque: "BLOQUE VI: FACTIBILIDAD",
-      esquema: "Esquema 3: Cinco Dimensiones",
+      esquema: "Esquema 3: Cinco Dimensiones y Cronograma",
       badge: "Operacionalización Analítica",
-      titulo: "Las Cinco Dimensiones Analíticas de Factibilidad",
-      subtitulo: "Matriz Integral para la Evaluación de Viabilidad Institucional",
+      titulo: "Dimensiones de Factibilidad, Cronograma 2027 y Viabilidad",
+      subtitulo: "Matriz en Cinco Dimensiones, 6 Fases en 7 Meses y Presupuesto Propio",
       puntosClave: [
-        "1. Factibilidad Normativa: Resguardo irrestricto del CCT Docente (Dec. 1246/15) y desacoplamiento estatutario del Art. 75.",
-        "2. Factibilidad Técnica: Compatibilidad con plataformas SIU/Moodle, protección criptográfica y usabilidad accesible.",
-        "3. Factibilidad Organizacional: Capacidad departamental y de Secretaría Académica para procesar datos y articular talleres formativos.",
-        "4. Factibilidad Cultural: Clima institucional de confianza, superación del miedo a la sanción y cultura de autoevaluación reflexiva.",
-        "5. Factibilidad de Gobernanza: Aprobación por consenso en Consejo Directivo paritario multiactoral (Matus: poder compartido)."
+        "1. Normativa y Estatutaria: Deslinde del Art. 75, respeto al CCT (Dec. 1246/15) y Ley N° 25.326.",
+        "2. Técnica e Instrumental: Plataformas Moodle/SIU, tokens sin IP, umbral n ≥ 5 y límite de 15 ítems.",
+        "3. Organizacional y Procedimental: Circuitos internos, custodia neutral externa y articulación con Art. 76.",
+        "4. Cultural y Actitudinal: Confianza institucional, autorreflexión y pares horizontales en cátedras unipersonales.",
+        "5. Gobernanza Multinivel y Viabilidad: Consenso colegiado/ADUNC, 6 fases (Mayo–Nov 2027) y autofinanciamiento de $ 160.000 ARS."
       ],
-      metadatosFooter: "5 Dimensiones • Criterios de Evaluación • Viabilidad Institucional",
+      metadatosFooter: "5 Dimensiones • Mayo–Noviembre 2027 • Autofinanciamiento ($ 160.000 ARS)",
       escena3D: "anim_18",
-      guionOrador: "La factibilidad de la propuesta se operacionaliza en cinco dimensiones interdependientes: la normativa, que garantiza la legalidad laboral; la técnica, que asegura el software y el anonimato; la organizacional, que valida la capacidad de respuesta administrativa; la cultural, que mide el clima de confianza en las cátedras; y la gobernanza, que asegura el consenso político en el Consejo Directivo."
+      guionOrador: "La factibilidad se operacionaliza en cinco dimensiones: normativa, técnica, organizacional, cultural y de gobernanza multinivel. El plan de campo comprende seis fases secuenciales durante siete meses de 2027 (de mayo a noviembre), desde la solicitud de aval y prueba piloto hasta la presentación formal del TFG por mesa de entradas, con viabilidad económica asegurada mediante autofinanciamiento propio estimado en 160.000 pesos a noviembre de 2026."
     },
 
     {
@@ -549,17 +550,17 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE VI: VACANCIA",
       esquema: "Esquema 3: Vacancia Disciplinar",
       badge: "Aporte al Conocimiento Científico",
-      titulo: "Vacancia Disciplinar y Aportes a la Gestión Pública",
-      subtitulo: "Contribución Original a los Recursos Humanos en la Universidad Pública Patagónica",
+      titulo: "Vacancia Preliminar y Aportes a la Gestión Pública",
+      subtitulo: "Contribución Situada en la Universidad Pública Patagónica",
       puntosClave: [
-        "Vacancia Científica Comprobada: No existen en la literatura nacional estudios empíricos de factibilidad 360° en universidades públicas cogobernadas con redes territoriales híbridas.",
-        "Aporte Teórico-Disciplinar: Enriquecer el campo de la Gestión de Recursos Humanos públicos con evidencia empírica situada en la Patagonia.",
-        "Aporte a la Gestión Institucional: Proporcionar a las autoridades del CURZAS y la UNCo un insumo riguroso para la toma de decisiones informadas.",
-        "Autonomía Universitaria: Resolver problemáticas pedagógicas con herramientas propias sin importar recetas estandarizadas del sector privado."
+        "Antecedentes Revisados: Sifuentes Ocegueda et al. (2016), Obando Freire et al. (2014), Hernández-Villafaña & Luna Serrano (2023), Vázquez Cid de León et al. (2021) y Marquina (2013).",
+        "Vacancia Preliminar Identificada (Torraco, 2016; Jiménez Becerra, 2008): Ausencia de estudios empíricos sobre factibilidad integral 360° en unidades académicas públicas, patagónicas, cogobernadas y con docencia híbrida en territorio.",
+        "Aporte al Departamento de Administración Pública: Diagnóstico empírico y lineamientos para articular la evaluación formativa con el Programa Anual de Capacitación (Art. 76).",
+        "Vigilancia Epistemológica (Bourdieu, 2003; Guber, 2004): Reflexividad frente a la doble condición del tesista como alumno y egresado técnico."
       ],
-      metadatosFooter: "Vacancia Científica • Patagonia • Autonomía y Valor Público",
+      metadatosFooter: "Estado del Arte • Vacancia Situada • Reflexividad Metodológica",
       escena3D: "anim_19",
-      guionOrador: "La revisión del estado de la cuestión confirmó una notable vacancia disciplinar: no se registran en el país estudios de factibilidad 360 grados situados en universidades públicas patagónicas con dispersión geográfica y docencia híbrida. Por tanto, este TFG no solo cumple con un requisito de graduación, sino que llena un vacío de conocimiento, brindando al CURZAS evidencia empírica rigurosa para innovar en su carrera docente con plena autonomía."
+      guionOrador: "A partir del recorrido por los antecedentes internacionales, nacionales y locales y de la síntesis integradora siguiendo a Torraco (2016) y Jiménez Becerra (2008), identificamos preliminarmente una vacancia empírica concreta: no se registraron estudios integrales sobre la factibilidad de un modelo 360° formativo en una unidad académica pública patagónica, cogobernada y con red territorial de aulas híbridas como el CURZAS-UNCo."
     },
 
     {
@@ -568,17 +569,17 @@ const PRESENTACION_DATA = {
       bloque: "BLOQUE VI: CONCLUSIONES",
       esquema: "Esquema 3: Cierre y Preguntas",
       badge: "Cierre de Exposición Oral",
-      titulo: "Conclusiones, Síntesis y Apertura de Preguntas",
-      subtitulo: "Hacia una Evaluación Docente Formativa, Situada y Democrática en el CURZAS",
+      titulo: "Síntesis del Proyecto y Apertura de Preguntas",
+      subtitulo: "Hacia Lineamientos Formativos y Situados para el CURZAS-UNCo (2027)",
       puntosClave: [
-        "Síntesis de Factibilidad: La viabilidad es alta siempre que se garantice el desacoplamiento del Art. 75 y la confidencialidad técnica.",
-        "Compromiso con la Universidad Pública: Fortalecer la docencia y el acompañamiento a estudiantes en parajes patagónicos.",
-        "Agradecimiento Institucional: A la cátedra del Seminario de Integración y Aplicación y al Departamento de Administración Pública.",
-        "Apertura al Tribunal: Quedo a entera disposición de la Dra. Noguera, el Esp. Abeiro y la Esp. Aguirre para sus preguntas y devoluciones."
+        "Propósito Investigativo: Indagar empíricamente en 2027 las condiciones reales de viabilidad antes de formular lineamientos orientativos.",
+        "Resguardos Esenciales: Deslinde absoluto del régimen sumativo (Art. 75), confidencialidad/anonimato (Ley N° 25.326) y acuerdo paritario.",
+        "Compromiso Institucional: Fortalecer el desarrollo docente tanto en sede central Viedma como en los 10 Nodos Territoriales.",
+        "Agradecimiento al Equipo Docente: Dra. Deborah Noguera, Esp. Federico Abeiro y Esp. María Cecilia Aguirre — espacio abierto a consultas."
       ],
-      metadatosFooter: "Fin de Exposición • Tiempo: 30 minutos • Espacio para el Tribunal",
+      metadatosFooter: "Fin de Exposición • Proyecto Integral TFG • CURZAS — UNCo",
       escena3D: "anim_20",
-      guionOrador: "Concluyo esta exposición oral reafirmando que evaluar el desempeño docente en la universidad pública no es una técnica de vigilancia burocrática, sino un compromiso ético con la calidad de la enseñanza y con el futuro de nuestros estudiantes en toda la geografía rionegrina. Agradezco profundamente las devoluciones y el acompañamiento formativo del equipo docente de cátedra a lo largo de este trayecto. Quedo a entera disposición del tribunal para responder sus preguntas."
+      guionOrador: "Concluyo la exposición reafirmando que el objetivo de este Proyecto de TFG no es imponer una receta cerrada, sino investigar con rigor empírico en 2027 qué condiciones organizacionales, técnicas, normativas, culturales y de gobernanza harían viable una retroalimentación formativa 360° en el Departamento de Administración Pública del CURZAS-UNCo. Agradezco el acompañamiento formativo de la Dra. Noguera, el Esp. Abeiro y la Esp. Aguirre, y quedo a disposición para sus devoluciones y preguntas."
     }
   ]
 };

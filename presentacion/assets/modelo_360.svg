@@ -44,7 +44,7 @@
 
   <!-- Title Header -->
   <text x="400" y="45" text-anchor="middle" class="title">ARQUITECTURA DEL MODELO DE RETROALIMENTACIÓN 360°</text>
-  <text x="400" y="68" text-anchor="middle" class="subtitle">Triangulación Multiactoral Formativa y Protección Criptográfica del Anonimato (CURZAS-UNCo)</text>
+  <text x="400" y="68" text-anchor="middle" class="subtitle">Triangulación Multiactoral Formativa y Resguardo Ético-Técnico (CURZAS-UNCo)</text>
   <line x1="40" y1="82" x2="760" y2="82" stroke="#1e293b" stroke-width="1.5" />
 
   <!-- Outer Orbit Rings -->
@@ -99,8 +99,8 @@
 
   <!-- Shield of Anonymity Banner (Bottom Left) -->
   <rect x="40" y="525" width="220" height="42" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="1.5" />
-  <text x="150" y="543" text-anchor="middle" class="shield-text">🔒 Anonimato Estadístico Auditado</text>
-  <text x="150" y="558" text-anchor="middle" font-size="10" fill="#cbd5e1" font-family="'Inter', sans-serif">Criptografía SIU / Moodle (Oszlak 2020)</text>
+  <text x="150" y="543" text-anchor="middle" class="shield-text">🔒 Anonimato en Origen y Umbral n ≥ 5</text>
+  <text x="150" y="558" text-anchor="middle" font-size="10" fill="#cbd5e1" font-family="'Inter', sans-serif">Tokens sin IP · SIU / Moodle (Oszlak, 2020)</text>
 
   <!-- Desacoplamiento Banner (Bottom Right) -->
   <rect x="540" y="525" width="220" height="42" rx="8" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />

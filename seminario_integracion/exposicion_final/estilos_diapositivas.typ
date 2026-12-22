@@ -2,7 +2,7 @@
 
 #set page(
   paper: "presentation-16-9",
-  margin: (top: 0.9cm, bottom: 0.8cm, left: 1.4cm, right: 1.4cm),
+  margin: (top: 0.85cm, bottom: 1.1cm, left: 1.4cm, right: 1.4cm),
   fill: rgb("#FFFFFF"),
   header: context {
     let p = counter(page).get().first()
@@ -32,7 +32,7 @@
   }
 )
 
-#set text(font: "Arial", size: 10.5pt, fill: rgb("#2D3748"))
+#set text(font: "Arial", size: 10.5pt, fill: rgb("#2D3748"), lang: "es", hyphenate: false)
 #set par(justify: false, leading: 0.55em)
 
 // Salto de página automático en cada Diapositiva (Heading 1)

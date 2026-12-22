@@ -16,7 +16,7 @@ Este documento constituye la **Regla Madre y Sistema de Instrucciones Rectoras**
 1. Ningún contenido viole las directivas teóricas y prácticas impartidas por la cátedra en sus clases sincrónicas y talleres.
 2. Exista **tolerancia cero absoluta a la alucinación de fuentes, autores o datos ficticios** (advertencia taxativa de la cátedra sobre las IA generativas).
 3. Todo desarrollo cumpla estrictamente con la **Resolución CD-CURZA N° 266/23** y las **Normas APA (7.ª edición)**.
-4. Se preserve la arquitectura *Docs-as-Code* (`.qmd` -> compilación dual en PDF y Word) sin alterar scripts de infraestructura técnica para cuestiones de formato.
+4. Se preserve la arquitectura *Docs-as-Code* (`entregas/actividad_final/fuente/*.md` + `sia.toml` -> compilación paralela en PDF y Word vía `sia`) sin alterar el motor Rust por cuestiones de contenido.
 
 ---
 
@@ -204,7 +204,7 @@ La factibilidad se desagrega en cinco dimensiones analíticas interdependientes:
    * El cuerpo del documento arranca visiblemente en el **número 1 en la esquina superior derecha** (`number-align: top + right`).
    * Silabación desactivada (`#set text(hyphenate: false)` en Typst) conforme a la prohibición estricta de división de palabras de APA 7.
 3. **Tablas APA 7:** Exclusivamente 3 líneas horizontales (borde superior, separador de encabezado y borde inferior). Prohibidas las cuadrículas enrejadas o bordes verticales. Título en cursiva arriba y nota al pie explicativa.
-4. **Desacoplamiento Estricto:** Toda configuración tipográfica, márgenes y saltos de página se gestiona en `.qmd` y `estilos.typ`. **PROHIBIDO modificar `compilar_todos.py` para forzar estilos visuales.**
+4. **Desacoplamiento Estricto:** Toda configuración de contenido, metadatos y estilo se gestiona en los capítulos fuente, `sia.toml`, `referencias.bib` (y `estilos.typ`/`.qmd` en targets heredados). No alterar código de `tools/sia/src/` para forzar contenido puntual.
 
 ---
 
@@ -223,4 +223,4 @@ Antes de dar por concluida cualquier revisión o compilación de un TP o capítu
 - [ ] **9. Balance Psicométrico de Instrumentos:** ¿El Formulario A tiene hasta 15 ítems y el Formulario B hasta 12 ítems, combinando reactivos directos e invertidos?
 - [ ] **10. Protocolo de Análisis:** ¿Se explicita la recodificación de ítems invertidos previa al cálculo de medias y la exclusión de NS/NC del cómputo métrico?
 - [ ] **11. Garantías Éticas:** ¿Se deslindan claramente los fines diagnósticos de las consecuencias laborales de permanencia? ¿Se cita la Ley Nacional N° 25.326?
-- [ ] **12. Integridad de Compilación:** ¿El documento compila limpiamente a PDF y Word mediante `compilar_todos.py`, arrancando en página visible 1 y respetando el límite de extensión de la cátedra?
+- [ ] **12. Integridad de Compilación y Auditoría:** ¿El documento pasa `.\tools\sia\bin\sia.exe audit` sin errores ni avisos y compila limpiamente a PDF y Word mediante `.\tools\sia\bin\sia.exe build`, arrancando en página visible 1 y respetando el límite de extensión de la cátedra?

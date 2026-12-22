@@ -41,7 +41,7 @@ Todos los agentes y procesos que generen documentos, plantillas o código en est
 
 ---
 
-## ⚙️ 3. Ecosistema Tecnológico Unificado: Quarto (`.qmd`) y Desacoplamiento
-* Se utiliza **Quarto (`.qmd`)** como código fuente único y central.
-* Desde un solo archivo Quarto se generan automáticamente las versiones de entrega en `Entregas/` (Word editable `.docx` y PDF institucional `.pdf`).
-* **Regla de Desacoplamiento Estricto:** Los estilos, tipografías, encabezados, paginación y diseño visual se gobiernan **exclusivamente desde las plantillas y archivos de autoría** (`estilos.typ`, `.qmd`, `referencias.bib`). Jamás tocar scripts de Python (`compilar_todos.py`) para resolver cuestiones de formato o estética.
+## ⚙️ 3. Ecosistema Tecnológico Unificado: Motor Rust `sia` y Desacoplamiento
+* Se utilizan fuentes **Markdown unificadas** en `entregas/actividad_final/fuente/` (`sia.toml`) para el TFG final y **Quarto (`.qmd`)** para los TPs heredados y el kit de exposición.
+* Desde una única fuente se generan automáticamente en paralelo las versiones de entrega en `entregas/` (PDF institucional `.pdf` vía Typst y Word editable `.docx` OpenXML).
+* **Regla de Desacoplamiento Estricto:** Los estilos, tipografías, encabezados, paginación y diseño visual se gobiernan desde la configuración institucional (`sia.toml`, `referencias.bib`, `estilos.typ` y módulos de estilo de `tools/sia/src/`), manteniendo separado el contenido académico de los capítulos fuente.

@@ -29,7 +29,7 @@ class PresentationApp {
       {
         id: "longo_oficial",
         titulo: "Subsistemas de la Gestión de Recursos Humanos",
-        autor: "Francisco Longo (2006)",
+        autor: "Francisco Longo (2004)",
         archivo: "assets/Sistemas-longo.svg",
         descripcion: "Diagrama arquitectónico central que modela la alineación estratégica, la planificación y la retroalimentación continua entre el Rendimiento y el Desarrollo Docente."
       },
@@ -38,19 +38,19 @@ class PresentationApp {
         titulo: "Arquitectura Circular del Modelo de Retroalimentación 360°",
         autor: "Héctor Daniel Ayarachi Fuentes (2026)",
         archivo: "assets/modelo_360.svg",
-        descripcion: "Triangulación formativa de 4 cuadrantes (Autoevaluación, Pares, Estudiantes, Dirección) con blindaje de anonimato y desacoplamiento estatutario del Art. 75."
+        descripcion: "Triangulación formativa de 4 perspectivas (Autoevaluación, Pares, Estudiantes, Dirección) con resguardo de confidencialidad y desacoplamiento estatutario del Art. 75."
       },
       {
         id: "red_nodos_territorio",
         titulo: "Mapeo Territorial y Red de Nodos de Docencia Híbrida",
         autor: "CURZAS-UNCo (Res. CD-CURZA N° 196/2022)",
         archivo: "assets/red_territorial.svg",
-        descripcion: "Distribución geográfica de la Sede Cabecera Viedma y los Nodos Territoriales de Sierra Grande, Valcheta, Los Menucos y Ramos Mexía con mediaciones tecnológicas."
+        descripcion: "Distribución geográfica de la Sede Central Viedma y los 10 Nodos Universitarios (Valcheta, Ramos Mexía, Sierra Colorada, Los Menucos, Maquinchao, Ing. Jacobacci, SAO/Las Grutas, Sierra Grande, Gral. Conesa y Río Colorado) con mediaciones tecnológicas."
       },
       {
         id: "subsistemas_operativos",
         titulo: "Estrategia y Subsistemas de RRHH (Detalle Operativo)",
-        autor: "Francisco Longo (2006)",
+        autor: "Francisco Longo (2004)",
         archivo: "assets/subsistemas_longo.svg",
         descripcion: "Desglose técnico ampliado de las relaciones laborales, condiciones de compensación y organización del trabajo en el sector público."
       }
