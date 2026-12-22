@@ -153,8 +153,8 @@ Agradeciendo su atención, saludo a Usted atentamente.
 
 | Campo | Registro del Participante |
 | :--- | :--- |
-| *Lugar y Fecha:* | __________________________________________________ |
-| *Firma (o validación digital):* | __________________________________________________ |
-| *Aclaración de Firma:* | __________________________________________________ |
+| *Lugar y Fecha:* | __________________________________ |
+| *Firma (o validación digital):* | __________________________________ |
+| *Aclaración de Firma:* | __________________________________ |
 | *Rol / Actor institucional:* | ☐ Docente · ☐ Estudiante · ☐ Autoridad · ☐ Representante Gremial |
   

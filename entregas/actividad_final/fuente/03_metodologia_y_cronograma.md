@@ -151,16 +151,16 @@ El proyecto se planifica en un lapso de 7 meses continuos articulados con las se
 **Tabla 3**  
 *Cronograma de Actividades y Fases de Investigación (Ciclo Lectivo 2027)*
 
-| Etapa / Actividad Metodológica | May 27 | Jun 27 | Jul 27 | Ago 27 | Sep 27 | Oct 27 | Nov 27 |
-| :-------------------------------------------- | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
-| 1. Consolidación operativa y solicitud de aval institucional (Fase 1) | **X** | | | | | | |
-| 2. Calibración y parametrización de instrumentos (Fase 1) | **X** | | | | | | |
-| 3. Prueba piloto de instrumentos con docentes y estudiantes (Fase 1) | **X** | | | | | | |
-| 4. Trabajo de campo: normativa y entrevistas (Fase 2) | | **X** | | | | | |
-| 5. Trabajo de campo: sondeo en Viedma y Nodos (Fase 3) | | **X** | **X** | | | | |
-| 6. Procesamiento de datos y triangulación (Fase 4) | | | | **X** | | | |
-| 7. Redacción de Tesina y lineamientos (Fase 5) | | | | | **X** | **X** | |
-| 8. Revisión final y presentación formal del TFG (Fase 6) | | | | | | | **X** |
+| Etapa / Actividad Metodológica | May&nbsp;27 | Jun&nbsp;27 | Jul&nbsp;27 | Ago&nbsp;27 | Sep&nbsp;27 | Oct&nbsp;27 | Nov&nbsp;27 |
+| :------------------------------------------ | :-------: | :-------: | :-------: | :-------: | :-------: | :-------: | :-------: |
+| 1. Consolidación operativa y solicitud de aval institucional (Fase&nbsp;1) | **X** | | | | | | |
+| 2. Calibración y parametrización de instrumentos (Fase&nbsp;1) | **X** | | | | | | |
+| 3. Prueba piloto de instrumentos con docentes y estudiantes (Fase&nbsp;1) | **X** | | | | | | |
+| 4. Trabajo de campo: normativa y entrevistas (Fase&nbsp;2) | | **X** | | | | | |
+| 5. Trabajo de campo: sondeo en Viedma y Nodos (Fase&nbsp;3) | | **X** | **X** | | | | |
+| 6. Procesamiento de datos y triangulación (Fase&nbsp;4) | | | | **X** | | | |
+| 7. Redacción de Tesina y lineamientos (Fase&nbsp;5) | | | | | **X** | **X** | |
+| 8. Revisión final y presentación formal del TFG (Fase&nbsp;6) | | | | | | | **X** |
 
 *Nota.* Elaboración propia. La aprobación académica del Proyecto de TFG y la solicitud de designación de Director/a se formalizan al concluir el cursado del SIA (ciclo lectivo 2026, Arts. 5° a 7°, Res. CD-CURZA N° 266/23); la planificación de 7 meses proyectada para el ciclo lectivo 2027 contempla la consolidación operativa de campo, tramitación de avales institucionales, recolección empírica, procesamiento y presentación formal de la Tesina ante mesa de entradas del CURZAS-UNCo; los plazos de dictamen y la posterior fijación de fecha de defensa oral quedan supeditados a los tiempos reglamentarios del tribunal evaluador.
 

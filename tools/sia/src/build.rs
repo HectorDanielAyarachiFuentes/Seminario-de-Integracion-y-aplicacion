@@ -84,20 +84,21 @@ const DEFAULT_APA7_TYPST: &str = r##"// Estilo APA 7ma Edición integrado por `s
 ]
 
 #show table: it => {
-  set text(size: 8pt)
-  block(width: 100%, breakable: true)[
-    #line(length: 100%, stroke: 1pt + black)
-    #v(-7.5pt)
-    #it
-    #v(-7.5pt)
-    #line(length: 100%, stroke: 1pt + black)
-  ]
+  set text(size: 8.2pt)
+  set par(first-line-indent: 0pt, leading: 0.48em, justify: false, spacing: 0.3em)
+  block(
+    width: 100%,
+    breakable: true,
+    above: 5pt,
+    below: 5pt,
+    stroke: (top: 1pt + black, bottom: 1pt + black),
+  )[#it]
 }
 #set table(
-  stroke: (x, y) => none,
-  inset: (x: 2.5pt, y: 1.4pt)
+  stroke: none,
+  inset: (x: 5pt, y: 3.6pt)
 )
-#show table.cell: set par(first-line-indent: 0pt, leading: 0.45em, justify: false)
+#show table.cell: set par(first-line-indent: 0pt, leading: 0.48em, justify: false, spacing: 0.3em)
 #show table.cell.where(y: 0): set text(weight: "bold")
 
 #show figure: it => block(spacing: 10pt)[#it]

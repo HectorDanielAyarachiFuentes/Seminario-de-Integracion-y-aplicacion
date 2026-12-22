@@ -186,6 +186,77 @@ pub fn transform_pandoc_ast(mut ast: Value, format: &str) -> Value {
     ast
 }
 
+fn is_pagebreak_div(block: &Value) -> bool {
+    if block.get("t").and_then(Value::as_str) != Some("Div") {
+        return false;
+    }
+    block
+        .get("c")
+        .and_then(Value::as_array)
+        .and_then(|c| c.first())
+        .and_then(Value::as_array)
+        .and_then(|attr| attr.get(1))
+        .and_then(Value::as_array)
+        .is_some_and(|classes| classes.iter().any(|cl| cl.as_str() == Some("tfg-pagebreak")))
+}
+
+fn is_section_ending_div_in_docx(block: &Value, format: &str) -> bool {
+    if !format.contains("docx") || block.get("t").and_then(Value::as_str) != Some("Div") {
+        return false;
+    }
+    block
+        .get("c")
+        .and_then(Value::as_array)
+        .and_then(|c| c.first())
+        .and_then(Value::as_array)
+        .and_then(|attr| attr.get(1))
+        .and_then(Value::as_array)
+        .is_some_and(|classes| {
+            classes
+                .iter()
+                .any(|cl| matches!(cl.as_str(), Some("tfg-caratula" | "tfg-indice")))
+        })
+}
+
+fn expand_typst_apa_para(block: &Value, format: &str) -> Option<Vec<Value>> {
+    if !format.contains("typst") || block.get("t").and_then(Value::as_str)? != "Para" {
+        return None;
+    }
+    let inlines = block.get("c")?.as_array()?;
+    let first = inlines.first()?;
+    let first_tag = first.get("t").and_then(Value::as_str).unwrap_or("");
+    let plain: String = inlines.iter().map(inline_to_string).collect();
+    let trimmed = plain.trim();
+
+    let is_caption = first_tag == "Strong"
+        && (trimmed.starts_with("Tabla ") || trimmed.starts_with("Figura "))
+        && trimmed.len() < 260
+        && inlines.iter().any(|n| n.get("t").and_then(Value::as_str) == Some("LineBreak"));
+
+    if is_caption {
+        return Some(vec![
+            raw_typst_block(
+                "#block(breakable: false, sticky: true, above: 12pt, below: 5pt)[\n#set par(first-line-indent: 0pt, justify: false, leading: 0.65em)".to_string(),
+            ),
+            block.clone(),
+            raw_typst_block("]".to_string()),
+        ]);
+    }
+
+    let is_nota = first_tag == "Emph" && trimmed.starts_with("Nota.");
+    if is_nota {
+        return Some(vec![
+            raw_typst_block(
+                "#block(above: 5pt, below: 10pt)[\n#set par(first-line-indent: 0pt, leading: 0.65em)\n#set text(size: 10pt)".to_string(),
+            ),
+            block.clone(),
+            raw_typst_block("]".to_string()),
+        ]);
+    }
+
+    None
+}
+
 fn transform_block_list(
     blocks: &[Value],
     tfg: Option<&TfgMeta>,
@@ -193,12 +264,28 @@ fn transform_block_list(
     svg_map: &HashMap<String, String>,
 ) -> Vec<Value> {
     let mut out = Vec::with_capacity(blocks.len());
+    let mut skip_next_pagebreak = false;
     for block in blocks {
+        if skip_next_pagebreak && is_pagebreak_div(block) {
+            skip_next_pagebreak = false;
+            continue;
+        }
+        skip_next_pagebreak = false;
+
         if let Some(expanded) = expand_special_div(block, tfg, format, svg_map) {
+            if is_section_ending_div_in_docx(block, format) {
+                skip_next_pagebreak = true;
+            }
             out.extend(expanded);
             continue;
         }
-        out.push(transform_node(block.clone(), tfg, format, svg_map));
+
+        let transformed = transform_node(block.clone(), tfg, format, svg_map);
+        if let Some(wrapped) = expand_typst_apa_para(&transformed, format) {
+            out.extend(wrapped);
+            continue;
+        }
+        out.push(transformed);
     }
     out
 }
@@ -291,6 +378,13 @@ fn expand_special_div(
         let mut out = vec![raw_typst_block("#align(center)[".to_string())];
         out.extend(transform_block_list(inner_blocks, tfg, format, svg_map));
         out.push(raw_typst_block("]".to_string()));
+        return Some(out);
+    }
+
+    if is_docx && is_centered {
+        let mut out = vec![raw_openxml_block("<!--__SIA_CENTER_BEGIN__-->")];
+        out.extend(transform_block_list(inner_blocks, tfg, format, svg_map));
+        out.push(raw_openxml_block("<!--__SIA_CENTER_END__-->"));
         return Some(out);
     }
 
@@ -517,16 +611,38 @@ fn oxml_left_lines(lines: &[String], space_after: &str) -> String {
     )
 }
 
+/// Genera el bloque de asignatura y docentes con tabulador fijo (`1320` twips) para alinear los nombres.
+fn oxml_materia_profesores(materia: &str, profesores: &[String], space_after: &str) -> String {
+    let rpr = r#"<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/>"#;
+    let mut runs = format!(
+        r#"<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">Materia: {}</w:t></w:r>"#,
+        escape_xml(materia)
+    );
+    for (idx, prof) in profesores.iter().enumerate() {
+        runs.push_str("<w:r><w:br/></w:r>");
+        if idx == 0 {
+            runs.push_str(&format!(r#"<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">Profesores:</w:t></w:r>"#));
+        }
+        runs.push_str(&format!(
+            r#"<w:r><w:rPr>{rpr}</w:rPr><w:tab/><w:t xml:space="preserve">{}</w:t></w:r>"#,
+            escape_xml(prof)
+        ));
+    }
+    format!(
+        r#"<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="1320"/></w:tabs><w:jc w:val="left"/><w:ind w:firstLine="0" w:left="0"/><w:spacing w:before="0" w:after="{space_after}" w:line="288" w:lineRule="auto"/></w:pPr>{runs}</w:p>"#
+    )
+}
+
 fn oxml_section_break() -> Value {
     raw_openxml_block(
-        r#"<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/><w:type w:val="nextPage"/></w:sectPr></w:pPr></w:p>"#,
+        r#"<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="rIdSiaEmptyHeader"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/><w:type w:val="nextPage"/></w:sectPr></w:pPr></w:p>"#,
     )
 }
 
 fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
     let logo_para = json!({
         "t": "Para",
-        "c": [{"t": "Image", "c": [["", [], [["width", "115px"]]], [], [&meta.logo, ""]]}]
+        "c": [{"t": "Image", "c": [["", [], [["width", "95pt"]]], [], [&meta.logo, ""]]}]
     });
 
     let inst_xml = oxml_centered_lines(
@@ -537,26 +653,16 @@ fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
         ],
         "240",
     );
-    let carrera_xml = oxml_centered_lines(&[(&meta.carrera, false, false, "24")], "280");
-    let sub_paren = format!("({})", meta.subtitulo);
+    let carrera_xml = oxml_centered_lines(&[(&meta.carrera, false, false, "24")], "260");
     let titulo_xml = oxml_centered_lines(
         &[
             (&meta.titulo, true, false, "24"),
-            (&sub_paren, false, true, "22"),
+            (&meta.subtitulo, false, true, "21"),
         ],
-        "360",
+        "320",
     );
 
-    let mut prof_lines = Vec::new();
-    prof_lines.push(format!("Materia: {}", meta.materia));
-    for (idx, p) in meta.profesores.iter().enumerate() {
-        if idx == 0 {
-            prof_lines.push(format!("Profesores: {p}"));
-        } else {
-            prof_lines.push(format!("                   {p}"));
-        }
-    }
-    let meta1_xml = oxml_left_lines(&prof_lines, "200");
+    let meta1_xml = oxml_materia_profesores(&meta.materia, &meta.profesores, "200");
     let meta2_xml = oxml_left_lines(
         &[
             format!("Estudiante: {}", meta.estudiante),
@@ -570,13 +676,15 @@ fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
             format!("Director/a: {}", meta.director),
             format!("Codirector/a: {}", meta.codirector),
         ],
-        "420",
+        "360",
     );
     let anio_txt = format!("Año {}", meta.anio);
     let anio_xml = oxml_centered_lines(&[(&anio_txt, false, false, "24")], "0");
 
     vec![
+        raw_openxml_block("<!--__SIA_CENTER_BEGIN__-->"),
         logo_para,
+        raw_openxml_block("<!--__SIA_CENTER_END__-->"),
         raw_openxml_block(&format!(
             "{inst_xml}{carrera_xml}{titulo_xml}{meta1_xml}{meta2_xml}{meta3_xml}{anio_xml}"
         )),
@@ -585,7 +693,7 @@ fn render_docx_caratula(meta: &TfgMeta) -> Vec<Value> {
 }
 
 fn render_docx_indice() -> Vec<Value> {
-    let toc_title = oxml_centered_lines(&[("Índice de Contenidos", true, false, "24")], "180");
+    let toc_title = oxml_centered_lines(&[("Índice de Contenidos", true, false, "24")], "200");
     let placeholder = raw_openxml_block(
         r#"<w:p><w:r><w:t>__SIA_TOC_PLACEHOLDER__</w:t></w:r></w:p>"#,
     );
@@ -593,11 +701,10 @@ fn render_docx_indice() -> Vec<Value> {
 }
 
 fn render_docx_inicio_cuerpo(meta: &TfgMeta) -> Vec<Value> {
-    let sub_paren = format!("({})", meta.subtitulo);
     let body_title = oxml_centered_lines(
         &[
             (&meta.titulo, true, false, "24"),
-            (&sub_paren, false, true, "22"),
+            (&meta.subtitulo, false, true, "22"),
         ],
         "220",
     );
@@ -671,5 +778,61 @@ mod tests {
         let out = transform_pandoc_ast(ast, "typst");
         assert_eq!(out["blocks"][0]["c"][1], "#pagebreak()");
         assert_eq!(out["blocks"][3]["c"][1], "] <refs>");
+    }
+
+    #[test]
+    fn skips_duplicate_pagebreak_after_caratula_and_wraps_center_in_docx() {
+        let ast = json!({
+            "pandoc-api-version": [1, 23, 1, 2],
+            "meta": {
+                "tfg": {
+                    "t": "MetaMap",
+                    "c": {
+                        "titulo": {"t": "MetaString", "c": "Mi TFG"},
+                        "subtitulo": {"t": "MetaString", "c": "Res. 266/23"}
+                    }
+                }
+            },
+            "blocks": [
+                {"t": "Div", "c": [["", ["tfg-caratula"], []], []]},
+                {"t": "Div", "c": [["", ["tfg-pagebreak"], []], []]},
+                {"t": "Div", "c": [["", [], [["align", "center"]]], [{"t": "Para", "c": [{"t": "Str", "c": "Fig"}]}]]}
+            ]
+        });
+        let out = transform_pandoc_ast(ast, "docx");
+        let blocks = out["blocks"].as_array().unwrap();
+        let has_raw_pagebreak = blocks.iter().any(|b| {
+            b["c"][1]
+                .as_str()
+                .is_some_and(|s| s.contains(r#"w:type="page""#))
+        });
+        assert!(!has_raw_pagebreak);
+        assert!(blocks
+            .iter()
+            .any(|b| b["c"][1] == "<!--__SIA_CENTER_BEGIN__-->"));
+    }
+
+    #[test]
+    fn wraps_apa_captions_and_notas_for_typst() {
+        let ast = json!({
+            "pandoc-api-version": [1, 23, 1, 2],
+            "meta": {},
+            "blocks": [
+                {"t": "Para", "c": [
+                    {"t": "Strong", "c": [{"t": "Str", "c": "Tabla 1"}]},
+                    {"t": "LineBreak"},
+                    {"t": "Emph", "c": [{"t": "Str", "c": "Título"}]}
+                ]},
+                {"t": "Para", "c": [
+                    {"t": "Emph", "c": [{"t": "Str", "c": "Nota."}]},
+                    {"t": "Space"},
+                    {"t": "Str", "c": "Fuente propia."}
+                ]}
+            ]
+        });
+        let out = transform_pandoc_ast(ast, "typst");
+        let blocks = out["blocks"].as_array().unwrap();
+        assert!(blocks[0]["c"][1].as_str().unwrap().contains("sticky: true"));
+        assert!(blocks[3]["c"][1].as_str().unwrap().contains("size: 10pt"));
     }
 }
