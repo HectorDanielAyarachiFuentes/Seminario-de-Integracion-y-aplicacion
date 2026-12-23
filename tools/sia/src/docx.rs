@@ -6,13 +6,14 @@
 //! - `word/document.xml`: tablas APA 7 (triple línea horizontal, sin bordes verticales), TOC nativo y notas.
 //! - `word/settings.xml`: habilita `<w:updateFields w:val="true"/>`.
 
-use quick_xml::events::{BytesEnd, BytesStart, Event};
+use quick_xml::events::{BytesStart, Event};
 use quick_xml::{Reader, Writer};
 use regex::Regex;
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::{Cursor, Read, Write};
 use std::path::Path;
+use std::sync::LazyLock;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
 
@@ -202,94 +203,164 @@ fn patch_settings_xml(xml: &str) -> String {
     xml.replacen("</w:settings>", r#"<w:updateFields w:val="true"/></w:settings>"#, 1)
 }
 
+const STYLE_REPLACEMENTS: &[(&str, &str)] = &[
+    (
+        "Normal",
+        r#"<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "BodyText",
+        r#"<w:style w:type="paragraph" w:styleId="BodyText"><w:name w:val="Body Text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "FirstParagraph",
+        r#"<w:style w:type="paragraph" w:styleId="FirstParagraph"><w:name w:val="First Paragraph"/><w:basedOn w:val="BodyText"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Compact",
+        r#"<w:style w:type="paragraph" w:styleId="Compact"><w:name w:val="Compact"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "BlockText",
+        r#"<w:style w:type="paragraph" w:styleId="BlockText"><w:name w:val="Block Text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="80" w:after="140" w:line="360" w:lineRule="auto"/><w:ind w:left="720" w:right="0" w:firstLine="0"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "FootnoteText",
+        r#"<w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading1",
+        r#"<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="140" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading2",
+        r#"<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="100" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading3",
+        r#"<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="80" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading4",
+        r#"<w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="heading 4"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="160" w:after="60" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="3"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading1Char",
+        r#"<w:style w:type="character" w:styleId="Heading1Char"><w:name w:val="Heading 1 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading2Char",
+        r#"<w:style w:type="character" w:styleId="Heading2Char"><w:name w:val="Heading 2 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading3Char",
+        r#"<w:style w:type="character" w:styleId="Heading3Char"><w:name w:val="Heading 3 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Heading4Char",
+        r#"<w:style w:type="character" w:styleId="Heading4Char"><w:name w:val="Heading 4 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
+    ),
+    (
+        "TOC1",
+        r#"<w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="40" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="0" w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
+    ),
+    (
+        "TOC2",
+        r#"<w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="320" w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
+    ),
+    (
+        "Bibliography",
+        r#"<w:style w:type="paragraph" w:styleId="Bibliography"><w:name w:val="Bibliography"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    ),
+];
+
+static RE_DOC_DEFAULTS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:docDefaults\b[^>]*>.*?</w:docDefaults>").unwrap());
+static RE_STYLES: LazyLock<Vec<(Regex, &'static str)>> = LazyLock::new(|| {
+    STYLE_REPLACEMENTS
+        .iter()
+        .map(|(style_id, def_xml)| {
+            let pat = format!(
+                r#"(?s)<w:style\b[^>]*w:styleId="{style_id}"[^>]*>.*?</w:style>"#,
+                style_id = regex::escape(style_id)
+            );
+            (Regex::new(&pat).unwrap(), *def_xml)
+        })
+        .collect()
+});
+static RE_P_ELEMENT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:p(?:\s[^/>]*)?>.*?</w:p>").unwrap());
+static RE_OPEN_P: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:p(?:\s[^/>]*)?>").unwrap());
+static RE_HEADING_STYLE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"w:pStyle w:val="(Heading[12])""#).unwrap());
+static RE_PPR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:pPr(?:\s[^/>]*)?>.*?</w:pPr>|<w:pPr(?:\s[^/>]*)?/>").unwrap()
+});
+static RE_OPEN_PPR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:pPr(?:\s[^/>]*)?>").unwrap());
+static RE_TBL_BORDERS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:tblBorders\b[^>]*>.*?</w:tblBorders>|<w:tblBorders\s*/>").unwrap()
+});
+static RE_TBL_CELLMAR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:tblCellMar\b[^>]*>.*?</w:tblCellMar>|<w:tblCellMar\s*/>").unwrap()
+});
+static RE_TR_ELEMENT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:tr(?:\s[^/>]*)?>.*?</w:tr>").unwrap());
+static RE_OPEN_TR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:tr(?:\s[^/>]*)?>").unwrap());
+static RE_SELF_CLOSING_TRPR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:trPr(?:\s[^/>]*)?/>").unwrap());
+static RE_TC_ELEMENT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:tc(?:\s[^/>]*)?>.*?</w:tc>").unwrap());
+static RE_OPEN_TC: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:tc(?:\s[^/>]*)?>").unwrap());
+static RE_TCPR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:tcPr(?:\s[^/>]*)?>.*?</w:tcPr>|<w:tcPr(?:\s[^/>]*)?/>").unwrap()
+});
+static RE_TCBORDERS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:tcBorders\b[^>]*>.*?</w:tcBorders>|<w:tcBorders\s*/>").unwrap()
+});
+static RE_TBL_GRID: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:tblGrid\b[^>]*>.*?</w:tblGrid>").unwrap());
+static RE_GRID_COL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"<w:gridCol\b[^>]*w:w="(\d+)"[^>]*/>"#).unwrap());
+static RE_CLEAN_CELL_PPR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:spacing\b[^>]*/>|<w:ind\b[^>]*/>|<w:pStyle\b[^>]*/>").unwrap()
+});
+static RE_CLEAN_CENTER_PPR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:ind\b[^>]*/>|<w:jc\b[^>]*/>").unwrap());
+static RE_CLEAN_BODY_PPR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:spacing\b[^>]*/>|<w:ind\b[^>]*/>|<w:jc\b[^>]*/>|<w:pStyle\b[^>]*/>|<w:keepNext\s*/>").unwrap()
+});
+static RE_IND_TAG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:ind\b[^>]*/>").unwrap());
+static RE_R_ELEMENT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<w:r(?:\s[^/>]*)?>.*?</w:r>").unwrap());
+static RE_OPEN_R: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:r(?:\s[^/>]*)?>").unwrap());
+static RE_RPR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<w:rPr(?:\s[^/>]*)?>.*?</w:rPr>|<w:rPr(?:\s[^/>]*)?/>").unwrap()
+});
+static RE_OPEN_RPR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<w:rPr(?:\s[^/>]*)?>").unwrap());
+static RE_CLEAN_RPR_SZ: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"<w:sz\b[^>]*/>|<w:szCs\b[^>]*/>|<w:rFonts\b[^>]*/>").unwrap()
+});
+
 fn patch_styles_xml(xml: &str) -> String {
     let doc_defaults = r#"<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="es-AR" w:eastAsia="es-AR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>"#;
-    let defaults_re = Regex::new(r"(?s)<w:docDefaults\b[^>]*>.*?</w:docDefaults>").expect("regex defaults válido");
-    let mut out = if defaults_re.is_match(xml) {
-        defaults_re.replace(xml, doc_defaults).into_owned()
+    let mut out = if RE_DOC_DEFAULTS.is_match(xml) {
+        RE_DOC_DEFAULTS
+            .replace(xml, regex::NoExpand(doc_defaults))
+            .into_owned()
     } else {
         xml.to_string()
     };
 
-    let replacements: &[(&str, &str)] = &[
-        (
-            "Normal",
-            r#"<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "BodyText",
-            r#"<w:style w:type="paragraph" w:styleId="BodyText"><w:name w:val="Body Text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "FirstParagraph",
-            r#"<w:style w:type="paragraph" w:styleId="FirstParagraph"><w:name w:val="First Paragraph"/><w:basedOn w:val="BodyText"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Compact",
-            r#"<w:style w:type="paragraph" w:styleId="Compact"><w:name w:val="Compact"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "BlockText",
-            r#"<w:style w:type="paragraph" w:styleId="BlockText"><w:name w:val="Block Text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="80" w:after="140" w:line="360" w:lineRule="auto"/><w:ind w:left="720" w:right="0" w:firstLine="0"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "FootnoteText",
-            r#"<w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading1",
-            r#"<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="140" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading2",
-            r#"<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="100" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading3",
-            r#"<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="80" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading4",
-            r#"<w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="heading 4"/><w:basedOn w:val="Normal"/><w:next w:val="FirstParagraph"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="160" w:after="60" w:line="288" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:outlineLvl w:val="3"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading1Char",
-            r#"<w:style w:type="character" w:styleId="Heading1Char"><w:name w:val="Heading 1 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading2Char",
-            r#"<w:style w:type="character" w:styleId="Heading2Char"><w:name w:val="Heading 2 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading3Char",
-            r#"<w:style w:type="character" w:styleId="Heading3Char"><w:name w:val="Heading 3 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Heading4Char",
-            r#"<w:style w:type="character" w:styleId="Heading4Char"><w:name w:val="Heading 4 Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
-        ),
-        (
-            "TOC1",
-            r#"<w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="40" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="0" w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:bCs/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
-        ),
-        (
-            "TOC2",
-            r#"<w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="320" w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
-        ),
-        (
-            "Bibliography",
-            r#"<w:style w:type="paragraph" w:styleId="Bibliography"><w:name w:val="Bibliography"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="left"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
-        ),
-    ];
-
-    for (style_id, def_xml) in replacements {
-        let pat = format!(
-            r#"(?s)<w:style\b[^>]*w:styleId="{style_id}"[^>]*>.*?</w:style>"#,
-            style_id = regex::escape(style_id)
-        );
-        let re = Regex::new(&pat).expect("regex estilo válido");
+    for (re, def_xml) in RE_STYLES.iter() {
         if re.is_match(&out) {
-            out = re.replace(&out, *def_xml).into_owned();
+            out = re.replace(&out, regex::NoExpand(def_xml)).into_owned();
         } else {
             out = out.replacen("</w:styles>", &format!("{def_xml}</w:styles>"), 1);
         }
@@ -311,12 +382,10 @@ fn patch_document_xml(xml: &str, toc_items: &[TocItem]) -> Result<String, String
 }
 
 fn extract_toc_from_docx_xml(xml: &str) -> Vec<TocItem> {
-    let p_re = Regex::new(r"(?s)<w:p\b[^>]*>.*?</w:p>").unwrap();
-    let style_re = Regex::new(r#"w:pStyle w:val="(Heading[12])""#).unwrap();
     let mut items = Vec::new();
-    for cap in p_re.captures_iter(xml) {
+    for cap in RE_P_ELEMENT.captures_iter(xml) {
         let p_xml = &cap[0];
-        if let Some(sc) = style_re.captures(p_xml) {
+        if let Some(sc) = RE_HEADING_STYLE.captures(p_xml) {
             let level = if &sc[1] == "Heading1" { 1 } else { 2 };
             let title = extract_plain_text(p_xml).trim().to_string();
             if !title.is_empty() && title != "Índice de Contenidos" {
@@ -504,16 +573,18 @@ fn format_apa7_table(raw_tbl: &str) -> String {
     let borders = r#"<w:tblBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/><w:left w:val="none"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>"#;
     let cell_mar = r#"<w:tblCellMar><w:top w:w="90" w:type="dxa"/><w:left w:w="115" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:right w:w="115" w:type="dxa"/></w:tblCellMar>"#;
 
-    let borders_re = Regex::new(r"(?s)<w:tblBorders\b[^>]*>.*?</w:tblBorders>|<w:tblBorders\s*/>").unwrap();
-    let mut out = if borders_re.is_match(raw_tbl) {
-        borders_re.replace(raw_tbl, borders).into_owned()
+    let mut out = if RE_TBL_BORDERS.is_match(raw_tbl) {
+        RE_TBL_BORDERS
+            .replace(raw_tbl, regex::NoExpand(borders))
+            .into_owned()
     } else {
         raw_tbl.replacen("</w:tblPr>", &format!("{borders}</w:tblPr>"), 1)
     };
 
-    let cellmar_re = Regex::new(r"(?s)<w:tblCellMar\b[^>]*>.*?</w:tblCellMar>|<w:tblCellMar\s*/>").unwrap();
-    out = if cellmar_re.is_match(&out) {
-        cellmar_re.replace(&out, cell_mar).into_owned()
+    out = if RE_TBL_CELLMAR.is_match(&out) {
+        RE_TBL_CELLMAR
+            .replace(&out, regex::NoExpand(cell_mar))
+            .into_owned()
     } else {
         out.replacen("</w:tblPr>", &format!("{cell_mar}</w:tblPr>"), 1)
     };
@@ -521,9 +592,8 @@ fn format_apa7_table(raw_tbl: &str) -> String {
     out = scale_table_grid_to_a4(&out, 9026);
 
     // Procesar filas `<w:tr>`: la primera fila recibe borde inferior de encabezado y negrita; todas Arial 9pt y cantSplit.
-    let tr_re = Regex::new(r"(?s)<w:tr\b[^>]*>.*?</w:tr>").unwrap();
     let mut row_idx = 0usize;
-    out = tr_re
+    out = RE_TR_ELEMENT
         .replace_all(&out, |caps: &regex::Captures<'_>| {
             let row_xml = ensure_row_cant_split(&caps[0]);
             let is_header = row_idx == 0;
@@ -535,8 +605,7 @@ fn format_apa7_table(raw_tbl: &str) -> String {
                 row_xml
             };
 
-            let p_re = Regex::new(r"(?s)<w:p\b[^>]*>.*?</w:p>").unwrap();
-            patched_row = p_re
+            patched_row = RE_P_ELEMENT
                 .replace_all(&patched_row, |pcaps: &regex::Captures<'_>| {
                     let p0 = set_table_cell_props(
                         &pcaps[0],
@@ -553,34 +622,35 @@ fn format_apa7_table(raw_tbl: &str) -> String {
 }
 
 fn set_table_cell_props(raw_p: &str, inner_props: &str) -> String {
-    let ppr_re = Regex::new(r"(?s)<w:pPr\b[^>]*>.*?</w:pPr>|<w:pPr\s*/>").unwrap();
-    if ppr_re.is_match(raw_p) {
-        ppr_re
+    if RE_PPR.is_match(raw_p) {
+        RE_PPR
             .replace(raw_p, |caps: &regex::Captures<'_>| {
                 let existing = &caps[0];
                 if existing.ends_with("/>") {
                     return format!("<w:pPr>{inner_props}</w:pPr>");
                 }
-                let clean_re = Regex::new(
-                    r"(?s)<w:spacing\b[^>]*/>|<w:ind\b[^>]*/>|<w:pStyle\b[^>]*/>",
-                )
-                .unwrap();
-                let stripped = clean_re.replace_all(existing, "");
-                stripped.replacen("<w:pPr>", &format!("<w:pPr>{inner_props}"), 1)
+                let stripped = RE_CLEAN_CELL_PPR.replace_all(existing, "");
+                RE_OPEN_PPR
+                    .replace(&stripped, |oc: &regex::Captures<'_>| {
+                        format!("{}{inner_props}", &oc[0])
+                    })
+                    .into_owned()
             })
             .into_owned()
     } else {
-        raw_p.replacen("<w:p>", &format!("<w:p><w:pPr>{inner_props}</w:pPr>"), 1)
+        RE_OPEN_P
+            .replace(raw_p, |caps: &regex::Captures<'_>| {
+                format!("{}<w:pPr>{inner_props}</w:pPr>", &caps[0])
+            })
+            .into_owned()
     }
 }
 
 fn scale_table_grid_to_a4(raw_tbl: &str, target_width: u32) -> String {
-    let grid_re = Regex::new(r"(?s)<w:tblGrid\b[^>]*>.*?</w:tblGrid>").unwrap();
-    let col_re = Regex::new(r#"<w:gridCol\b[^>]*w:w="(\d+)"[^>]*/>"#).unwrap();
-    grid_re
+    RE_TBL_GRID
         .replace(raw_tbl, |caps: &regex::Captures<'_>| {
             let grid_xml = &caps[0];
-            let widths: Vec<u32> = col_re
+            let widths: Vec<u32> = RE_GRID_COL
                 .captures_iter(grid_xml)
                 .filter_map(|c| c[1].parse::<u32>().ok())
                 .collect();
@@ -610,36 +680,49 @@ fn ensure_row_cant_split(row_xml: &str) -> String {
     }
     if row_xml.contains("</w:trPr>") {
         row_xml.replacen("</w:trPr>", "<w:cantSplit/></w:trPr>", 1)
-    } else if row_xml.contains("<w:trPr />") || row_xml.contains("<w:trPr/>") {
-        row_xml
-            .replacen("<w:trPr />", "<w:trPr><w:cantSplit/></w:trPr>", 1)
-            .replacen("<w:trPr/>", "<w:trPr><w:cantSplit/></w:trPr>", 1)
+    } else if RE_SELF_CLOSING_TRPR.is_match(row_xml) {
+        RE_SELF_CLOSING_TRPR
+            .replace(row_xml, regex::NoExpand("<w:trPr><w:cantSplit/></w:trPr>"))
+            .into_owned()
     } else {
-        row_xml.replacen("<w:tr>", "<w:tr><w:trPr><w:cantSplit/></w:trPr>", 1)
+        RE_OPEN_TR
+            .replace(row_xml, |caps: &regex::Captures<'_>| {
+                format!("{}<w:trPr><w:cantSplit/></w:trPr>", &caps[0])
+            })
+            .into_owned()
     }
 }
 
 fn add_header_bottom_border_to_cells(row_xml: &str) -> String {
     let tc_borders = r#"<w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:right w:val="none"/></w:tcBorders>"#;
-    let tc_re = Regex::new(r"(?s)<w:tcPr\b[^>]*>.*?</w:tcPr>|<w:tcPr\s*/>").unwrap();
-    let tcb_re = Regex::new(r"(?s)<w:tcBorders\b[^>]*>.*?</w:tcBorders>|<w:tcBorders\s*/>").unwrap();
 
-    if tc_re.is_match(row_xml) {
-        tc_re
-            .replace_all(row_xml, |caps: &regex::Captures<'_>| {
-                let pr = &caps[0];
-                if pr.ends_with("/>") {
-                    format!("<w:tcPr>{tc_borders}</w:tcPr>")
-                } else if tcb_re.is_match(pr) {
-                    tcb_re.replace(pr, tc_borders).into_owned()
-                } else {
-                    pr.replacen("</w:tcPr>", &format!("{tc_borders}</w:tcPr>"), 1)
-                }
-            })
-            .into_owned()
-    } else {
-        row_xml.replace("<w:tc>", &format!("<w:tc><w:tcPr>{tc_borders}</w:tcPr>"))
-    }
+    RE_TC_ELEMENT
+        .replace_all(row_xml, |cell_caps: &regex::Captures<'_>| {
+            let cell_xml = &cell_caps[0];
+            if RE_TCPR.is_match(cell_xml) {
+                RE_TCPR
+                    .replace(cell_xml, |caps: &regex::Captures<'_>| {
+                        let pr = &caps[0];
+                        if pr.ends_with("/>") {
+                            format!("<w:tcPr>{tc_borders}</w:tcPr>")
+                        } else if RE_TCBORDERS.is_match(pr) {
+                            RE_TCBORDERS
+                                .replace(pr, regex::NoExpand(tc_borders))
+                                .into_owned()
+                        } else {
+                            pr.replacen("</w:tcPr>", &format!("{tc_borders}</w:tcPr>"), 1)
+                        }
+                    })
+                    .into_owned()
+            } else {
+                RE_OPEN_TC
+                    .replace(cell_xml, |caps: &regex::Captures<'_>| {
+                        format!("{}<w:tcPr>{tc_borders}</w:tcPr>", &caps[0])
+                    })
+                    .into_owned()
+            }
+        })
+        .into_owned()
 }
 
 fn build_native_toc_xml(toc_items: &[TocItem]) -> String {
@@ -701,8 +784,6 @@ fn patch_body_final_sectpr(xml: &str) -> String {
 }
 
 fn center_paragraph(raw_p: &str) -> String {
-    let ppr_re = Regex::new(r"(?s)<w:pPr\b[^>]*>.*?</w:pPr>|<w:pPr\s*/>").unwrap();
-    let clean_re = Regex::new(r"(?s)<w:ind\b[^>]*/>|<w:jc\b[^>]*/>").unwrap();
     let need_spacing = raw_p.contains("<w:drawing>") && !raw_p.contains("<w:spacing");
     let spacing_xml = if need_spacing {
         r#"<w:spacing w:before="60" w:after="140"/>"#
@@ -711,52 +792,74 @@ fn center_paragraph(raw_p: &str) -> String {
     };
     let tail_props = format!(r#"{spacing_xml}<w:ind w:firstLine="0" w:left="0"/><w:jc w:val="center"/>"#);
 
-    if ppr_re.is_match(raw_p) {
-        ppr_re
+    if RE_PPR.is_match(raw_p) {
+        RE_PPR
             .replace(raw_p, |caps: &regex::Captures<'_>| {
                 let pr = &caps[0];
                 if pr.ends_with("/>") {
                     format!("<w:pPr>{tail_props}</w:pPr>")
                 } else {
-                    let stripped = clean_re.replace_all(pr, "");
+                    let stripped = RE_CLEAN_CENTER_PPR.replace_all(pr, "");
                     stripped.replacen("</w:pPr>", &format!("{tail_props}</w:pPr>"), 1)
                 }
             })
             .into_owned()
     } else {
-        raw_p.replacen("<w:p>", &format!("<w:p><w:pPr>{tail_props}</w:pPr>"), 1)
+        RE_OPEN_P
+            .replace(raw_p, |caps: &regex::Captures<'_>| {
+                format!("{}<w:pPr>{tail_props}</w:pPr>", &caps[0])
+            })
+            .into_owned()
     }
 }
 
 fn set_paragraph_props(raw_p: &str, inner_props: &str) -> String {
-    let ppr_re = Regex::new(r"(?s)<w:pPr\b[^>]*>.*?</w:pPr>|<w:pPr\s*/>").unwrap();
-    if ppr_re.is_match(raw_p) {
-        ppr_re
+    if RE_PPR.is_match(raw_p) {
+        RE_PPR
             .replace(raw_p, |caps: &regex::Captures<'_>| {
                 let existing = &caps[0];
                 if existing.ends_with("/>") {
                     return format!("<w:pPr>{inner_props}</w:pPr>");
                 }
-                let clean_re = Regex::new(
-                    r"(?s)<w:spacing\b[^>]*/>|<w:ind\b[^>]*/>|<w:jc\b[^>]*/>|<w:pStyle\b[^>]*/>|<w:keepNext\s*/>",
-                )
-                .unwrap();
-                let stripped = clean_re.replace_all(existing, "");
-                stripped.replacen("<w:pPr>", &format!("<w:pPr>{inner_props}"), 1)
+                let stripped = RE_CLEAN_BODY_PPR.replace_all(existing, "");
+                RE_OPEN_PPR
+                    .replace(&stripped, |oc: &regex::Captures<'_>| {
+                        format!("{}{inner_props}", &oc[0])
+                    })
+                    .into_owned()
             })
             .into_owned()
     } else {
-        raw_p.replacen("<w:p>", &format!("<w:p><w:pPr>{inner_props}</w:pPr>"), 1)
+        RE_OPEN_P
+            .replace(raw_p, |caps: &regex::Captures<'_>| {
+                format!("{}<w:pPr>{inner_props}</w:pPr>", &caps[0])
+            })
+            .into_owned()
     }
 }
 
 fn set_paragraph_indent_zero(raw_p: &str) -> String {
-    let ind_re = Regex::new(r"<w:ind\b[^>]*/>").unwrap();
-    if raw_p.contains("<w:pPr>") {
-        let stripped = ind_re.replace_all(raw_p, "");
-        stripped.replacen("<w:pPr>", r#"<w:pPr><w:ind w:firstLine="0" w:left="0"/>"#, 1)
+    if RE_PPR.is_match(raw_p) {
+        RE_PPR
+            .replace(raw_p, |caps: &regex::Captures<'_>| {
+                let existing = &caps[0];
+                if existing.ends_with("/>") {
+                    return r#"<w:pPr><w:ind w:firstLine="0" w:left="0"/></w:pPr>"#.to_string();
+                }
+                let stripped = RE_IND_TAG.replace_all(existing, "");
+                RE_OPEN_PPR
+                    .replace(&stripped, |oc: &regex::Captures<'_>| {
+                        format!(r#"{}<w:ind w:firstLine="0" w:left="0"/>"#, &oc[0])
+                    })
+                    .into_owned()
+            })
+            .into_owned()
     } else {
-        raw_p.replacen("<w:p>", r#"<w:p><w:pPr><w:ind w:firstLine="0" w:left="0"/></w:pPr>"#, 1)
+        RE_OPEN_P
+            .replace(raw_p, |caps: &regex::Captures<'_>| {
+                format!(r#"{}<w:pPr><w:ind w:firstLine="0" w:left="0"/></w:pPr>"#, &caps[0])
+            })
+            .into_owned()
     }
 }
 
@@ -766,22 +869,30 @@ fn set_runs_font_size(raw_p: &str, sz_half_pts: &str, force_bold: bool) -> Strin
         r#"<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>{bold_xml}<w:sz w:val="{sz_half_pts}"/><w:szCs w:val="{sz_half_pts}"/>"#
     );
 
-    let r_re = Regex::new(r"(?s)<w:r\b[^>]*>.*?</w:r>").unwrap();
-    let rpr_re = Regex::new(r"(?s)<w:rPr\b[^>]*>.*?</w:rPr>").unwrap();
-    let sz_re = Regex::new(r"<w:sz\b[^>]*/>|<w:szCs\b[^>]*/>|<w:rFonts\b[^>]*/>").unwrap();
-
-    r_re
+    RE_R_ELEMENT
         .replace_all(raw_p, |caps: &regex::Captures<'_>| {
             let run = &caps[0];
-            if rpr_re.is_match(run) {
-                rpr_re
+            if RE_RPR.is_match(run) {
+                RE_RPR
                     .replace(run, |rcaps: &regex::Captures<'_>| {
-                        let cleaned = sz_re.replace_all(&rcaps[0], "");
-                        cleaned.replacen("<w:rPr>", &format!("<w:rPr>{rpr_insert}"), 1)
+                        let existing = &rcaps[0];
+                        if existing.ends_with("/>") {
+                            return format!("<w:rPr>{rpr_insert}</w:rPr>");
+                        }
+                        let cleaned = RE_CLEAN_RPR_SZ.replace_all(existing, "");
+                        RE_OPEN_RPR
+                            .replace(&cleaned, |oc: &regex::Captures<'_>| {
+                                format!("{}{rpr_insert}", &oc[0])
+                            })
+                            .into_owned()
                     })
                     .into_owned()
             } else {
-                run.replacen("<w:r>", &format!("<w:r><w:rPr>{rpr_insert}</w:rPr>"), 1)
+                RE_OPEN_R
+                    .replace(run, |oc: &regex::Captures<'_>| {
+                        format!("{}<w:rPr>{rpr_insert}</w:rPr>", &oc[0])
+                    })
+                    .into_owned()
             }
         })
         .into_owned()
@@ -813,12 +924,21 @@ fn escape_xml_text(input: &str) -> String {
         .replace('>', "&gt;")
 }
 
-#[allow(dead_code)]
-fn _unused_marker(_: BytesEnd<'_>) {}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn preserves_attributes_on_paragraphs_runs_rows_and_mixed_header_cells() {
+        let doc = r#"<w:document><w:body><w:p w:rsidR="00A1"><w:r w:rsidRPr="00B2"><w:t>Nota. Fuente propia.</w:t></w:r></w:p><w:tbl><w:tblPr/><w:tr w:rsidTr="00C3"><w:tc><w:tcPr/><w:p w:rsidR="00D4"><w:r w:rsidR="00E5"><w:rPr/><w:t>Col 1</w:t></w:r></w:p></w:tc><w:tc w:id="2"><w:p w:rsidR="00F6"><w:r w:rsidR="00G7"><w:t>Col 2</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:body></w:document>"#;
+        let out = patch_document_xml(doc, &[]).unwrap();
+        assert!(out.contains(r#"<w:p w:rsidR="00A1"><w:pPr>"#));
+        assert!(out.contains(r#"<w:r w:rsidRPr="00B2"><w:rPr>"#));
+        assert!(out.contains(r#"<w:tr w:rsidTr="00C3"><w:trPr><w:cantSplit/></w:trPr>"#));
+        assert_eq!(out.matches("<w:tcBorders>").count(), 2);
+        assert!(out.contains(r#"w:sz w:val="20""#));
+        assert!(out.contains(r#"w:sz w:val="18""#));
+    }
 
     #[test]
     fn skips_redundant_pagebreak_after_section_break() {

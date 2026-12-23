@@ -5,6 +5,40 @@ use regex::Regex;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
+
+const QUARTO_XREF_PREFIXES: &[&str] = &[
+    "fig-", "tbl-", "sec-", "eq-", "lst-", "thm-", "lem-", "cor-", "prp-", "cnj-", "def-", "exm-",
+    "exr-", "apx-",
+];
+
+static RE_BIB_KEY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?m)^@\w+\{([^,\s]+)\s*,").unwrap());
+static RE_BIB_ENTRY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)@\w+\{([^,\s]+),.*?\n\}").unwrap());
+static RE_BIB_YEAR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"year\s*=\s*[\{\"](\d{4})[\}\"]"#).unwrap());
+static RE_KEY_YEAR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?:^|[^0-9])((?:19|20)\d{2})$").unwrap());
+static RE_CITE_KEY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:^|[^A-Za-z0-9_.\-\\])@([a-zA-Z][a-zA-Z0-9_:\-]*[a-zA-Z0-9])").unwrap()
+});
+static RE_ASCII_DOTS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\.{4,}").unwrap());
+static RE_NDOC: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:N~doc~|N_doc|N_\{\\text\{doc\}\})\s*(?:≈|\\approx|=)\s*(\d+)").unwrap()
+});
+static RE_NEST: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:N~est~|N_est|N_\{\\text\{est\}\})\s*(?:≈|\\approx|=)\s*(\d+)").unwrap()
+});
+static RE_CUAL_N: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)cualitativa[^\n]{0,40}?\bn\s*=\s*(\d+)\s+informantes").unwrap()
+});
+static RE_CUAN_N: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)cuantitativa[^\n]{0,50}?\bn\s*=\s*(\d+)").unwrap()
+});
+static RE_PRESUPUESTO: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"\\?\$\s*([0-9]{2,3}\.[0-9]{3})(?:\s*ARS|\*\*)").unwrap()
+});
 
 /// Nivel de severidad de un hallazgo de auditoría.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -109,10 +143,9 @@ fn audit_bibliography(root: &Path, bib_path: &Path, qmds: &[PathBuf], report: &m
         return;
     };
 
-    let bib_re = Regex::new(r"(?m)^@\w+\{([^,\s]+)\s*,").expect("regex válido");
     let mut bib_keys = BTreeSet::new();
     let mut duplicates = Vec::new();
-    for cap in bib_re.captures_iter(&bib_raw) {
+    for cap in RE_BIB_KEY.captures_iter(&bib_raw) {
         let key = cap[1].to_string();
         if !bib_keys.insert(key.clone()) {
             duplicates.push(key);
@@ -130,13 +163,10 @@ fn audit_bibliography(root: &Path, bib_path: &Path, qmds: &[PathBuf], report: &m
     }
 
     // Detectar anomalía frecuente: clave con año en el nombre distinto al campo `year` (ej. longo2006 con year={2004}).
-    let entry_re = Regex::new(r"(?s)@\w+\{([^,\s]+),.*?\n\}").expect("regex válido");
-    let year_re = Regex::new(r#"year\s*=\s*[\{\"](\d{4})[\}\"]"#).expect("regex válido");
-    let key_year_re = Regex::new(r"(?:^|[^0-9])((?:19|20)\d{2})$").expect("regex válido");
-    for cap in entry_re.captures_iter(&bib_raw) {
+    for cap in RE_BIB_ENTRY.captures_iter(&bib_raw) {
         let full = &cap[0];
         let key = &cap[1];
-        if let (Some(ky), Some(yf)) = (key_year_re.captures(key), year_re.captures(full)) {
+        if let (Some(ky), Some(yf)) = (RE_KEY_YEAR.captures(key), RE_BIB_YEAR.captures(full)) {
             if ky[1] != yf[1] {
                 report.findings.push(Finding {
                     severity: Severity::Warning,
@@ -151,9 +181,7 @@ fn audit_bibliography(root: &Path, bib_path: &Path, qmds: &[PathBuf], report: &m
         }
     }
 
-    // Extraer citas `@clave` ignorando bloques YAML, código y correos electrónicos.
-    let cite_re = Regex::new(r"(?:^|[^A-Za-z0-9_.\-])@([a-zA-Z][a-zA-Z0-9_\-]*\d{4}[a-z]?)")
-        .expect("regex válido");
+    // Extraer citas `@clave` (con o sin año al final) ignorando YAML, bloques de código, emails y referencias cruzadas Quarto (`@fig-`, `@tbl-`, etc.).
     let mut cited: BTreeMap<String, Vec<String>> = BTreeMap::new();
 
     for qmd in qmds {
@@ -162,9 +190,15 @@ fn audit_bibliography(root: &Path, bib_path: &Path, qmds: &[PathBuf], report: &m
         };
         let cleaned = strip_yaml_and_code_blocks(&raw);
         let rel = rel_display(root, qmd);
-        for cap in cite_re.captures_iter(&cleaned) {
-            let key = cap[1].to_string();
-            cited.entry(key).or_default().push(rel.clone());
+        for cap in RE_CITE_KEY.captures_iter(&cleaned) {
+            let key = &cap[1];
+            let lower = key.to_ascii_lowercase();
+            if !bib_keys.contains(key)
+                && QUARTO_XREF_PREFIXES.iter().any(|p| lower.starts_with(p))
+            {
+                continue;
+            }
+            cited.entry(key.to_string()).or_default().push(rel.clone());
         }
     }
     report.cited_keys = cited.len();
@@ -229,11 +263,10 @@ fn audit_qmd_style(root: &Path, qmd: &Path, report: &mut AuditReport) {
     };
     let rel = rel_display(root, qmd);
     let cleaned = strip_yaml_and_code_blocks(&raw);
-    let dots_re = Regex::new(r"\.{4,}").expect("regex válido");
 
     for (idx, line) in cleaned.lines().enumerate() {
         let line_no = idx + 1;
-        if dots_re.is_match(line) && !line.trim_start().starts_with(":::") {
+        if RE_ASCII_DOTS.is_match(line) && !line.trim_start().starts_with(":::") {
             report.findings.push(Finding {
                 severity: Severity::Error,
                 category: "Formato APA 7",
@@ -342,33 +375,75 @@ fn audit_presentation_consistency(
 
     let pres_data = root.join(&cfg.presentacion_data);
     if let Ok(js) = fs::read_to_string(&pres_data) {
-        if combined_tfg.contains("2027") && js.contains("2025–2026") {
-            report.findings.push(Finding {
-                severity: Severity::Warning,
-                category: "Consistencia TFG↔Web",
-                file: rel_display(root, &pres_data),
-                message: "La presentación web menciona período `2025–2026` mientras el TFG proyecta el trabajo de campo en `2027`.".to_string(),
-            });
-        }
-        if combined_tfg.contains("@longo2004") && js.contains("Longo (2006)") {
-            report.findings.push(Finding {
-                severity: Severity::Warning,
-                category: "Consistencia TFG↔Web",
-                file: rel_display(root, &pres_data),
-                message: "La presentación cita `Longo (2006)` mientras el TFG cita `@longo2004` (año 2004 en `.bib`).".to_string(),
-            });
-        }
+        let rel_js = rel_display(root, &pres_data);
+        check_text_drift(&combined_tfg, &js, &rel_js, "Consistencia TFG↔Web", report);
     }
 
     let slides_qmd = root.join(&cfg.diapositivas_qmd);
     if let Ok(slides) = fs::read_to_string(&slides_qmd) {
-        if combined_tfg.contains("38 docentes") && slides.contains("130 docentes") {
-            report.findings.push(Finding {
-                severity: Severity::Warning,
-                category: "Consistencia TFG↔Diapositivas",
-                file: rel_display(root, &slides_qmd),
-                message: "Desfase muestral: las diapositivas indican `130 docentes` (`N ≈ 173`) frente a `N_doc ≈ 38` en el TFG final.".to_string(),
-            });
+        let rel_slides = rel_display(root, &slides_qmd);
+        check_text_drift(
+            &combined_tfg,
+            &slides,
+            &rel_slides,
+            "Consistencia TFG↔Diapositivas",
+            report,
+        );
+    }
+}
+
+fn first_capture<'a>(re: &Regex, text: &'a str) -> Option<&'a str> {
+    re.captures(text).and_then(|c| c.get(1)).map(|m| m.as_str())
+}
+
+/// Compara dinámicamente parámetros metodológicos, presupuestarios y citas clave entre el TFG y un artefacto derivado.
+fn check_text_drift(
+    tfg_text: &str,
+    derived_text: &str,
+    derived_file: &str,
+    category: &'static str,
+    report: &mut AuditReport,
+) {
+    if tfg_text.contains("2027") && derived_text.contains("2025–2026") && !derived_text.contains("2027") {
+        report.findings.push(Finding {
+            severity: Severity::Warning,
+            category,
+            file: derived_file.to_string(),
+            message: "Menciona período `2025–2026` sin `2027`, mientras el TFG proyecta el campo en `2027`.".to_string(),
+        });
+    }
+
+    if tfg_text.contains("@longo2004") && derived_text.contains("Longo (2006)") {
+        report.findings.push(Finding {
+            severity: Severity::Warning,
+            category,
+            file: derived_file.to_string(),
+            message: "Cita `Longo (2006)` mientras el TFG cita `@longo2004` (año 2004 en `.bib`).".to_string(),
+        });
+    }
+
+    let checks: &[(&Regex, &str)] = &[
+        (&RE_NDOC, "Población docente (N_doc)"),
+        (&RE_NEST, "Población estudiantil (N_est)"),
+        (&RE_CUAL_N, "Submuestra cualitativa (n informantes)"),
+        (&RE_CUAN_N, "Submuestra cuantitativa (n participantes)"),
+        (&RE_PRESUPUESTO, "Presupuesto total estimado ($ ARS)"),
+    ];
+
+    for (re, label) in checks {
+        if let (Some(tfg_val), Some(der_val)) =
+            (first_capture(re, tfg_text), first_capture(re, derived_text))
+        {
+            if tfg_val != der_val {
+                report.findings.push(Finding {
+                    severity: Severity::Warning,
+                    category,
+                    file: derived_file.to_string(),
+                    message: format!(
+                        "Desfase en {label}: `{der_val}` frente a `{tfg_val}` en el TFG."
+                    ),
+                });
+            }
         }
     }
 }
@@ -384,5 +459,30 @@ mod tests {
         assert!(!cleaned.contains("fake2020"));
         assert!(!cleaned.contains("fake2021"));
         assert!(cleaned.contains("@longo2004"));
+    }
+
+    #[test]
+    fn detects_yearless_citations_and_ignores_emails_and_quarto_xrefs() {
+        let text = "Ver @fig-mapa, escribir a user@gmail.com o user\\@gmail.com y citar [@estatuto_unco; @longo2004].";
+        let mut keys = Vec::new();
+        for cap in RE_CITE_KEY.captures_iter(text) {
+            let k = &cap[1];
+            if !QUARTO_XREF_PREFIXES
+                .iter()
+                .any(|p| k.to_ascii_lowercase().starts_with(p))
+            {
+                keys.push(k.to_string());
+            }
+        }
+        assert_eq!(keys, vec!["estatuto_unco".to_string(), "longo2004".to_string()]);
+    }
+
+    #[test]
+    fn detects_dynamic_sample_and_budget_drift() {
+        let tfg = "Población Docente (N~doc~ ≈ 38 docentes) y Submuestra Cualitativa (n = 9 informantes clave), Submuestra Cuantitativa Diagnóstica (n = 45 participantes), **$ 160.000**";
+        let slides = "N_{\\text{doc}} \\approx 42 docentes · Muestra Cualitativa: n = 9 informantes clave · Muestra Cuantitativa: n = 50 · \\$ 180.000 ARS";
+        let mut report = AuditReport::default();
+        check_text_drift(tfg, slides, "slides.qmd", "Consistencia TFG↔Diapositivas", &mut report);
+        assert_eq!(report.warnings_count(), 3);
     }
 }

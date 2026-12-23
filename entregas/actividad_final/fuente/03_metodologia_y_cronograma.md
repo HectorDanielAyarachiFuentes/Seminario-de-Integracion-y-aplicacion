@@ -181,7 +181,7 @@ La investigación no requiere financiamiento institucional ni subsidios externos
 | :--- | :--- | :---: | :--- |
 | **Materiales de oficina** | Resmas A4, copias de instrumentos y carpetas de archivo. | $ 35.000 | Autofinanciamiento |
 | **Conectividad** | Acceso a internet domiciliario para administración digital y trabajo remoto. | $ 50.000 | Autofinanciamiento |
-| **Software y herramientas** | Herramientas libres y de código abierto (Quarto, Typst, R/PSPP, Zotero). | $ 0 | Gratuito / Libre |
+| **Software y herramientas** | Herramientas libres y de código abierto (motor Rust `sia`, Pandoc, Typst, R/PSPP, Zotero). | $ 0 | Gratuito / Libre |
 | **Traslados locales** | Movilidad urbana en Viedma para entrevistas presenciales en el CURZAS. | $ 40.000 | Autofinanciamiento |
 | **Edición y encuadernación** | Impresión de ejemplares requeridos para la entrega formal y defensa. | $ 35.000 | Autofinanciamiento |
 | **Total** | **Presupuesto total estimado** | **$ 160.000** | **100% Propio** |
@@ -199,7 +199,7 @@ La investigación no requiere financiamiento institucional ni subsidios externos
 
 * Computadora personal con copias de seguridad sincronizadas en la nube.
 * Acceso institucional a plataformas virtuales del CURZAS (Campus Moodle y SIU-Guaraní).
-* Entorno de redacción *Docs-as-Code* (Quarto, Typst, Pandoc) con estándares de formato APA 7ma Edición.
+* Entorno de redacción *Docs-as-Code* unificado en Markdown (motor propio en Rust `sia`, Pandoc y Typst) con estándares automatizados de formato APA 7ma Edición.
 
 ### Viabilidad Institucional y Autorizaciones
 

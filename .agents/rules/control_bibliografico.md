@@ -33,7 +33,7 @@ Este protocolo es de cumplimiento **estricto y obligatorio** para cualquier asis
 5. **Marquina, M. (2013).** *¿Hay una profesión académica argentina? Avances y reflexiones sobre un objeto en construcción.* Pensamiento Universitario, 15(15), 35–58. (Ubicación: `bibliografia/Estado del arte/Estadio Nacional/1/`).
 
 ### Marco Teórico y Enfoques de Administración Pública y Recursos Humanos:
-* **Longo, F. (2006).** *Mérito y flexibilidad.* (Gestión de personas en el sector público).
+* **Longo, F. (2004).** *Mérito y flexibilidad.* (Gestión de personas en el sector público).
 * **Matus, C. (1993).** *Política, planificación y gobierno.* (Planificación estratégica y viabilidad).
 * **Oszlak, O. (2020).** *El Estado en la era exponencial.* (Capacidades estatales y tecnologías).
 * **Chiavenato, I. (2020).** *Gestión del talento humano.* (Evaluación y competencias).

@@ -8,7 +8,9 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
-const WATCHED_EXTENSIONS: &[&str] = &["md", "qmd", "typ", "bib", "csl", "yml", "yaml"];
+const WATCHED_EXTENSIONS: &[&str] = &[
+    "md", "qmd", "typ", "bib", "csl", "yml", "yaml", "svg", "png", "jpg", "jpeg",
+];
 
 /// Inicia el bucle de vigilancia sobre los archivos fuente del target elegido.
 pub fn run_watch(
@@ -95,27 +97,39 @@ fn scan_snapshots(root: &Path, dirs: &[PathBuf]) -> BTreeMap<PathBuf, u64> {
     }
 
     for dir in dirs {
-        let Ok(entries) = fs::read_dir(dir) else {
-            continue;
-        };
-        for entry in entries.filter_map(Result::ok) {
-            let p = entry.path();
-            if !p.is_file() {
-                continue;
+        scan_dir_recursive(dir, &mut map);
+    }
+    map
+}
+
+fn scan_dir_recursive(dir: &Path, map: &mut BTreeMap<PathBuf, u64>) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.filter_map(Result::ok) {
+        let p = entry.path();
+        if p.is_dir() {
+            let name = entry.file_name();
+            let name_str = name.to_string_lossy();
+            if !name_str.starts_with('.') && name_str != "target" && name_str != "node_modules" {
+                scan_dir_recursive(&p, map);
             }
-            let ext = p
-                .extension()
-                .and_then(|s| s.to_str())
-                .unwrap_or("")
-                .to_ascii_lowercase();
-            if WATCHED_EXTENSIONS.contains(&ext.as_str()) {
-                if let Some(h) = file_fnv1a(&p) {
-                    map.insert(p, h);
-                }
+            continue;
+        }
+        if !p.is_file() {
+            continue;
+        }
+        let ext = p
+            .extension()
+            .and_then(|s| s.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if WATCHED_EXTENSIONS.contains(&ext.as_str()) {
+            if let Some(h) = file_fnv1a(&p) {
+                map.insert(p, h);
             }
         }
     }
-    map
 }
 
 fn diff_snapshots(prev: &BTreeMap<PathBuf, u64>, curr: &BTreeMap<PathBuf, u64>) -> Vec<PathBuf> {
@@ -141,4 +155,34 @@ fn file_fnv1a(path: &Path) -> Option<u64> {
         hash = hash.wrapping_mul(0x100000001b3);
     }
     Some(hash)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::env;
+
+    #[test]
+    fn scans_nested_svg_assets_recursively_and_detects_diffs() {
+        let base = env::temp_dir().join("sia_watch_recursive_test");
+        let _ = fs::remove_dir_all(&base);
+        let assets = base.join("fuente").join("assets");
+        fs::create_dir_all(&assets).unwrap();
+
+        let md_path = base.join("fuente").join("01_cap.md");
+        let svg_path = assets.join("diagrama.svg");
+        fs::write(&md_path, "# Cap 1\n").unwrap();
+        fs::write(&svg_path, "<svg>v1</svg>").unwrap();
+
+        let snap1 = scan_snapshots(&base, &[base.join("fuente")]);
+        assert!(snap1.contains_key(&md_path));
+        assert!(snap1.contains_key(&svg_path));
+
+        fs::write(&svg_path, "<svg>v2</svg>").unwrap();
+        let snap2 = scan_snapshots(&base, &[base.join("fuente")]);
+        let diffs = diff_snapshots(&snap1, &snap2);
+        assert_eq!(diffs, vec![svg_path]);
+
+        let _ = fs::remove_dir_all(&base);
+    }
 }

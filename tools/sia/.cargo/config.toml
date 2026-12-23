@@ -1,0 +1,4 @@
+# Usa `rust-lld.exe` en Windows GNU para evitar fallos de `x86_64-w64-mingw32-gcc` (`ld.exe`)
+# cuando la ruta del repositorio contiene espacios y caracteres UTF-8 con tilde.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld.exe"

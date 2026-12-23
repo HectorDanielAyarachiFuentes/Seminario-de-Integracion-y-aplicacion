@@ -10,7 +10,7 @@ use crate::config::{SiaConfig, TargetConfig, TargetMeta};
 use crate::docx::{postprocess_docx, TocItem};
 use regex::Regex;
 use serde::Deserialize;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::io::Write;
@@ -110,22 +110,23 @@ const DEFAULT_APA7_TYPST: &str = r##"// Estilo APA 7ma Edición integrado por `s
 "##;
 
 /// Compila el target indicado según `mode`.
+/// Si `raw_docx` es `true`, omite el post-procesamiento OpenXML APA 7 sobre el `.docx`.
 pub fn build_target(
     root: &Path,
     cfg: &SiaConfig,
     target_name: Option<&str>,
     mode: BuildMode,
-    _raw_docx: bool,
+    raw_docx: bool,
 ) -> Result<Vec<BuildArtifact>, String> {
     let (target_id, target) = cfg
         .resolve_target(target_name)
         .map_err(|e| e.to_string())?;
 
     if target.uses_rust_engine() {
-        return build_rust_native(root, target_id, target, mode);
+        return build_rust_native(root, target_id, target, mode, raw_docx);
     }
 
-    build_legacy_quarto(root, target_id, target, mode)
+    build_legacy_quarto(root, target_id, target, mode, raw_docx)
 }
 
 /// Compila todos los targets declarados en `sia.toml`.
@@ -148,6 +149,7 @@ fn build_rust_native(
     target_id: &str,
     target: &TargetConfig,
     mode: BuildMode,
+    raw_docx: bool,
 ) -> Result<Vec<BuildArtifact>, String> {
     let base_dir = target
         .base_dir
@@ -184,14 +186,16 @@ fn build_rust_native(
         .and_then(|e| fs::read_to_string(root.join(e)).ok())
         .map(|s| {
             format!(
-                "#set page(paper: \"a4\", margin: 2.54cm)\n#set text(font: \"Arial\", size: 12pt, lang: \"es\")\n{s}\n"
+                "#set page(paper: \"a4\", margin: 2.54cm)\n#set text(font: \"Arial\", size: 12pt, lang: \"es\", hyphenate: false)\n{s}\n"
             )
         })
         .unwrap_or_else(|| DEFAULT_APA7_TYPST.to_string());
 
-    // Ejecución paralela: Pandoc->Typst->PDF (y extracción de TOC si hace falta Word) vs Pandoc->DOCX.
+    let need_typst_toc = need_word && !raw_docx;
+
+    // Ejecución paralela: Pandoc->Typst->PDF (y extracción de TOC si hace falta Word APA 7) vs Pandoc->DOCX.
     let (pdf_res, docx_res) = thread::scope(|scope| {
-        let h_pdf = if need_pdf || need_word {
+        let h_pdf = if need_pdf || need_typst_toc {
             Some(scope.spawn(|| -> Result<(Option<BuildArtifact>, Vec<TocItem>), String> {
                 let t0 = Instant::now();
                 let typ_body = run_pandoc_to_stdout(
@@ -209,7 +213,11 @@ fn build_rust_native(
                 fs::write(&tmp_typ_path, full_typ)
                     .map_err(|e| format!("Error escribiendo Typst temporal: {e}"))?;
 
-                let toc = query_typst_toc(&typst, &tmp_typ_path, &base_dir)?;
+                let toc = if need_typst_toc {
+                    query_typst_toc(&typst, &tmp_typ_path, &base_dir)?
+                } else {
+                    Vec::new()
+                };
                 let artifact = if need_pdf {
                     if let Some(p) = pdf_out.parent() {
                         fs::create_dir_all(p).map_err(|e| e.to_string())?;
@@ -293,7 +301,9 @@ fn build_rust_native(
 
     if need_word {
         let t_post = Instant::now();
-        postprocess_docx(&tmp_docx_path, &toc_items)?;
+        if !raw_docx {
+            postprocess_docx(&tmp_docx_path, &toc_items)?;
+        }
         if let Some(p) = docx_out.parent() {
             fs::create_dir_all(p).map_err(|e| e.to_string())?;
         }
@@ -559,19 +569,31 @@ fn query_typst_toc(typst: &Path, typ_file: &Path, base_dir: &Path) -> Result<Vec
         .map_err(|e| format!("Error ejecutando `typst eval`: {e}"))?;
 
     if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let first_line = stderr.lines().next().unwrap_or("fallo sin detalle");
+        eprintln!(
+            " [AVISO] `typst eval` no pudo extraer el TOC dinámico (usando respaldo XML): {first_line}"
+        );
         return Ok(Vec::new());
     }
 
     let raw = String::from_utf8_lossy(&out.stdout);
-    let parsed: Vec<TypstHeadingRaw> = serde_json::from_str(&raw).unwrap_or_default();
-    Ok(parsed
-        .into_iter()
-        .map(|h| TocItem {
-            level: h.level,
-            title: h.title.trim().to_string(),
-            page: h.page,
-        })
-        .collect())
+    match serde_json::from_str::<Vec<TypstHeadingRaw>>(&raw) {
+        Ok(parsed) => Ok(parsed
+            .into_iter()
+            .map(|h| TocItem {
+                level: h.level,
+                title: h.title.trim().to_string(),
+                page: h.page,
+            })
+            .collect()),
+        Err(e) => {
+            eprintln!(
+                " [AVISO] Salida JSON inesperada de `typst eval` para TOC (usando respaldo XML): {e}"
+            );
+            Ok(Vec::new())
+        }
+    }
 }
 
 fn resolve_filter_exe(root: &Path) -> Result<PathBuf, String> {
@@ -642,6 +664,7 @@ fn build_legacy_quarto(
     target_id: &str,
     target: &TargetConfig,
     mode: BuildMode,
+    raw_docx: bool,
 ) -> Result<Vec<BuildArtifact>, String> {
     let qmd_rel = target
         .qmd
@@ -699,7 +722,9 @@ fn build_legacy_quarto(
             return Err(String::from_utf8_lossy(&out.stderr).into_owned());
         }
         let tmp_docx = qmd_abs.with_extension("docx");
-        postprocess_docx(&tmp_docx, &[])?;
+        if !raw_docx {
+            postprocess_docx(&tmp_docx, &[])?;
+        }
         let docx_out = root.join(&target.docx_out);
         if let Some(p) = docx_out.parent() {
             fs::create_dir_all(p).map_err(|e| e.to_string())?;
@@ -714,7 +739,6 @@ fn build_legacy_quarto(
         });
     }
 
-    let _ = BTreeMap::<String, String>::new();
     Ok(artifacts)
 }
 

@@ -192,8 +192,8 @@ fn print_help() {
 
 Uso:
   sia audit   [--target final|tp4|tp3|tp2|tp1]
-  sia build   [--target <id> | --final | --tp4..--tp1 | --all] [--pdf | --word]
-  sia watch   [--target <id> | --final | --tp4..--tp1] [--pdf | --word]
+  sia build   [--target <id> | --final | --tp4..--tp1 | --all] [--pdf | --word] [--raw-docx]
+  sia watch   [--target <id> | --final | --tp4..--tp1] [--pdf | --word] [--raw-docx]
   sia serve   [--port 4173]
   sia targets"#
     );

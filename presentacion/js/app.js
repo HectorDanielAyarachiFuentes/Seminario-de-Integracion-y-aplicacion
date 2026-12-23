@@ -337,18 +337,24 @@ class PresentationApp {
         this.bulletsElement.appendChild(li);
       });
 
-      // Si la filmina tiene un diagrama SVG oficial vinculado, agregamos el botón de apertura interactiva
+      // Si la filmina tiene un diagrama SVG oficial vinculado, agregamos el botón de apertura interactiva con su título real
       if (slide.diagramaSVG) {
+        const metaSvg = this.catalogoSVGs.find((item) => item.archivo === slide.diagramaSVG);
+        const btnLabel = metaSvg
+          ? `🔍 Agrandar y Explorar: ${metaSvg.titulo} (SVG)`
+          : "🔍 Agrandar y Explorar Diagrama Conceptual (SVG)";
+        const modalTitle = metaSvg ? metaSvg.titulo : slide.titulo;
+
         const svgActionBox = document.createElement("div");
         svgActionBox.className = "slide-svg-action";
         svgActionBox.innerHTML = `
-          <button class="btn-open-svg" title="Agrandar y Explorar Mapa SVG en Alta Definición (Atajo: V)">
-            <span>🔍 Agrandar y Explorar Mapa Territorial (SVG)</span>
+          <button class="btn-open-svg" title="Agrandar y Explorar Diagrama SVG en Alta Definición (Atajo: V)">
+            <span>${btnLabel}</span>
             <span class="shortcut-pill">V</span>
           </button>
         `;
         svgActionBox.querySelector("button").addEventListener("click", () => {
-          this.openSvgModal(slide.diagramaSVG, slide.titulo);
+          this.openSvgModal(slide.diagramaSVG, modalTitle);
         });
         this.bulletsElement.appendChild(svgActionBox);
       }

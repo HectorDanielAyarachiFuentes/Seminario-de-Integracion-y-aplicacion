@@ -167,9 +167,9 @@ Departamento de Administración Pública — CURZAS-UNCo
 
 *Declaración de Consentimiento:*
 
-* Consiento participar en el cuestionario: &nbsp;&nbsp;&nbsp;&nbsp; Sí ☐ &nbsp;&nbsp;&nbsp;&nbsp; No ☐  
-* Consiento participar en la entrevista: &nbsp;&nbsp;&nbsp;&nbsp; Sí ☐ &nbsp;&nbsp;&nbsp;&nbsp; No ☐  
-* Consiento que la entrevista sea grabada en audio: &nbsp;&nbsp;&nbsp;&nbsp; Sí ☐ &nbsp;&nbsp;&nbsp;&nbsp; No ☐  
+* Consiento participar en el cuestionario: Sí ☐ / No ☐  
+* Consiento participar en la entrevista: Sí ☐ / No ☐  
+* Consiento que la entrevista sea grabada en audio: Sí ☐ / No ☐  
 
 **Tabla 7**  
 *Registro de Consentimiento y Validación del Participante*
@@ -179,5 +179,5 @@ Departamento de Administración Pública — CURZAS-UNCo
 | *Lugar y Fecha:* | __________________________________________________ |
 | *Firma (o validación digital):* | __________________________________________________ |
 | *Aclaración de Firma:* | __________________________________________________ |
-| *Rol / Actor institucional:* | ☐ Docente &nbsp;&nbsp;&nbsp;&nbsp; ☐ Estudiante &nbsp;&nbsp;&nbsp;&nbsp; ☐ Autoridad &nbsp;&nbsp;&nbsp;&nbsp; ☐ Representante Gremial |
+| *Rol / Actor institucional:* | ☐ Docente · ☐ Estudiante · ☐ Autoridad · ☐ Representante Gremial |
   

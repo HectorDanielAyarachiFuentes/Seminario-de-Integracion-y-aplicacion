@@ -39,7 +39,7 @@ Organizado formalmente en los tres niveles geográficos requeridos por la cáted
 ### 2. Marco Teórico y Gestión Pública (`2_marco_teorico_y_gestion_publica/`)
 * **Oszlak, O. (2020).** *El Estado en la era exponencial.* CLAD / INAP.  
   `Oszlak (2020) - El Estado en la era exponencial.pdf`
-* **Longo, F. (2006).** *Mérito y flexibilidad: La gestión de las personas en el sector público.* Barcelona: Paidós.
+* **Longo, F. (2004).** *Mérito y flexibilidad: La gestión de las personas en el sector público.* Barcelona: Paidós.
 * **Matus, C. (1993).** *Política, planificación y gobierno.* Caracas: Fundación ALTADIR.
 * **Chiavenato, I. (2020).** *Gestión del talento humano: El nuevo papel de los recursos humanos en las organizaciones.* McGraw-Hill.
 * **Lepsinger, R., & Lucia, A. D. (2009).** *The Art and Science of 360 Degree Feedback.* San Francisco: Pfeiffer.

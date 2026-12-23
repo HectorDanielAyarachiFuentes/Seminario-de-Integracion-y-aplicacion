@@ -1,0 +1,4 @@
+# Usa `rust-lld.exe` en Windows GNU para evitar fallos de `x86_64-w64-mingw32-gcc` (`ld.exe`)
+# cuando se ejecuta `cargo --manifest-path tools/sia/Cargo.toml` desde la raíz con tildes.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld.exe"
